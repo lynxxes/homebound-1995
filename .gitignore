@@ -5,3 +5,14 @@ itch_export/
 homebound-itch.zip
 .DS_Store
 *.log
+
+# VM dotfiles & local directories (not part of the game repo)
+.gemini/
+.cache/
+.npm/
+.android/
+.gradle/
+.bashrc
+.bash_logout
+.profile
+lynxxes/

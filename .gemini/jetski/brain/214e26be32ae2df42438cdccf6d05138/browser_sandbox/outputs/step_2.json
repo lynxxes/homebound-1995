@@ -1,1 +1,0 @@
-{"ok":true,"action":"script","intent":"Set viewport to 1280x720 and navigate to http://localhost:4175 to inspect the title screen.","value":{"bodyText":"","status":200,"title":"","url":"http://localhost:4175/"},"saved_to":"/home/antigravity/.gemini/jetski/brain/214e26be32ae2df42438cdccf6d05138/browser_sandbox/outputs/step_2.json","has_screenshot":true,"has_hud":true}

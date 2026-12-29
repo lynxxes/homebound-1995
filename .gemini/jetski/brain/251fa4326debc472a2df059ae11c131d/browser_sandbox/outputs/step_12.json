@@ -1,1 +1,0 @@
-{"ok":true,"action":"script","intent":"Check canvas boundingBox and test moving Sam left briefly to observe camera and HUD behavior","value":{"canvasBox":{"height":540,"width":960,"x":160,"y":86}},"saved_to":"/home/antigravity/.gemini/jetski/brain/251fa4326debc472a2df059ae11c131d/browser_sandbox/outputs/step_12.json","has_screenshot":true,"has_hud":true}

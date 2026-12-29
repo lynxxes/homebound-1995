@@ -11,7 +11,7 @@
       "clarityMax": 100,
       "exp": 18,
       "quarters": 12,
-      "sprite": "sprites/enemies/common/puddle_mimic.png",
+      "sprite": "vn/enemy_puddle_mimic.png",
       "transmission": "...RIPPLES UNDERFOOT...",
       "oscilloscopePattern": "rain_drops"
     },
@@ -26,7 +26,7 @@
       "clarityMax": 100,
       "exp": 20,
       "quarters": 14,
-      "sprite": "sprites/enemies/common/static_moth.png",
+      "sprite": "vn/enemy_static_moth.png",
       "transmission": "*BUZZ... WHITE NOISE*",
       "oscilloscopePattern": "zigzag_flutter"
     },
@@ -41,7 +41,7 @@
       "clarityMax": 100,
       "exp": 24,
       "quarters": 18,
-      "sprite": "sprites/enemies/common/drowned_mailbox.png",
+      "sprite": "vn/enemy_drowned_mailbox.png",
       "transmission": "RETURN TO SENDER.",
       "oscilloscopePattern": "envelope_fan"
     },
@@ -521,7 +521,7 @@
       "clarityMax": 100,
       "exp": 220,
       "quarters": 120,
-      "sprite": "sprites/enemies/bosses/culvert_leviathan.png",
+      "sprite": "vn/boss_culvert_leviathan.png",
       "transmission": "[STATIC]: TURN BACK.",
       "oscilloscopePattern": "culvert_surge"
     },

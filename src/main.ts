@@ -6,7 +6,7 @@ import './smt.css';
 
 import { AudioManager } from './audio/AudioManager';
 import { SmtBattleOverlay, type SmtBattleResult } from './battle/SmtBattleOverlay';
-import { resolveLegacyMapId } from './data/smt_maps';
+import { SMT_MAPS, resolveLegacyMapId } from './data/smt_maps';
 import { VN_POST_BATTLE_EVENTS } from './data/vn_rooms';
 import { resolveBaseUrl } from './engine/AssetUrl';
 import { InputManager } from './engine/InputManager';
@@ -15,6 +15,7 @@ import { SaveManager, type SaveSlotData } from './engine/SaveManager';
 import { SignalMap } from './engine/SignalMap';
 import { SmtDungeonEngine } from './engine/SmtDungeonEngine';
 import { TouchControls } from './input/TouchControls';
+import { ColdOpenIntro } from './ui/ColdOpenIntro';
 import { HardwareModals } from './ui/HardwareModals';
 import { SmtDialogueOverlay } from './ui/SmtDialogueOverlay';
 import { TitleScreen } from './ui/TitleScreen';
@@ -26,6 +27,7 @@ type ActiveMode = 'title' | 'smt' | 'map';
  * HOMEBOUND (1995) — Full-Screen 1-Bit First-Person SMT Dungeon Crawler
  *
  * - Title Screen (480x270 pixel-art cassette deck)
+ * - Cinematic Cold-Open Intro Sequence on New Game (Title Card -> Establishing Living Room + Rain -> CRT Wipe)
  * - 100% Full-Bleed First-Person 3D Grid Exploration (`SmtDungeonEngine`) across
  *   Mercer House 1F/2F, Backyard & Sycamore Creek, and Zone 1: The Drift
  * - Live-3D Story Dialogue Overlay with transparent cutout portraits & optional scene CG cut-ins
@@ -38,6 +40,7 @@ function bootstrap(): void {
   const touchRoot = document.getElementById('touch-controls');
   const canvas = document.getElementById('game-canvas') as HTMLCanvasElement | null;
   const smtRoot = document.getElementById('smt-root');
+  const coldOpenRoot = document.getElementById('cold-open-root');
   const smtDialogueRoot = document.getElementById('smt-dialogue-root');
   const smtBattleRoot = document.getElementById('smt-battle-root');
   const vnMapRoot = document.getElementById('vn-map-root');
@@ -49,6 +52,7 @@ function bootstrap(): void {
     !appRoot ||
     !stageFrame ||
     !smtRoot ||
+    !coldOpenRoot ||
     !smtDialogueRoot ||
     !smtBattleRoot ||
     !vnMapRoot ||
@@ -220,6 +224,8 @@ function bootstrap(): void {
     onShowToast: (text, accent) => modals.showToast(text, accent),
   });
 
+  const coldOpen = new ColdOpenIntro(coldOpenRoot, audio);
+
   const smtEngine: SmtDungeonEngine = new SmtDungeonEngine(smtRoot, audio, saves, {
     onOpenDeck: () => modals.openDeck('tapes'),
     onOpenSave: () => modals.openSaveDeck(),
@@ -230,7 +236,11 @@ function bootstrap(): void {
     onStartBattle: (spec) => launchSmtBattle(spec),
     onShowToast: (text, accent) => modals.showToast(text, accent),
     isBlockedByOverlay: (): boolean =>
-      modals.isOpen() || dialogueOverlay.isOpen() || battleOverlay.isOpen() || activeMode !== 'smt',
+      coldOpen.isOpen() ||
+      modals.isOpen() ||
+      dialogueOverlay.isOpen() ||
+      battleOverlay.isOpen() ||
+      activeMode !== 'smt',
   });
 
   const signalMap = new SignalMap(vnMapRoot, audio, saves, {
@@ -260,6 +270,31 @@ function bootstrap(): void {
     audio.syncCassetteFromSave(save);
     const targetMap = resolveLegacyMapId(save.mapId);
     setMode('smt');
+
+    if (isNewTape && targetMap === 'OAK_1F') {
+      // Load 3D living room underneath facing the cyan Channel-3 TV, run cinematic Cold-Open Intro,
+      // then gently reveal live 3D for 420ms before Danny's portrait slides in smoothly!
+      smtEngine.enterMap('OAK_1F', {
+        x: 2,
+        y: 3,
+        dir: 0,
+        fade: false,
+        skipIntro: true,
+      });
+      coldOpen.start(() => {
+        smtEngine.triggerGlitchFlash(0.18);
+        const oakIntro = SMT_MAPS.OAK_1F?.introLines;
+        if (oakIntro && oakIntro.length > 0 && !saves.getFlag('vn_saw_oak01_intro')) {
+          saves.setFlag('vn_saw_oak01_intro', true);
+          window.setTimeout(() => {
+            if (activeMode !== 'smt') return;
+            dialogueOverlay.startDialogue({ lines: oakIntro });
+          }, 420);
+        }
+      });
+      return;
+    }
+
     smtEngine.enterMap(targetMap, {
       x: isNewTape ? undefined : save.playerPos?.x || undefined,
       y: isNewTape ? undefined : save.playerPos?.y || undefined,
@@ -277,8 +312,20 @@ function bootstrap(): void {
     }
   );
 
-  // Global keyboard shortcuts for Overlays (Modals, Live-3D Dialogue, Signal Map)
+  // Global keyboard shortcuts for Cold-Open Intro, Modals, Live-3D Dialogue, and Signal Map
   window.addEventListener('keydown', (e) => {
+    if (coldOpen.isOpen()) {
+      if (e.key === ' ' || e.key === 'Enter' || e.key === 'z' || e.key === 'Z' || e.key === 'e' || e.key === 'E') {
+        e.preventDefault();
+        coldOpen.handleAdvance();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        const skipBtn = coldOpenRoot.querySelector<HTMLButtonElement>('[data-action="skip"]');
+        skipBtn?.click();
+      }
+      return;
+    }
+
     if (modals.isOpen()) {
       if (e.key === 'Escape' || e.key === 'x' || e.key === 'X' || e.key === 'Tab') {
         e.preventDefault();
@@ -352,6 +399,7 @@ function bootstrap(): void {
       titleScreen.render(ctx);
     } else if (activeMode === 'smt') {
       smtEngine.update(dt);
+      coldOpen.update(dt);
       dialogueOverlay.update(dt);
       battleOverlay.update(dt);
     } else if (activeMode === 'map') {

@@ -13,6 +13,8 @@ const CUE_SHEET_PATH = path.join(ROOT, 'src', 'data', 'audio_cue_sheet.json');
 const SMT_MAPS_PATH = path.join(ROOT, 'src', 'data', 'smt_maps.ts');
 const SMT_ENGINE_PATH = path.join(ROOT, 'src', 'engine', 'SmtDungeonEngine.ts');
 const SMT_DIALOGUE_PATH = path.join(ROOT, 'src', 'ui', 'SmtDialogueOverlay.ts');
+const COLD_OPEN_PATH = path.join(ROOT, 'src', 'ui', 'ColdOpenIntro.ts');
+const BESTIARY_PATH = path.join(ROOT, 'src', 'data', 'bestiary.json');
 const VN_ROOMS_PATH = path.join(ROOT, 'src', 'data', 'vn_rooms.ts');
 const SIGNAL_MAP_PATH = path.join(ROOT, 'src', 'engine', 'SignalMap.ts');
 const ZIP_OUTPUT_PATH = path.join(ROOT, 'homebound-itch.zip');
@@ -34,24 +36,26 @@ function walkFiles(dir) {
 }
 
 /**
- * Extract every VN background (`scene_*.jpg`), map (`map_*.jpg`), and portrait
- * (`portrait_*.png`) referenced in the SMT & VN source files,
- * verify each file exists non-empty in `dist/assets/vn/`, AND verify HTTP 200 serving
- * over a local ephemeral HTTP server.
+ * Extract every VN background (`scene_*.jpg`), map (`map_*.jpg`), portrait
+ * (`portrait_*.png`), and Zone 1 monster cutout (`enemy_*.png`, `boss_*.png`)
+ * referenced in the SMT/VN source files, verify each file exists non-empty in
+ * `dist/assets/vn/`, AND verify HTTP 200 serving over a local ephemeral server.
  */
 async function verifyVnAssetsHttp200() {
-  console.log('\n[4/5] Verifying all VN backgrounds, portraits, and Signal Map in dist/assets/vn/ (HTTP 200)...');
+  console.log('\n[4/5] Verifying all VN backgrounds, portraits, monsters, and Signal Map in dist/assets/vn/ (HTTP 200)...');
 
   const sources = [
     fs.readFileSync(SMT_MAPS_PATH, 'utf-8'),
     fs.readFileSync(SMT_ENGINE_PATH, 'utf-8'),
     fs.readFileSync(SMT_DIALOGUE_PATH, 'utf-8'),
+    fs.readFileSync(COLD_OPEN_PATH, 'utf-8'),
+    fs.readFileSync(BESTIARY_PATH, 'utf-8'),
     fs.readFileSync(VN_ROOMS_PATH, 'utf-8'),
     fs.readFileSync(SIGNAL_MAP_PATH, 'utf-8'),
   ].join('\n');
 
   const referenced = new Set();
-  const re = /['"`](?:assets\/vn\/)?((?:scene|map|portrait)_[a-z0-9_]+\.(?:jpg|png))['"`]/g;
+  const re = /['"`](?:assets\/vn\/|vn\/)?((?:scene|map|portrait|enemy|boss)_[a-z0-9_]+\.(?:jpg|png))['"`]/g;
   let m;
   while ((m = re.exec(sources)) !== null) {
     referenced.add(m[1]);

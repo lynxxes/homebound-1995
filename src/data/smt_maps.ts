@@ -227,7 +227,7 @@ export const SMT_MAPS: Record<string, SmtMapDef> = {
       {
         id: 'oak1f_danny',
         x: 3,
-        y: 2,
+        y: 1,
         prompt: 'TALK TO DANNY',
         kind: 'npc',
         hideIfFlag: 'danny_joined',

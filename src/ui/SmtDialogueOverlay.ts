@@ -61,7 +61,6 @@ export class SmtDialogueOverlay {
   private portraitImgEl!: HTMLImageElement;
   private speakerTagEl!: HTMLElement;
   private textEl!: HTMLElement;
-  private hintEl!: HTMLElement;
   private choicesEl!: HTMLElement;
 
   constructor(
@@ -98,7 +97,6 @@ export class SmtDialogueOverlay {
             <div class="smt-speaker-tab-anchor">
               <span class="smt-speaker-tag is-cyan" data-role="speaker-tag">DANNY</span>
             </div>
-            <span class="smt-dlg-hint" data-role="dlg-hint">TAP / [SPACE] ▶</span>
             <div class="smt-dlg-text" data-role="dlg-text"></div>
             <div class="smt-dlg-choices" data-role="dlg-choices"></div>
           </div>
@@ -114,7 +112,6 @@ export class SmtDialogueOverlay {
     this.portraitImgEl = this.root.querySelector('[data-role="portrait-img"]')!;
     this.speakerTagEl = this.root.querySelector('[data-role="speaker-tag"]')!;
     this.textEl = this.root.querySelector('[data-role="dlg-text"]')!;
-    this.hintEl = this.root.querySelector('[data-role="dlg-hint"]')!;
     this.choicesEl = this.root.querySelector('[data-role="dlg-choices"]')!;
 
     // Tap anywhere to advance cut-in or dialogue!
@@ -282,12 +279,10 @@ export class SmtDialogueOverlay {
 
     this.setPortrait(next.portrait);
     this.textEl.textContent = '';
-    this.hintEl.textContent = '…';
   }
 
   private renderChoices(choices: VnDialogueChoice[]): void {
     this.waitingForChoice = true;
-    this.hintEl.textContent = 'SELECT';
     this.choicesEl.innerHTML = choices
       .map(
         (c, idx) =>
@@ -360,8 +355,6 @@ export class SmtDialogueOverlay {
       this.textEl.textContent = this.currentLine.text;
       if (this.currentLine.choices && this.currentLine.choices.length > 0) {
         this.renderChoices(this.currentLine.choices);
-      } else {
-        this.hintEl.textContent = 'TAP / [SPACE] ▶';
       }
       return;
     }
@@ -437,8 +430,6 @@ export class SmtDialogueOverlay {
       if (this.shownChars >= full.length) {
         if (this.currentLine.choices && this.currentLine.choices.length > 0) {
           this.renderChoices(this.currentLine.choices);
-        } else {
-          this.hintEl.textContent = 'TAP / [SPACE] ▶';
         }
       }
     }

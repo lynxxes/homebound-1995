@@ -28,7 +28,7 @@ def optimize_scene_or_map(src_path: str, out_path: str) -> None:
         rgb.save(out_path, format="JPEG", quality=84, optimize=True, progressive=True)
 
 
-def flood_fill_portrait_to_png(src_path: str, out_path: str) -> None:
+def flood_fill_cutout_to_png(src_path: str, out_path: str, trim_bottom: bool = False) -> None:
     with Image.open(src_path) as im:
         rgb = im.convert("RGB")
         arr = np.array(rgb, dtype=np.uint8)
@@ -36,7 +36,7 @@ def flood_fill_portrait_to_png(src_path: str, out_path: str) -> None:
         max_ch = arr.max(axis=2)
 
         # Build a watertight barrier by dilating bright pixels (white rim outline >= 140) by 2px
-        # so tiny 1-2px JPEG pinholes in thin hair/rim outlines can NEVER leak into interior ink!
+        # so tiny 1-2px JPEG pinholes in thin outlines can NEVER leak into interior ink!
         bright = max_ch >= 140
         barrier = bright.copy()
         for _ in range(2):
@@ -64,15 +64,20 @@ def flood_fill_portrait_to_png(src_path: str, out_path: str) -> None:
                 visited[y, x] = True
                 q.append((y, x))
 
-        # Seed strictly from outer top-left & top-right corners (and upper side margins)
-        # so shadows touching top-center (Dad's eyes) or bottom/side sleeves NEVER get seeded!
+        # Seed strictly from outer corners (plus border edges for centered floating enemies)
         for corner_x in (0, 1, 2, w - 3, w - 2, w - 1):
             for corner_y in (0, 1, 2):
                 try_seed(corner_y, corner_x)
-        # Also seed lower-left/lower-right corners ONLY if pure exterior black
         for corner_x in (0, w - 1):
             for corner_y in (h - 1, h - 2):
                 try_seed(corner_y, corner_x)
+        if trim_bottom:
+            for x in range(0, w, 4):
+                try_seed(0, x)
+                try_seed(h - 1, x)
+            for y in range(0, h, 4):
+                try_seed(y, 0)
+                try_seed(y, w - 1)
 
         while q:
             cy, cx = q.popleft()
@@ -100,19 +105,22 @@ def flood_fill_portrait_to_png(src_path: str, out_path: str) -> None:
         rgba[:, :, :3] = arr
         rgba[:, :, 3] = np.where(bg_mask, 0, 255).astype(np.uint8)
 
-        # Crop excess empty transparent margin on left/right/top while keeping bottom anchored
         ys, xs = np.where(rgba[:, :, 3] > 0)
         if len(xs) > 0 and len(ys) > 0:
             x0 = max(0, int(xs.min()) - 2)
             x1 = min(w, int(xs.max()) + 3)
             y0 = max(0, int(ys.min()) - 2)
-            rgba = rgba[y0:h, x0:x1]
+            y1 = min(h, int(ys.max()) + 3) if trim_bottom else h
+            rgba = rgba[y0:y1, x0:x1]
 
         out_img = Image.fromarray(rgba, mode="RGBA")
-        max_h = 560
-        if out_img.height > max_h:
-            target_w = round(out_img.width * (max_h / out_img.height))
-            out_img = out_img.resize((target_w, max_h), Image.Resampling.LANCZOS)
+        max_dim = 520 if trim_bottom else 560
+        if max(out_img.width, out_img.height) > max_dim:
+            scale = max_dim / max(out_img.width, out_img.height)
+            out_img = out_img.resize(
+                (round(out_img.width * scale), round(out_img.height * scale)),
+                Image.Resampling.LANCZOS,
+            )
         out_img.save(out_path, format="PNG", optimize=True)
 
 
@@ -125,14 +133,20 @@ def main() -> None:
         if name.startswith("portrait_") and name.lower().endswith(".jpg"):
             out_name = os.path.splitext(name)[0] + ".png"
             out_path = os.path.join(OUT_DIR, out_name)
-            flood_fill_portrait_to_png(src_path, out_path)
+            flood_fill_cutout_to_png(src_path, out_path, trim_bottom=False)
             sz_kb = os.path.getsize(out_path) / 1024
-            print(f"  [PNG] {out_name} ({sz_kb:.1f} KB)")
+            print(f"  [PNG Portrait] {out_name} ({sz_kb:.1f} KB)")
+        elif (name.startswith("enemy_") or name.startswith("boss_")) and name.lower().endswith(".jpg"):
+            out_name = os.path.splitext(name)[0] + ".png"
+            out_path = os.path.join(OUT_DIR, out_name)
+            flood_fill_cutout_to_png(src_path, out_path, trim_bottom=True)
+            sz_kb = os.path.getsize(out_path) / 1024
+            print(f"  [PNG Monster]  {out_name} ({sz_kb:.1f} KB)")
         elif (name.startswith("scene_") or name.startswith("map_")) and name.lower().endswith(".jpg"):
             out_path = os.path.join(OUT_DIR, name)
             optimize_scene_or_map(src_path, out_path)
             sz_kb = os.path.getsize(out_path) / 1024
-            print(f"  [JPG] {name} ({sz_kb:.1f} KB)")
+            print(f"  [JPG Scene]    {name} ({sz_kb:.1f} KB)")
 
 
 if __name__ == "__main__":

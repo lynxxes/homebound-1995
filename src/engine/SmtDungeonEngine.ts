@@ -9,7 +9,7 @@ import {
   type SmtStepTrigger,
 } from '../data/smt_maps';
 import type { VnDialogueLine, VnPortraitId } from '../data/vn_rooms';
-import { BAYER_4X4, TileTex, bakeSmtTextureBank } from '../render/SmtTextures';
+import { BAYER_4X4, TEX_SIZE, TileTex, bakeSmtTextureBank } from '../render/SmtTextures';
 import type { BattleLaunchSpec } from '../world/MapTypes';
 import { resolveVnAssetUrl } from './AssetUrl';
 import { SaveManager } from './SaveManager';
@@ -121,6 +121,7 @@ export class SmtDungeonEngine {
   private promptBtnEl!: HTMLButtonElement;
   private dpadEl!: HTMLElement;
   private fadeEl!: HTMLElement;
+  private zoneCardEl!: HTMLElement;
   private hudEl!: HTMLElement;
   private touchStart: { x: number; y: number; time: number } | null = null;
 
@@ -197,7 +198,9 @@ export class SmtDungeonEngine {
         <canvas class="smt-canvas" data-role="smt-canvas"></canvas>
         <div class="smt-scanlines" aria-hidden="true"></div>
         <div class="smt-vignette" aria-hidden="true"></div>
-        <div class="smt-fade" data-role="smt-fade" aria-hidden="true"></div>
+        <div class="smt-fade" data-role="smt-fade" aria-hidden="true">
+          <div class="smt-zone-card" data-role="smt-zone-card"></div>
+        </div>
 
         <!-- Minimal Translucent Floating Exploration HUD (Exact Match to 00_REF_SMT_01 & 02) -->
         <div class="smt-hud" data-role="smt-hud">
@@ -252,6 +255,7 @@ export class SmtDungeonEngine {
     this.promptBtnEl = this.root.querySelector('[data-role="smt-prompt"]')!;
     this.dpadEl = this.root.querySelector('[data-role="smt-dpad"]')!;
     this.fadeEl = this.root.querySelector('[data-role="smt-fade"]')!;
+    this.zoneCardEl = this.root.querySelector('[data-role="smt-zone-card"]')!;
     this.hudEl = this.root.querySelector('[data-role="smt-hud"]')!;
 
     // [DECK] button
@@ -356,11 +360,11 @@ export class SmtDungeonEngine {
     let rw: number;
     let rh: number;
     if (aspect >= 1) {
-      rw = 352;
-      rh = Math.max(160, Math.min(260, Math.round(rw / aspect)));
+      rw = 432;
+      rh = Math.max(190, Math.min(280, Math.round(rw / aspect)));
     } else {
-      rw = 216;
-      rh = Math.max(240, Math.min(420, Math.round(rw / aspect)));
+      rw = 256;
+      rh = Math.max(280, Math.min(480, Math.round(rw / aspect)));
     }
 
     if (this.canvasEl.width !== rw || this.canvasEl.height !== rh) {
@@ -507,13 +511,14 @@ export class SmtDungeonEngine {
     };
 
     if (opts?.fade) {
+      this.zoneCardEl.textContent = def.locStamp;
       this.fadeEl.classList.add('opaque');
       window.setTimeout(() => {
         applyMap();
         window.setTimeout(() => {
           this.fadeEl.classList.remove('opaque');
-        }, 120);
-      }, 150);
+        }, 360);
+      }, 250);
     } else {
       applyMap();
     }
@@ -910,98 +915,92 @@ export class SmtDungeonEngine {
     const frame = ctx.createImageData(W, H);
     const out = frame.data;
 
-    const bobPx =
+    const stepBobPx =
       this.anim && this.anim.isStep
         ? Math.round(Math.sin(Math.min(1, this.anim.t) * Math.PI) * 3.5)
         : 0;
-    const horizon = Math.floor(H * 0.5) + bobPx;
+    // Gentle idle camera breathing (±1.5px vertical sine sway)
+    const breathePx = !this.anim ? Math.round(Math.sin(this.elapsed * 1.9) * 1.5) : 0;
+    const horizon = Math.floor(H * 0.5) + stepBobPx + breathePx;
     const isOutdoor = this.mapDef.isOutdoor;
     const rippleShift = Math.floor(this.elapsed * 5);
+    const lampPulse = 0.88 + 0.12 * Math.sin(this.elapsed * 3.4 + Math.sin(this.elapsed * 9.1) * 0.3);
+    const tvFlicker = 0.86 + 0.14 * Math.sin(this.elapsed * 11.5);
 
-    // 1. Skybox / Ceiling & Floor with 1-bit Bayer dithering toward #060608
+    // 1. Moody Dark Skybox / Ceiling & Calm Dark Floor with Smooth Fog into #060608
     for (let y = 0; y < H; y++) {
       const distH = Math.abs(y - horizon);
-      const normDist = Math.min(1, distH / Math.max(1, H * 0.52));
+      const normDist = Math.min(1, distH / Math.max(1, H * 0.54));
+      const fogFactor = normDist * normDist; // deep horizon darkness fading smoothly into #060608
       const isFloor = y >= horizon;
 
       for (let x = 0; x < W; x++) {
-        const bayer = BAYER_4X4[y & 3]![x & 3]! / 16;
         const idx = (y * W + x) * 4;
 
         if (!isFloor) {
           if (isOutdoor) {
-            // Stormy 1-bit midnight sky with faint cloud band dithering
-            const cloud = Math.sin(x * 0.04 + this.renderAngle * 2.5) * 0.14 + 0.22;
-            const lit = normDist > 0.28 && normDist * 0.65 + cloud > bayer + 0.36;
-            out[idx] = lit ? 22 : 6;
-            out[idx + 1] = lit ? 26 : 6;
-            out[idx + 2] = lit ? 34 : 8;
+            const band = Math.sin(x * 0.025 + this.renderAngle * 2.2) * 0.3 + 0.7;
+            const c = Math.round(6 + fogFactor * 11 * band);
+            out[idx] = c;
+            out[idx + 1] = c + 1;
+            out[idx + 2] = c + 4;
           } else {
-            // Mercer House plaster ceiling gently fading into shadow
-            if (normDist > bayer * 0.9 + 0.14) {
-              out[idx] = 16;
-              out[idx + 1] = 18;
-              out[idx + 2] = 24;
-            } else {
-              out[idx] = 6;
-              out[idx + 1] = 6;
-              out[idx + 2] = 8;
-            }
+            // Calm dark matte plaster ceiling
+            const c = Math.round(6 + fogFactor * 11);
+            out[idx] = c;
+            out[idx + 1] = c + 1;
+            out[idx + 2] = c + 4;
           }
         } else {
-          // Floor: Indoor warm wood floorboards OR outdoor wet asphalt road with dashed centerline & puddle reflections
-          if (normDist > bayer * 0.8 + 0.06) {
-            if (!isOutdoor) {
-              const plank = y % 7 === 0 || (x + y * 2) % 29 === 0;
-              const lit = normDist > bayer * 1.15;
-              out[idx] = plank ? 12 : lit ? 34 : 20;
-              out[idx + 1] = plank ? 13 : lit ? 36 : 22;
-              out[idx + 2] = plank ? 16 : lit ? 42 : 27;
-            } else {
-              // Perspective-feel wet asphalt, dashed center stripe, and subtle amber/cyan puddle shimmer (Mockup 1!)
-              const centerDist = Math.abs(x - W * 0.5) / Math.max(1, W * 0.5);
-              const dashStripe = centerDist < 0.018 && ((y + rippleShift * 2) % 20 < 10) && normDist > 0.2;
-              const curbStripe = centerDist > 0.72 && centerDist < 0.76 && normDist > 0.28;
-              const puddleWave = Math.sin(x * 0.09 + y * 0.14) + Math.cos(x * 0.05 - y * 0.11);
-              const inPuddle = puddleWave > 0.92 && normDist > 0.26;
-              if (dashStripe || curbStripe) {
-                out[idx] = 242;
-                out[idx + 1] = 240;
-                out[idx + 2] = 230;
-              } else if (inPuddle) {
-                const isAmberReflect = x < W * 0.48 && (x + y + rippleShift) % 5 === 0;
-                const isCyanReflect = x >= W * 0.48 && (x + y + rippleShift) % 6 === 0;
-                if (isAmberReflect) {
-                  out[idx] = 223;
-                  out[idx + 1] = 138;
-                  out[idx + 2] = 46;
-                } else if (isCyanReflect) {
-                  out[idx] = 54;
-                  out[idx + 1] = 181;
-                  out[idx + 2] = 204;
-                } else {
-                  out[idx] = 10;
-                  out[idx + 1] = 12;
-                  out[idx + 2] = 16;
-                }
-              } else {
-                const litAsphalt = normDist * 0.65 > bayer;
-                out[idx] = litAsphalt ? 58 : 16;
-                out[idx + 1] = litAsphalt ? 62 : 18;
-                out[idx + 2] = litAsphalt ? 70 : 24;
-              }
-            }
+          if (!isOutdoor) {
+            // Quiet dark wood floorboards indoors (never noisy!)
+            const seam = y % 9 === 0 ? -3 : 0;
+            const base = Math.max(6, Math.round(6 + fogFactor * 18 + seam * fogFactor));
+            out[idx] = base;
+            out[idx + 1] = base + 1;
+            out[idx + 2] = base + 4;
           } else {
-            out[idx] = 6;
-            out[idx + 1] = 6;
-            out[idx + 2] = 8;
+            // Moody dark wet asphalt with subtle specular puddle streaks & faint road line
+            const centerDist = Math.abs(x - W * 0.5) / Math.max(1, W * 0.5);
+            const dashStripe =
+              centerDist < 0.012 && ((y + rippleShift) % 24 < 11) && normDist > 0.24;
+            const puddleWave = Math.sin(x * 0.075 + y * 0.13) + Math.cos(x * 0.045 - y * 0.09);
+            const inPuddle = puddleWave > 1.05 && normDist > 0.24;
+
+            if (dashStripe) {
+              const s = Math.round(6 + fogFactor * 150);
+              out[idx] = s;
+              out[idx + 1] = s;
+              out[idx + 2] = Math.max(8, s - 4);
+            } else if (inPuddle) {
+              const glintAmber = x < W * 0.45 && ((x + y * 2 + rippleShift) % 13 === 0);
+              const glintCyan = x >= W * 0.45 && ((x + y * 2 + rippleShift) % 15 === 0);
+              if (glintAmber) {
+                out[idx] = Math.round(6 + fogFactor * 155);
+                out[idx + 1] = Math.round(6 + fogFactor * 94);
+                out[idx + 2] = Math.round(8 + fogFactor * 30);
+              } else if (glintCyan) {
+                out[idx] = Math.round(6 + fogFactor * 38);
+                out[idx + 1] = Math.round(6 + fogFactor * 126);
+                out[idx + 2] = Math.round(8 + fogFactor * 144);
+              } else {
+                out[idx] = 8;
+                out[idx + 1] = 10;
+                out[idx + 2] = 14;
+              }
+            } else {
+              const base = Math.round(6 + fogFactor * 19);
+              out[idx] = base;
+              out[idx + 1] = base + 2;
+              out[idx + 2] = base + 5;
+            }
           }
         }
         out[idx + 3] = 255;
       }
     }
 
-    // 2. DDA Raycasting for every pixel column
+    // 2. DDA Raycasting for every pixel column (64x64 TEX_SIZE + Smooth Distance Fog into #060608)
     const dirX = Math.cos(this.renderAngle);
     const dirY = Math.sin(this.renderAngle);
     const fovScale = W >= H ? 0.66 : 0.56;
@@ -1075,20 +1074,18 @@ export class SmtDungeonEngine {
           ? this.renderY + perpDist * rayDirY
           : this.renderX + perpDist * rayDirX;
       wallX -= Math.floor(wallX);
-      const texX = Math.max(0, Math.min(31, Math.floor(wallX * 32)));
+      const texX = Math.max(0, Math.min(TEX_SIZE - 1, Math.floor(wallX * TEX_SIZE)));
       const tex = this.textures.get(hit) ?? this.textures.get(TileTex.ConcreteWall)!;
       const texPx = tex.data;
 
-      const maxViewDist = isOutdoor ? 7.2 : 7.8;
+      // Strong smooth cinematic fog fading into #060608 void
+      const maxViewDist = isOutdoor ? 6.4 : 7.0;
       const vis = Math.max(0, 1 - perpDist / maxViewDist);
-      const sideShade = side === 1 ? 0.84 : 1.0;
+      const smoothFog = vis * vis * (side === 1 ? 0.8 : 1.0);
 
       for (let y = drawStart; y <= drawEnd; y++) {
-        const bayer = BAYER_4X4[y & 3]![col & 3]! / 16;
         const idx = (y * W + col) * 4;
-
-        // Bayer 1-bit fog-of-war fade into #060608
-        if (vis * sideShade < bayer * 0.82) {
+        if (smoothFog < 0.04) {
           out[idx] = 6;
           out[idx + 1] = 6;
           out[idx + 2] = 8;
@@ -1096,33 +1093,44 @@ export class SmtDungeonEngine {
         }
 
         const d = y - horizon + lineH / 2;
-        const texY = Math.max(0, Math.min(31, Math.floor((d * 32) / Math.max(1, lineH))));
-        const ti = (texY * 32 + texX) * 4;
+        const texY = Math.max(0, Math.min(TEX_SIZE - 1, Math.floor((d * TEX_SIZE) / Math.max(1, lineH))));
+        const ti = (texY * TEX_SIZE + texX) * 4;
 
-        let r = texPx[ti] ?? 242;
-        let g = texPx[ti + 1] ?? 240;
-        let b = texPx[ti + 2] ?? 230;
+        let r = texPx[ti] ?? 16;
+        let g = texPx[ti + 1] ?? 19;
+        let b = texPx[ti + 2] ?? 25;
 
-        // Animated Channel-3 CRT snow flicker on Zenith TV
-        if (hit === TileTex.CrtTv && texX >= 8 && texX <= 20 && texY >= 10 && texY <= 20) {
+        // Animated Channel-3 CRT snow flicker on Zenith TV (64x64 coordinates: x 15..41, y 21..41)
+        if (hit === TileTex.CrtTv && texX >= 15 && texX <= 41 && texY >= 21 && texY <= 41) {
           const snow = ((texX * 17 + texY * 31 + animTick * 13) ^ (col + y)) & 7;
           if (snow === 0) {
-            r = 242;
-            g = 240;
-            b = 230;
+            r = Math.round(235 * tvFlicker);
+            g = Math.round(236 * tvFlicker);
+            b = Math.round(228 * tvFlicker);
           } else if (snow < 5) {
-            r = 54;
-            g = 181;
-            b = 204;
+            r = Math.round(54 * tvFlicker);
+            g = Math.round(181 * tvFlicker);
+            b = Math.round(204 * tvFlicker);
           } else {
             r = 14;
-            g = 48;
-            b = 58;
+            g = 44;
+            b = 54;
           }
         }
 
-        // Animated cyan arcs on High-Voltage Conduits
-        if (hit === TileTex.VoltageConduit && (texX + texY + animTick * 3) % 27 === 0) {
+        // Gentle flickering warm intensity on Amber Lamp / Camp Lantern / Streetlamp accents
+        if (
+          (hit === TileTex.AmberLampWall || hit === TileTex.CampLanternWall || hit === TileTex.PowerPylon) &&
+          r > 120 &&
+          g > 60 &&
+          b < 60
+        ) {
+          r = Math.min(255, Math.round(r * lampPulse));
+          g = Math.min(255, Math.round(g * lampPulse));
+        }
+
+        // Animated cyan electrical arcs on High-Voltage Conduits
+        if (hit === TileTex.VoltageConduit && (texX + texY + animTick * 4) % 41 === 0) {
           r = 54;
           g = 181;
           b = 204;
@@ -1135,9 +1143,24 @@ export class SmtDungeonEngine {
           b = 90;
         }
 
-        out[idx] = r;
-        out[idx + 1] = g;
-        out[idx + 2] = b;
+        // Keep emissive practical lights visible slightly further through the fog!
+        const isEmissive =
+          (r > 170 && g < 90 && b < 90) || // red beacon
+          (b > 150 && g > 130 && r < 90) || // cyan CRT/conduit
+          (r > 160 && g > 95 && b < 60); // amber lamp
+        const effFog = isEmissive ? Math.min(1, Math.max(smoothFog, vis * 0.88)) : smoothFog;
+
+        // Subtle Bayer dither micro-cut only at far horizon edge so distant shadows stay crisp 1-bit
+        if (!isEmissive && vis < 0.25 && BAYER_4X4[y & 3]![col & 3]! / 16 > vis * 4) {
+          out[idx] = 6;
+          out[idx + 1] = 6;
+          out[idx + 2] = 8;
+          continue;
+        }
+
+        out[idx] = Math.round(6 + (r - 6) * effFog);
+        out[idx + 1] = Math.round(6 + (g - 6) * effFog);
+        out[idx + 2] = Math.round(8 + (b - 8) * effFog);
       }
     }
 

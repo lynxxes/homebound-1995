@@ -86,12 +86,34 @@
   background: var(--void);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 150ms ease;
-  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 250ms ease;
+  z-index: 36;
 }
 
 .smt-fade.opaque {
   opacity: 1;
+}
+
+.smt-zone-card {
+  color: var(--border);
+  font-family: var(--font-ui);
+  font-size: clamp(12px, 2.4vw, 18px);
+  letter-spacing: 0.14em;
+  padding: 10px 20px;
+  border-top: 1px solid rgba(242, 240, 230, 0.5);
+  border-bottom: 1px solid rgba(242, 240, 230, 0.5);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.smt-fade.opaque .smt-zone-card {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ============================================================================
@@ -477,20 +499,20 @@
   display: none;
 }
 
-/* Speaking Portrait Standing Right-of-Center Directly Above Dialogue Box (Mockup 2!) */
+/* Speaking Portrait Standing Grounded Directly on Top Edge of Dialogue Box (250ms ease-out) */
 .smt-portrait-stage {
   width: min(100%, 920px);
   display: flex;
   justify-content: flex-end;
   align-items: flex-end;
-  padding-right: clamp(16px, 9vw, 110px);
+  padding-right: clamp(16px, 8vw, 100px);
   pointer-events: none;
-  margin-bottom: -8px;
+  margin-bottom: -2px;
   position: relative;
   z-index: 1;
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 180ms ease, transform 180ms ease;
+  transform: translateY(18px);
+  transition: opacity 250ms ease-out, transform 250ms ease-out;
 }
 
 .smt-portrait-stage.visible {
@@ -500,20 +522,23 @@
 
 .smt-portrait-img {
   display: block;
-  max-height: min(62dvh, 450px);
+  max-height: min(58dvh, 420px);
   max-width: 72vw;
   width: auto;
   height: auto;
   object-fit: contain;
+  object-position: bottom center;
   filter: drop-shadow(0 0 12px rgba(6, 6, 8, 0.92));
 }
 
-/* Double-Bordered Translucent #060608 Dialogue Box with Overlapping Cyan/Amber Speaker Tab */
+/* Double-Bordered Translucent #060608 Dialogue Box with Backdrop Blur & Overlapping Cyan/Amber Tab */
 .smt-dlg-box {
   position: relative;
   z-index: 2;
   width: min(100%, 920px);
-  background: rgba(6, 6, 8, 0.93);
+  background: rgba(6, 6, 8, 0.84);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border: 2px solid var(--border);
   box-shadow:
     inset 0 0 0 3px #060608,
@@ -1103,4 +1128,281 @@
     min-height: 52px;
     font-size: 15px;
   }
+}
+
+/* ============================================================================
+   4. CINEMATIC COLD-OPEN INTRO, TUNE RIPPLE VFX & MOBILE TOAST FIX
+   ============================================================================ */
+
+/* Fix Mobile HUD Overlap: push transient toasts safely BELOW the Top-Left minimap & Top-Right radar/[DECK]! */
+.vn-toast-root {
+  top: max(124px, calc(env(safe-area-inset-top) + 114px)) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+  max-width: 85vw !important;
+  z-index: 48 !important;
+}
+
+.vn-toast {
+  max-width: 85vw;
+  font-size: 9px;
+  padding: 6px 10px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Expanding Cyan Oscilloscope Ripple on TUNE */
+.smt-btl-tune-ripple {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid var(--cyan);
+  box-shadow: 0 0 18px rgba(54, 181, 204, 0.75), inset 0 0 12px rgba(54, 181, 204, 0.4);
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.smt-btl-tune-ripple.ripple-pulse {
+  animation: smtTuneRipple 620ms ease-out forwards;
+}
+
+@keyframes smtTuneRipple {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* Cinematic Cold-Open Intro Sequence */
+.cold-open-root {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  background: var(--void);
+  z-index: 50;
+  overflow: hidden;
+}
+
+.cold-open-root.open {
+  display: block;
+}
+
+.cold-open-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--void);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cold-open-title-stage {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+}
+
+.cold-open-title-stage.hidden {
+  display: none;
+}
+
+.cold-open-stamp-1 {
+  font-family: var(--font-ui);
+  font-size: clamp(13px, 3vw, 22px);
+  color: var(--amber);
+  letter-spacing: 0.14em;
+  min-height: 28px;
+}
+
+.cold-open-stamp-2 {
+  font-family: var(--font-ui);
+  font-size: clamp(11px, 2.2vw, 15px);
+  color: var(--border);
+  letter-spacing: 0.2em;
+  min-height: 22px;
+}
+
+.cold-open-continue {
+  margin-top: 22px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 0.12em;
+  animation: coldOpenBlink 1.1s steps(2, end) infinite;
+}
+
+.cold-open-continue.hidden {
+  opacity: 0;
+}
+
+@keyframes coldOpenBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.cold-open-scene-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding:
+    16px
+    max(16px, env(safe-area-inset-right))
+    max(42px, calc(env(safe-area-inset-bottom) + 34px))
+    max(16px, env(safe-area-inset-left));
+}
+
+.cold-open-scene-stage.hidden {
+  display: none;
+}
+
+.cold-open-art-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.cold-open-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.06) brightness(0.86);
+  transform: scale(1.0) translate(0, 0);
+}
+
+.cold-open-art.pan-active {
+  animation: coldOpenKenBurns 22s ease-out forwards;
+}
+
+@keyframes coldOpenKenBurns {
+  0% {
+    transform: scale(1.0) translate(0%, 0%);
+  }
+  100% {
+    transform: scale(1.1) translate(-1.8%, -1.2%);
+  }
+}
+
+.cold-open-rain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+  z-index: 1;
+}
+
+.cold-open-caption-box {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 760px);
+  background: rgba(6, 6, 8, 0.84);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.82);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cold-open-caption-text {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: clamp(14px, 2vw, 17px);
+  line-height: 1.5;
+  color: var(--border);
+  min-height: 44px;
+}
+
+.cold-open-caption-foot {
+  align-self: flex-end;
+  font-family: var(--font-ui);
+  font-size: 9px;
+  color: var(--cyan);
+  letter-spacing: 0.1em;
+}
+
+.cold-open-caption-foot.dim {
+  opacity: 0.2;
+}
+
+/* Horizontal CRT Static Dissolve Wipe */
+.cold-open-crt-wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(242, 240, 230, 0.9) 0px,
+      rgba(54, 181, 204, 0.85) 3px,
+      rgba(6, 6, 8, 0.95) 7px
+    );
+  animation: coldOpenStaticWipe 280ms steps(4, end) forwards;
+}
+
+.cold-open-crt-wipe.hidden {
+  display: none;
+}
+
+@keyframes coldOpenStaticWipe {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+  45% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(0.04);
+  }
+}
+
+/* Unobtrusive Bottom-Right [SKIP] Button */
+.cold-open-skip {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  z-index: 8;
+  background: rgba(6, 6, 8, 0.72);
+  border: 1px solid rgba(242, 240, 230, 0.38);
+  color: rgba(242, 240, 230, 0.72);
+  font-family: var(--font-ui);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+
+.cold-open-skip:hover,
+.cold-open-skip:active {
+  border-color: var(--amber);
+  color: var(--amber);
 }

@@ -120,6 +120,7 @@ export class SmtBattleOverlay {
 
           <div class="smt-btl-enemy-wrap" data-role="enemy-wrap">
             <canvas class="smt-btl-arc-canvas" data-role="arc-canvas" width="280" height="120" aria-hidden="true"></canvas>
+            <div class="smt-btl-tune-ripple" data-role="tune-ripple" aria-hidden="true"></div>
             <img class="smt-btl-enemy-img" data-role="enemy-img" alt="Signal Anomaly" />
             <div class="smt-btl-hit-banner hidden" data-role="hit-banner">WEAK POINT!</div>
           </div>
@@ -423,7 +424,16 @@ export class SmtBattleOverlay {
   private flashHit(label: string, isCrit: boolean): void {
     this.enemySpriteWrapEl.classList.remove('hit-shake');
     void this.enemySpriteWrapEl.offsetWidth;
-    this.enemySpriteWrapEl.classList.add('hit-shake');
+    if (isCrit || label.includes('HP') || label.includes('RIFF')) {
+      this.enemySpriteWrapEl.classList.add('hit-shake');
+    } else {
+      const ripple = this.root.querySelector('[data-role="tune-ripple"]');
+      if (ripple) {
+        ripple.classList.remove('ripple-pulse');
+        void (ripple as HTMLElement).offsetWidth;
+        ripple.classList.add('ripple-pulse');
+      }
+    }
 
     this.hitBannerEl.textContent = label;
     this.hitBannerEl.classList.remove('hidden', 'crit', 'cyan');

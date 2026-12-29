@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, '..');
 // Target Google Drive parent folder ("Homebound - Master RPG Script/")
 const DRIVE_PROJECT_FOLDER_ID =
   process.env.HOMEBOUND_DRIVE_FOLDER_ID || '1O7kNaOul6O3fHTd7F3UF0bHnmtuhb2Vo';
-const EXPORT_FOLDER_NAME = 'Itch_io_Release';
+const EXPORT_FOLDER_NAME = 'Itch_Release_Kit';
 
 function runGdriveJson(args) {
   const out = execFileSync('gdrive', [...args, '--json'], {

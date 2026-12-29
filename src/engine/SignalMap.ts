@@ -1,5 +1,5 @@
 import { AudioManager } from '../audio/AudioManager';
-import { resolveAssetUrl } from './AssetUrl';
+import { resolveVnAssetUrl } from './AssetUrl';
 import { SaveManager } from './SaveManager';
 
 export interface SignalMapLandmark {
@@ -174,7 +174,7 @@ export class SignalMap {
             </div>
 
             <div class="sm-viewport">
-              <img class="sm-bg-img" src="${resolveAssetUrl('assets/vn/map_zone1_drift.jpg')}" alt="Zone 1 Signal Map" />
+              <img class="sm-bg-img" src="${resolveVnAssetUrl('map_zone1_drift.jpg')}" alt="Zone 1 Signal Map" />
               <svg class="sm-svg-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 ${linesSvg}
               </svg>

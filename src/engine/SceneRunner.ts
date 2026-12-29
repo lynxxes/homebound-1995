@@ -8,7 +8,7 @@ import {
   type VnRoomAction,
   type VnRoomDef,
 } from '../data/vn_rooms';
-import { resolveAssetUrl } from './AssetUrl';
+import { resolveVnAssetUrl } from './AssetUrl';
 import { SaveManager } from './SaveManager';
 import type { BattleLaunchSpec } from '../world/MapTypes';
 
@@ -22,13 +22,13 @@ export interface SceneRunnerCallbacks {
   onShowToast: (text: string, accent?: 'amber' | 'cyan') => void;
 }
 
-const PORTRAIT_FILES: Record<Exclude<VnPortraitId, null>, string> = {
-  sam: 'assets/vn/portrait_sam.png',
-  danny: 'assets/vn/portrait_danny.png',
-  mom: 'assets/vn/portrait_mom.png',
-  dad: 'assets/vn/portrait_dad.png',
-  maya: 'assets/vn/portrait_maya.png',
-  travis_gabe: 'assets/vn/portrait_travis_gabe.png',
+export const VN_PORTRAIT_FILES: Record<Exclude<VnPortraitId, null>, string> = {
+  sam: 'portrait_sam.png',
+  danny: 'portrait_danny.png',
+  mom: 'portrait_mom.png',
+  dad: 'portrait_dad.png',
+  maya: 'portrait_maya.png',
+  travis_gabe: 'portrait_travis_gabe.png',
 };
 
 /**
@@ -84,22 +84,6 @@ export class SceneRunner {
     this.saves = saves;
     this.cb = callbacks;
     this.buildDom();
-    this.preloadVnAssets();
-  }
-
-  private preloadVnAssets(): void {
-    const urls = new Set<string>();
-    for (const room of Object.values(VN_ROOMS)) {
-      urls.add(resolveAssetUrl(room.sceneImage));
-    }
-    for (const p of Object.values(PORTRAIT_FILES)) {
-      urls.add(resolveAssetUrl(p));
-    }
-    urls.forEach((url) => {
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = url;
-    });
   }
 
   private buildDom(): void {
@@ -263,8 +247,8 @@ export class SceneRunner {
         save.act = next.act;
       }
 
-      // Scene & Portrait artwork
-      this.sceneImgEl.src = resolveAssetUrl(next.sceneImage);
+      // Scene & Portrait artwork via `${import.meta.env.BASE_URL}assets/vn/<exact_filename>`
+      this.sceneImgEl.src = resolveVnAssetUrl(next.sceneImage);
       this.setPortrait(next.defaultPortrait ?? null);
 
       // Headers
@@ -338,9 +322,9 @@ export class SceneRunner {
       this.portraitImgEl.removeAttribute('src');
       return;
     }
-    const path = PORTRAIT_FILES[portrait];
-    this.portraitImgEl.src = resolveAssetUrl(path);
-    this.portraitImgEl.alt = portrait.toUpperCase();
+    const filename = VN_PORTRAIT_FILES[portrait];
+    this.portraitImgEl.src = resolveVnAssetUrl(filename);
+    this.portraitImgEl.setAttribute('aria-label', portrait.toUpperCase());
     this.portraitImgEl.classList.add('visible');
   }
 

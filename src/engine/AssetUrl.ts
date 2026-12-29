@@ -4,33 +4,40 @@
  *  - itch.io HTML5 iframe hosting (`https://html-classic.itch.zone/html/<id>/index.html`)
  *  - GitHub Pages subpath hosting (`https://<user>.github.io/<repo>/`)
  *
- * Uses Vite's `import.meta.env.BASE_URL` (`'./'` in production) resolved against
- * `document.baseURI`, never hardcoding root-relative `/assets/...` paths.
+ * Uses Vite's `import.meta.env.BASE_URL` (`'./'` in production), never hardcoding
+ * root-relative `/assets/...` paths.
  */
-export function resolveAssetUrl(relativePath: string): string {
+function getNormalizedBase(): string {
   const base = import.meta.env.BASE_URL || './';
-  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return base.endsWith('/') ? base : `${base}/`;
+}
+
+export function resolveAssetUrl(relativePath: string): string {
+  const normalizedBase = getNormalizedBase();
   const trimmed = relativePath.replace(/^(\.\/|\/)+/, '');
   const withAssetsPrefix = trimmed.startsWith('assets/') ? trimmed : `assets/${trimmed}`;
-
-  if (typeof document !== 'undefined' && document.baseURI) {
-    return new URL(`${normalizedBase}${withAssetsPrefix}`, document.baseURI).toString();
-  }
   return `${normalizedBase}${withAssetsPrefix}`;
 }
 
 /**
+ * Resolve a VN scene, map, or transparent PNG portrait strictly via
+ * `${import.meta.env.BASE_URL}assets/vn/<exact_filename>`.
+ */
+export function resolveVnAssetUrl(filenameOrPath: string): string {
+  const normalizedBase = getNormalizedBase();
+  const cleanFile = filenameOrPath
+    .replace(/^(\.\/|\/)+/, '')
+    .replace(/^assets\/vn\//, '');
+  return `${normalizedBase}assets/vn/${cleanFile}`;
+}
+
+/**
  * Resolve a root-level static file (such as `sw.js` or `manifest.webmanifest`)
- * relative to `import.meta.env.BASE_URL` and `document.baseURI`.
+ * relative to `import.meta.env.BASE_URL`.
  */
 export function resolveBaseUrl(relativeFile: string): string {
-  const base = import.meta.env.BASE_URL || './';
-  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  const normalizedBase = getNormalizedBase();
   const trimmed = relativeFile.replace(/^(\.\/|\/)+/, '');
-
-  if (typeof document !== 'undefined' && document.baseURI) {
-    return new URL(`${normalizedBase}${trimmed}`, document.baseURI).toString();
-  }
   return `${normalizedBase}${trimmed}`;
 }
 

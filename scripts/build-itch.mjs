@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync, execSync } from 'node:child_process';
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,6 +10,9 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT, 'dist');
 const CUE_SHEET_PATH = path.join(ROOT, 'src', 'data', 'audio_cue_sheet.json');
+const VN_ROOMS_PATH = path.join(ROOT, 'src', 'data', 'vn_rooms.ts');
+const SCENE_RUNNER_PATH = path.join(ROOT, 'src', 'engine', 'SceneRunner.ts');
+const SIGNAL_MAP_PATH = path.join(ROOT, 'src', 'engine', 'SignalMap.ts');
 const ZIP_OUTPUT_PATH = path.join(ROOT, 'homebound-itch.zip');
 
 const MAX_FILES_WARN = 1000;
@@ -27,11 +31,98 @@ function walkFiles(dir) {
   return results;
 }
 
-function main() {
+/**
+ * Extract every VN background (`scene_*.jpg`), map (`map_*.jpg`), and portrait
+ * (`portrait_*.png`) referenced in `vn_rooms.ts`, `SceneRunner.ts`, and `SignalMap.ts`,
+ * verify each file exists non-empty in `dist/assets/vn/`, AND verify HTTP 200 serving
+ * over a local ephemeral HTTP server.
+ */
+async function verifyVnAssetsHttp200() {
+  console.log('\n[4/5] Verifying all VN backgrounds, portraits, and Signal Map in dist/assets/vn/ (HTTP 200)...');
+
+  const sources = [
+    fs.readFileSync(VN_ROOMS_PATH, 'utf-8'),
+    fs.readFileSync(SCENE_RUNNER_PATH, 'utf-8'),
+    fs.readFileSync(SIGNAL_MAP_PATH, 'utf-8'),
+  ].join('\n');
+
+  const referenced = new Set();
+  const re = /['"`](?:assets\/vn\/)?((?:scene|map|portrait)_[a-z0-9_]+\.(?:jpg|png))['"`]/g;
+  let m;
+  while ((m = re.exec(sources)) !== null) {
+    referenced.add(m[1]);
+  }
+
+  const expectedList = [...referenced].sort();
+  if (expectedList.length === 0) {
+    throw new Error('No VN assets discovered in vn_rooms.ts / SceneRunner.ts / SignalMap.ts!');
+  }
+
+  // Confirm no hardcoded leading `/assets/vn/` paths exist in VN source files
+  if (/['"`]\/assets\/vn\//.test(sources)) {
+    throw new Error('Hardcoded leading `/assets/vn/` path detected! Must use `${import.meta.env.BASE_URL}assets/vn/...`.');
+  }
+
+  // Spin up ephemeral static server over dist/ to verify real HTTP 200 status for every VN asset
+  const server = http.createServer((req, res) => {
+    const cleanUrl = (req.url || '/').split('?')[0].replace(/^\/+/, '');
+    const filePath = path.join(DIST_DIR, decodeURIComponent(cleanUrl));
+    if (!filePath.startsWith(DIST_DIR) || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+      res.writeHead(404);
+      res.end('Not found');
+      return;
+    }
+    const ext = path.extname(filePath).toLowerCase();
+    const mime = ext === '.png' ? 'image/png' : ext === '.jpg' ? 'image/jpeg' : 'application/octet-stream';
+    res.writeHead(200, { 'Content-Type': mime });
+    fs.createReadStream(filePath).pipe(res);
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  const port = typeof addr === 'object' && addr ? addr.port : 0;
+
+  const failures = [];
+  try {
+    for (const filename of expectedList) {
+      const diskPath = path.join(DIST_DIR, 'assets', 'vn', filename);
+      if (!fs.existsSync(diskPath) || fs.statSync(diskPath).size === 0) {
+        failures.push(`${filename} (missing or empty on disk)`);
+        continue;
+      }
+      const res = await fetch(`http://127.0.0.1:${port}/assets/vn/${encodeURIComponent(filename)}`);
+      if (res.status !== 200) {
+        failures.push(`${filename} (HTTP ${res.status})`);
+      } else {
+        const buf = Buffer.from(await res.arrayBuffer());
+        const isPng = filename.endsWith('.png') && buf[0] === 0x89 && buf[1] === 0x50;
+        const isJpg = filename.endsWith('.jpg') && buf[0] === 0xff && buf[1] === 0xd8;
+        if (!isPng && !isJpg) {
+          failures.push(`${filename} (corrupt image header)`);
+        }
+      }
+    }
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+
+  if (failures.length > 0) {
+    console.error('  [ERROR] VN asset verification failed:');
+    for (const f of failures) console.error(`    - ${f}`);
+    process.exit(1);
+  }
+
+  console.log(`  Verified ${expectedList.length}/${expectedList.length} VN assets present in dist/assets/vn/ with HTTP 200 & valid PNG/JPG headers:`);
+  console.log(`    Portraits : ${expectedList.filter((f) => f.startsWith('portrait_')).join(', ')}`);
+  console.log(`    Map       : ${expectedList.filter((f) => f.startsWith('map_')).join(', ')}`);
+  console.log(`    Scenes    : ${expectedList.filter((f) => f.startsWith('scene_')).length} rooms verified.`);
+}
+
+async function main() {
   console.log('=== HOMEBOUND (1995) — Production Build & itch.io Packager ===\n');
 
   // 1. Run TypeScript typecheck + Vite production build
-  console.log('[1/4] Running TypeScript check & Vite build...');
+  console.log('[1/5] Running TypeScript check & Vite build...');
   execSync('npm run build', { cwd: ROOT, stdio: 'inherit' });
 
   if (!fs.existsSync(DIST_DIR)) {
@@ -49,7 +140,7 @@ function main() {
   }
 
   // 2. Compute total dist/ file count and size in MB
-  console.log('\n[2/4] Auditing dist/ file count and bundle size...');
+  console.log('\n[2/5] Auditing dist/ file count and bundle size...');
   const distFiles = walkFiles(DIST_DIR);
   const totalBytes = distFiles.reduce((sum, filePath) => sum + fs.statSync(filePath).size, 0);
   const totalMb = totalBytes / (1024 * 1024);
@@ -65,7 +156,7 @@ function main() {
   }
 
   // 3. Verify every filename in src/data/audio_cue_sheet.json exists in dist/assets/music/
-  console.log('\n[3/4] Verifying Disc 1 audio tracks in dist/assets/music/...');
+  console.log('\n[3/5] Verifying Disc 1 audio tracks in dist/assets/music/...');
   const cueSheet = JSON.parse(fs.readFileSync(CUE_SHEET_PATH, 'utf-8'));
   const tracks = Array.isArray(cueSheet.tracks) ? cueSheet.tracks : [];
   const distMusicDir = path.join(DIST_DIR, 'assets', 'music');
@@ -87,8 +178,11 @@ function main() {
   }
   console.log(`  Verified ${tracks.length}/${tracks.length} soundtrack files present & non-empty in dist/assets/music/.`);
 
-  // 4. Package dist/ into homebound-itch.zip with index.html at zip root (no nested dist/ folder)
-  console.log('\n[4/4] Packaging dist/ -> homebound-itch.zip (index.html at zip root)...');
+  // 4. Verify all referenced VN backgrounds, portraits, and Signal Map return HTTP 200 in dist/assets/vn/
+  await verifyVnAssetsHttp200();
+
+  // 5. Package dist/ into homebound-itch.zip with index.html at zip root (no nested dist/ folder)
+  console.log('\n[5/5] Packaging dist/ -> homebound-itch.zip (index.html at zip root)...');
   if (fs.existsSync(ZIP_OUTPUT_PATH)) {
     fs.unlinkSync(ZIP_OUTPUT_PATH);
   }
@@ -96,7 +190,6 @@ function main() {
   try {
     execFileSync('zip', ['-r', '-q', ZIP_OUTPUT_PATH, '.'], { cwd: DIST_DIR, stdio: 'inherit' });
   } catch {
-    // Fallback to Python stdlib zipfile if `zip` binary is unavailable
     const pyScript = [
       'import os, sys, zipfile',
       'dist_dir, out_zip = sys.argv[1], sys.argv[2]',
@@ -115,4 +208,7 @@ function main() {
   console.log('\n✓ itch.io & GitHub Pages production package ready!');
 }
 
-main();
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

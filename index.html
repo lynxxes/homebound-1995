@@ -6,10 +6,10 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#0b0c0e" />
+    <meta name="theme-color" content="#060608" />
     <meta
       name="description"
-      content="HOMEBOUND (1995) — 1995 Analog Pixel RPG. Signal Detected on CH-95."
+      content="HOMEBOUND (1995) — 1-Bit Visual Novel, Signal Map & First-Person Raycaster RPG. Signal Detected on CH-95."
     />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -21,8 +21,9 @@
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <title>HOMEBOUND (1995)</title>
   </head>
-  <body style="background:#0b0c0e;overflow:hidden;margin:0;touch-action:none;">
+  <body style="background:#060608;overflow:hidden;margin:0;touch-action:none;">
     <main id="app" aria-label="Homebound 1995 Game Viewport">
+      <!-- Pixel-exact 480x270 canvas stage (Title Screen & Oscilloscope Combat) -->
       <div id="stage-frame">
         <canvas
           id="game-canvas"
@@ -32,7 +33,17 @@
           aria-label="Homebound 1995 480 by 270 pixel canvas"
         ></canvas>
       </div>
-      <div id="touch-controls" aria-label="Touch Gamepad Controls" aria-hidden="true"></div>
+      <!-- Compact touch controls shown ONLY during Battle/Title on touch devices (zero D-pad in VN/Map/Dungeon) -->
+      <div id="touch-controls" aria-label="Battle Touch Controls" aria-hidden="true"></div>
+
+      <!-- Mobile-first 1-Bit VN Room, Interactive Signal Map & First-Person Raycaster views -->
+      <section id="vn-room-root" class="vn-view" aria-label="Visual Novel Room"></section>
+      <section id="vn-map-root" class="vn-view" aria-label="Zone 1 Signal Map"></section>
+      <section id="vn-dungeon-root" class="vn-view" aria-label="First-Person Causeway Dungeon"></section>
+
+      <!-- Hardware Modals & 1-Bit Toast Notifications -->
+      <div id="vn-modal-root" class="hw-modal-root" aria-live="polite"></div>
+      <div id="vn-toast-root" class="vn-toast-root" aria-live="polite"></div>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

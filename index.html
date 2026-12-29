@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#060608" />
     <meta
       name="description"
-      content="HOMEBOUND (1995) — 1-Bit Visual Novel, Signal Map & First-Person Raycaster RPG. Signal Detected on CH-95."
+      content="HOMEBOUND (1995) — Full-Screen 1-Bit First-Person SMT Dungeon Crawler RPG. Signal Detected on CH-95."
     />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -22,26 +22,33 @@
     <title>HOMEBOUND (1995)</title>
   </head>
   <body style="background:#060608;overflow:hidden;margin:0;touch-action:none;">
-    <main id="app" aria-label="Homebound 1995 Game Viewport">
-      <!-- Pixel-exact 480x270 canvas stage (Title Screen & Oscilloscope Combat) -->
+    <main id="app" aria-label="Homebound 1995 Full-Screen SMT Viewport">
+      <!-- Pixel-exact 480x270 canvas stage (Title Screen) -->
       <div id="stage-frame">
         <canvas
           id="game-canvas"
           width="480"
           height="270"
           tabindex="0"
-          aria-label="Homebound 1995 480 by 270 pixel canvas"
+          aria-label="Homebound 1995 Title Screen canvas"
         ></canvas>
       </div>
-      <!-- Compact touch controls shown ONLY during Battle/Title on touch devices (zero D-pad in VN/Map/Dungeon) -->
-      <div id="touch-controls" aria-label="Battle Touch Controls" aria-hidden="true"></div>
+      <!-- Compact touch controls shown ONLY on Title Screen on touch devices -->
+      <div id="touch-controls" aria-label="Title Touch Controls" aria-hidden="true"></div>
 
-      <!-- Mobile-first 1-Bit VN Room, Interactive Signal Map & First-Person Raycaster views -->
-      <section id="vn-room-root" class="vn-view" aria-label="Visual Novel Room"></section>
-      <section id="vn-map-root" class="vn-view" aria-label="Zone 1 Signal Map"></section>
-      <section id="vn-dungeon-root" class="vn-view" aria-label="First-Person Causeway Dungeon"></section>
+      <!-- Full-Bleed 100% Viewport 1-Bit First-Person 3D SMT Crawler (Zero Permanent Sidebar) -->
+      <section id="smt-root" class="smt-view" aria-label="First-Person 3D Exploration"></section>
 
-      <!-- Hardware Modals & 1-Bit Toast Notifications -->
+      <!-- Live-3D Story Dialogue & Optional CG Cut-In Overlay -->
+      <section id="smt-dialogue-root" class="smt-overlay-root" aria-live="polite"></section>
+
+      <!-- Live-3D SMT Turn-Based Battle Overlay -->
+      <section id="smt-battle-root" class="smt-overlay-root" aria-label="First-Person Signal Combat"></section>
+
+      <!-- Zone 1 Signal Map Modal Overlay (opened via [DECK] -> MAP) -->
+      <section id="vn-map-root" class="vn-view smt-map-modal" aria-label="Zone 1 Signal Map"></section>
+
+      <!-- Cassette Deck / Save Deck / System Modals & Toasts -->
       <div id="vn-modal-root" class="hw-modal-root" aria-live="polite"></div>
       <div id="vn-toast-root" class="vn-toast-root" aria-live="polite"></div>
     </main>

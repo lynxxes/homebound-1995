@@ -10,8 +10,10 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT, 'dist');
 const CUE_SHEET_PATH = path.join(ROOT, 'src', 'data', 'audio_cue_sheet.json');
+const SMT_MAPS_PATH = path.join(ROOT, 'src', 'data', 'smt_maps.ts');
+const SMT_ENGINE_PATH = path.join(ROOT, 'src', 'engine', 'SmtDungeonEngine.ts');
+const SMT_DIALOGUE_PATH = path.join(ROOT, 'src', 'ui', 'SmtDialogueOverlay.ts');
 const VN_ROOMS_PATH = path.join(ROOT, 'src', 'data', 'vn_rooms.ts');
-const SCENE_RUNNER_PATH = path.join(ROOT, 'src', 'engine', 'SceneRunner.ts');
 const SIGNAL_MAP_PATH = path.join(ROOT, 'src', 'engine', 'SignalMap.ts');
 const ZIP_OUTPUT_PATH = path.join(ROOT, 'homebound-itch.zip');
 
@@ -33,7 +35,7 @@ function walkFiles(dir) {
 
 /**
  * Extract every VN background (`scene_*.jpg`), map (`map_*.jpg`), and portrait
- * (`portrait_*.png`) referenced in `vn_rooms.ts`, `SceneRunner.ts`, and `SignalMap.ts`,
+ * (`portrait_*.png`) referenced in the SMT & VN source files,
  * verify each file exists non-empty in `dist/assets/vn/`, AND verify HTTP 200 serving
  * over a local ephemeral HTTP server.
  */
@@ -41,8 +43,10 @@ async function verifyVnAssetsHttp200() {
   console.log('\n[4/5] Verifying all VN backgrounds, portraits, and Signal Map in dist/assets/vn/ (HTTP 200)...');
 
   const sources = [
+    fs.readFileSync(SMT_MAPS_PATH, 'utf-8'),
+    fs.readFileSync(SMT_ENGINE_PATH, 'utf-8'),
+    fs.readFileSync(SMT_DIALOGUE_PATH, 'utf-8'),
     fs.readFileSync(VN_ROOMS_PATH, 'utf-8'),
-    fs.readFileSync(SCENE_RUNNER_PATH, 'utf-8'),
     fs.readFileSync(SIGNAL_MAP_PATH, 'utf-8'),
   ].join('\n');
 
@@ -55,10 +59,10 @@ async function verifyVnAssetsHttp200() {
 
   const expectedList = [...referenced].sort();
   if (expectedList.length === 0) {
-    throw new Error('No VN assets discovered in vn_rooms.ts / SceneRunner.ts / SignalMap.ts!');
+    throw new Error('No VN assets discovered in SMT / VN source files!');
   }
 
-  // Confirm no hardcoded leading `/assets/vn/` paths exist in VN source files
+  // Confirm no hardcoded leading `/assets/vn/` paths exist in source files
   if (/['"`]\/assets\/vn\//.test(sources)) {
     throw new Error('Hardcoded leading `/assets/vn/` path detected! Must use `${import.meta.env.BASE_URL}assets/vn/...`.');
   }

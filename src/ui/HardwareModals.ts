@@ -12,6 +12,9 @@ export interface HardwareModalsCallbacks {
   onReturnToTitle: () => void;
   onStateChanged: () => void;
   onShowToast: (text: string, accent?: 'amber' | 'cyan') => void;
+  onOpenMap?: () => void;
+  isDpadEnabled?: () => boolean;
+  onToggleDpad?: (enabled: boolean) => void;
 }
 
 type DeckTab = 'tapes' | 'pack' | 'audio';
@@ -218,6 +221,7 @@ export class HardwareModals {
           <strong>${Math.round(val * 100)}%</strong>
         </label>
       `;
+      const dpadOn = Boolean(this.cb.isDpadEnabled?.());
       bodyHtml = `
         <div class="hw-sliders">
           ${slider('master', 'MASTER VOLUME', this.audio.getMasterVolume())}
@@ -225,7 +229,20 @@ export class HardwareModals {
           ${slider('sfx', 'RETRO SFX', this.audio.getSfxVolume())}
           ${slider('ambience', 'AMBIENCE BED', this.audio.getAmbienceVolume())}
         </div>
+        <div class="hw-list" style="margin-top:12px;">
+          <div class="hw-list-row">
+            <div class="hw-row-info">
+              <strong>THUMB D-PAD OVERLAY</strong>
+              <span>Optional translucent on-screen directional pad</span>
+            </div>
+            <button type="button" class="vn-mini-btn ${dpadOn ? 'amber' : 'cyan'}" data-act="toggle-dpad">
+              ${dpadOn ? 'ON' : 'OFF'}
+            </button>
+          </div>
+        </div>
         <div class="hw-btn-row" style="margin-top:14px;">
+          <button type="button" class="vn-action-btn accent-cyan" data-act="open-map">[ SIGNAL MAP ]</button>
+          <button type="button" class="vn-action-btn accent-amber" data-act="open-save">[ SAVE DECK ]</button>
           <button type="button" class="vn-action-btn accent-danger" data-act="return-title">[ EJECT TAPE &amp; TITLE ]</button>
         </div>
       `;
@@ -240,8 +257,10 @@ export class HardwareModals {
           </div>
           <div class="hw-tabs">
             <button type="button" class="hw-tab ${this.deckTab === 'tapes' ? 'active' : ''}" data-tab="tapes">TAPES</button>
-            <button type="button" class="hw-tab ${this.deckTab === 'pack' ? 'active' : ''}" data-tab="pack">PACK &amp; PARTY</button>
-            <button type="button" class="hw-tab ${this.deckTab === 'audio' ? 'active' : ''}" data-tab="audio">AUDIO</button>
+            <button type="button" class="hw-tab ${this.deckTab === 'pack' ? 'active' : ''}" data-tab="pack">PARTY</button>
+            <button type="button" class="hw-tab ${this.deckTab === 'audio' ? 'active' : ''}" data-tab="audio">SYS</button>
+            <button type="button" class="hw-tab" data-act="open-map">MAP</button>
+            <button type="button" class="hw-tab" data-act="open-save">SAVE</button>
           </div>
           <div class="hw-modal-body">${bodyHtml}</div>
         </div>
@@ -301,6 +320,29 @@ export class HardwareModals {
         if (strong) strong.textContent = `${inp.value}%`;
       });
     });
+
+    this.modalRoot.querySelector('[data-act="toggle-dpad"]')?.addEventListener('click', () => {
+      const next = !Boolean(this.cb.isDpadEnabled?.());
+      this.cb.onToggleDpad?.(next);
+      this.audio.playSfx('ui_confirm');
+      this.cb.onShowToast(`THUMB D-PAD: ${next ? 'ENABLED' : 'HIDDEN'}`, 'cyan');
+      this.renderDeck();
+    });
+
+    this.modalRoot.querySelectorAll('[data-act="open-map"]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        this.audio.playSfx('ui_confirm');
+        this.close();
+        this.cb.onOpenMap?.();
+      })
+    );
+
+    this.modalRoot.querySelectorAll('[data-act="open-save"]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        this.audio.playSfx('ui_confirm');
+        this.openSaveDeck();
+      })
+    );
 
     this.modalRoot.querySelector('[data-act="return-title"]')?.addEventListener('click', () => {
       this.audio.playSfx('tape_load');

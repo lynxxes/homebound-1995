@@ -3,34 +3,43 @@ import '@fontsource/silkscreen/400.css';
 import '@fontsource/silkscreen/700.css';
 import './styles.css';
 
-import { BattleScene, type BattleVictoryResult } from './battle/BattleScene';
 import { AudioManager } from './audio/AudioManager';
+import { SmtBattleOverlay, type SmtBattleResult } from './battle/SmtBattleOverlay';
+import { resolveLegacyMapId } from './data/smt_maps';
+import { VN_POST_BATTLE_EVENTS } from './data/vn_rooms';
 import { resolveBaseUrl } from './engine/AssetUrl';
-import { DungeonCrawler } from './engine/DungeonCrawler';
 import { InputManager } from './engine/InputManager';
 import { VIRTUAL_HEIGHT, VIRTUAL_WIDTH } from './engine/Palette';
 import { SaveManager, type SaveSlotData } from './engine/SaveManager';
-import { SceneRunner } from './engine/SceneRunner';
 import { SignalMap } from './engine/SignalMap';
-import { SpriteCache } from './engine/SpriteCache';
+import { SmtDungeonEngine } from './engine/SmtDungeonEngine';
 import { TouchControls } from './input/TouchControls';
 import { HardwareModals } from './ui/HardwareModals';
+import { SmtDialogueOverlay } from './ui/SmtDialogueOverlay';
 import { TitleScreen } from './ui/TitleScreen';
 import type { BattleLaunchSpec } from './world/MapTypes';
 
-type ActiveMode = 'title' | 'vn' | 'map' | 'dungeon' | 'battle';
+type ActiveMode = 'title' | 'smt' | 'map';
 
 /**
- * HOMEBOUND (1995) — Mobile-First 1-Bit Visual Novel × Signal Map × Raycaster Dungeon × Oscilloscope Combat
+ * HOMEBOUND (1995) — Full-Screen 1-Bit First-Person SMT Dungeon Crawler
+ *
+ * - Title Screen (480x270 pixel-art cassette deck)
+ * - 100% Full-Bleed First-Person 3D Grid Exploration (`SmtDungeonEngine`) across
+ *   Mercer House 1F/2F, Backyard & Sycamore Creek, and Zone 1: The Drift
+ * - Live-3D Story Dialogue Overlay with transparent cutout portraits & optional scene CG cut-ins
+ * - Seamless SMT Turn-Based Random Encounters & Boss Combat directly over the live 3D corridor
+ * - Translucent Floating HUD (Top-Left Auto-Map + Location Stamp, Top-Right Signal Threat Radar + [DECK])
  */
 function bootstrap(): void {
   const appRoot = document.getElementById('app');
   const stageFrame = document.getElementById('stage-frame');
   const touchRoot = document.getElementById('touch-controls');
   const canvas = document.getElementById('game-canvas') as HTMLCanvasElement | null;
-  const vnRoomRoot = document.getElementById('vn-room-root');
+  const smtRoot = document.getElementById('smt-root');
+  const smtDialogueRoot = document.getElementById('smt-dialogue-root');
+  const smtBattleRoot = document.getElementById('smt-battle-root');
   const vnMapRoot = document.getElementById('vn-map-root');
-  const vnDungeonRoot = document.getElementById('vn-dungeon-root');
   const vnModalRoot = document.getElementById('vn-modal-root');
   const vnToastRoot = document.getElementById('vn-toast-root');
 
@@ -38,9 +47,10 @@ function bootstrap(): void {
     !canvas ||
     !appRoot ||
     !stageFrame ||
-    !vnRoomRoot ||
+    !smtRoot ||
+    !smtDialogueRoot ||
+    !smtBattleRoot ||
     !vnMapRoot ||
-    !vnDungeonRoot ||
     !vnModalRoot ||
     !vnToastRoot
   ) {
@@ -56,15 +66,12 @@ function bootstrap(): void {
   }
   ctx.imageSmoothingEnabled = false;
 
-  // Shared core engine systems (preserved intact!)
   const input = new InputManager(canvas);
   const audio = new AudioManager();
   const saves = new SaveManager();
-  const sprites = new SpriteCache();
 
   let touchControls: TouchControls | null = null;
   let activeMode: ActiveMode = 'title';
-  let battleReturnMode: 'vn' | 'dungeon' = 'vn';
 
   const applyCanvasScale = (): void => {
     const vw = stageFrame.clientWidth || document.documentElement.clientWidth || window.innerWidth;
@@ -102,75 +109,40 @@ function bootstrap(): void {
 
   const setMode = (next: ActiveMode): void => {
     activeMode = next;
-    const isDomUi = next === 'vn' || next === 'map' || next === 'dungeon';
-    appRoot.classList.toggle('vn-mode', isDomUi);
+    const isFullScreenDom = next === 'smt' || next === 'map';
+    appRoot.classList.toggle('vn-mode', isFullScreenDom);
+    appRoot.classList.toggle('smt-active', next === 'smt');
 
-    if (next !== 'vn') sceneRunner.hide();
-    if (next !== 'map') signalMap.hide();
-    if (next !== 'dungeon') dungeonCrawler.hide();
-
-    if (next === 'vn') sceneRunner.show();
-    if (next === 'map') signalMap.show(sceneRunner.getCurrentRoomId());
-    if (next === 'dungeon') dungeonCrawler.enter(false);
-
-    if (!isDomUi) {
+    if (next === 'title') {
+      smtEngine.hide();
+      signalMap.hide();
+      dialogueOverlay.close();
+      battleOverlay.close();
       window.requestAnimationFrame(() => {
         applyCanvasScale();
         canvas.focus({ preventScroll: true });
       });
+    } else if (next === 'smt') {
+      signalMap.hide();
+      smtEngine.show();
+    } else if (next === 'map') {
+      signalMap.show(smtEngine.getCurrentMapId());
     }
   };
 
-  const battle = new BattleScene(input, audio, saves, sprites);
-
-  const launchBattle = (spec: BattleLaunchSpec, returnTo: 'vn' | 'dungeon'): void => {
-    battleReturnMode = returnTo;
-    battle.startEncounter(
-      spec.enemyId,
-      {
-        onVictory: (result: BattleVictoryResult) => {
-          if (spec.defeatedFlag) {
-            saves.setFlag(spec.defeatedFlag, true);
-          }
-          if (battleReturnMode === 'dungeon') {
-            setMode('dungeon');
-            modals.showToast(
-              result.pacified ? 'SIGNAL QUIETED! PATH CLEAR' : 'STATIC CLEARED!',
-              'amber'
-            );
-          } else {
-            setMode('vn');
-            const followUp =
-              result.pacified && spec.onSpareEventId
-                ? spec.onSpareEventId
-                : spec.onDefeatEventId;
-            sceneRunner.playPostBattleEvent(followUp);
-          }
-        },
-        onRewind: () => {
-          const slot = saves.getActiveSlot();
-          const reloaded = slot ? saves.loadSlot(slot) : null;
-          if (reloaded) {
-            loadSaveIntoVn(reloaded, false);
-          } else {
-            saves.healActiveParty();
-            setMode(battleReturnMode);
-          }
-        },
-        onReturnTitle: () => {
-          saves.ejectActiveTape();
-          setMode('title');
-          titleScreen.resetToMain();
-        },
-      },
-      { cueId: spec.cueId }
-    );
-    setMode('battle');
+  const syncEngineOverlayDim = (): void => {
+    if (battleOverlay.isOpen()) {
+      smtEngine.setOverlayState('battle');
+    } else if (dialogueOverlay.isOpen()) {
+      smtEngine.setOverlayState('dialogue');
+    } else {
+      smtEngine.setOverlayState('explore');
+    }
   };
 
-  const modals = new HardwareModals(vnModalRoot, vnToastRoot, audio, saves, {
+  const modals: HardwareModals = new HardwareModals(vnModalRoot, vnToastRoot, audio, saves, {
     onLoadedTape: (loaded: SaveSlotData) => {
-      loadSaveIntoVn(loaded, false);
+      loadSaveIntoSmt(loaded, false);
       modals.showToast(`LOADED TAPE ${loaded.slot}`, 'cyan');
     },
     onReturnToTitle: () => {
@@ -178,57 +150,121 @@ function bootstrap(): void {
       titleScreen.resetToMain();
     },
     onStateChanged: () => {
-      sceneRunner.refreshSidebarStats();
+      smtEngine.refreshPromptAndRadar();
+    },
+    onShowToast: (text, accent) => modals.showToast(text, accent),
+    onOpenMap: () => {
+      if (saves.getFlag('zone1_map_unlocked') || smtEngine.getCurrentMap().act === 'ACT I') {
+        setMode('map');
+      } else {
+        modals.showToast('SIGNAL MAP UNLOCKS IN THE DRIFT (ZONE 1)', 'cyan');
+      }
+    },
+    isDpadEnabled: (): boolean => smtEngine.isDpadEnabled(),
+    onToggleDpad: (enabled: boolean) => smtEngine.setDpadEnabled(enabled),
+  });
+
+  const battleOverlay = new SmtBattleOverlay(smtBattleRoot, audio, saves, {
+    onBattleEnd: (result: SmtBattleResult, spec: BattleLaunchSpec) => {
+      if (!result.fled && spec.defeatedFlag) {
+        saves.setFlag(spec.defeatedFlag, true);
+      }
+      // Restore current map BGM cleanly
+      const map = smtEngine.getCurrentMap();
+      void audio.playCue(map.cueId);
+      audio.setAmbience(map.ambienceId, 1.0);
+      syncEngineOverlayDim();
+      smtEngine.refreshPromptAndRadar();
+
+      if (!result.fled) {
+        const followId =
+          result.pacified && spec.onSpareEventId ? spec.onSpareEventId : spec.onDefeatEventId;
+        const postLines = followId ? VN_POST_BATTLE_EVENTS[followId] : undefined;
+        if (postLines && postLines.length > 0) {
+          dialogueOverlay.startDialogue({ lines: postLines });
+        }
+      }
+    },
+    onRewind: () => {
+      const slot = saves.getActiveSlot();
+      const reloaded = slot ? saves.loadSlot(slot) : null;
+      if (reloaded) {
+        loadSaveIntoSmt(reloaded, false);
+      } else {
+        saves.healActiveParty();
+        syncEngineOverlayDim();
+      }
+    },
+    onReturnTitle: () => {
+      saves.ejectActiveTape();
+      setMode('title');
+      titleScreen.resetToMain();
     },
     onShowToast: (text, accent) => modals.showToast(text, accent),
   });
 
-  const sceneRunner = new SceneRunner(vnRoomRoot, audio, saves, {
-    onOpenMap: () => setMode('map'),
-    onOpenDungeon: () => {
-      dungeonCrawler.enter(true);
-      setMode('dungeon');
-    },
-    onOpenDeck: () => modals.openDeck('tapes'),
+  const launchSmtBattle = (spec: BattleLaunchSpec): void => {
+    smtEngine.triggerGlitchFlash(0.24);
+    battleOverlay.startEncounter(spec);
+    syncEngineOverlayDim();
+  };
+
+  const dialogueOverlay = new SmtDialogueOverlay(smtDialogueRoot, audio, saves, {
+    onOpenOverlay: () => syncEngineOverlayDim(),
+    onCloseOverlay: () => syncEngineOverlayDim(),
     onOpenSave: () => modals.openSaveDeck(),
-    onStartBattle: (spec) => launchBattle(spec, 'vn'),
+    onOpenMap: () => setMode('map'),
+    onStartBattle: (spec) => launchSmtBattle(spec),
     onActComplete: () => modals.openActEnd(),
     onShowToast: (text, accent) => modals.showToast(text, accent),
   });
 
+  const smtEngine: SmtDungeonEngine = new SmtDungeonEngine(smtRoot, audio, saves, {
+    onOpenDeck: () => modals.openDeck('tapes'),
+    onOpenSave: () => modals.openSaveDeck(),
+    onOpenMap: () => setMode('map'),
+    onStartDialogue: (opts) => dialogueOverlay.startDialogue(opts),
+    onShowCutInOnly: (sceneImage, title, onDone) =>
+      dialogueOverlay.showCutInOnly(sceneImage, title, onDone),
+    onStartBattle: (spec) => launchSmtBattle(spec),
+    onShowToast: (text, accent) => modals.showToast(text, accent),
+    isBlockedByOverlay: (): boolean =>
+      modals.isOpen() || dialogueOverlay.isOpen() || battleOverlay.isOpen() || activeMode !== 'smt',
+  });
+
   const signalMap = new SignalMap(vnMapRoot, audio, saves, {
     onTravelToRoom: (roomId: string) => {
-      setMode('vn');
-      sceneRunner.enterRoom(roomId, { fade: true });
+      setMode('smt');
+      if (roomId === 'DRF_03') {
+        // Drop right inside the warm amber Bus Stop Safe Zone facing Maya & Camp Lantern!
+        smtEngine.enterMap('DRF_01', {
+          x: 2,
+          y: 4,
+          dir: 3,
+          fade: true,
+          cutInScene: 'assets/vn/scene_drf_03_bus_stop.jpg',
+          cutInTitle: 'BUS STOP (SAFE) // AMBER CAMP LANTERN',
+        });
+      } else {
+        smtEngine.enterMap(resolveLegacyMapId(roomId), { fade: true });
+      }
     },
     onOpenDeck: () => modals.openDeck('tapes'),
     onOpenSave: () => modals.openSaveDeck(),
     onShowToast: (text, accent) => modals.showToast(text, accent),
   });
 
-  const dungeonCrawler = new DungeonCrawler(vnDungeonRoot, audio, saves, {
-    onReachBossChamber: () => {
-      setMode('vn');
-      sceneRunner.enterRoom('DRF_08', { fade: true });
-    },
-    onExitToMap: () => setMode('map'),
-    onOpenDeck: () => modals.openDeck('tapes'),
-    onStartBattle: (spec) => launchBattle(spec, 'dungeon'),
-    onShowToast: (text, accent) => modals.showToast(text, accent),
-  });
-
-  const loadSaveIntoVn = (save: SaveSlotData, isNewTape: boolean): void => {
+  const loadSaveIntoSmt = (save: SaveSlotData, isNewTape: boolean): void => {
     audio.setBattleAmbienceDucking(false);
     audio.syncCassetteFromSave(save);
-    // Map legacy overworld mapIds cleanly into our VN room IDs
-    let targetRoom = save.mapId;
-    if (targetRoom === 'mercer_house') targetRoom = 'OAK_01';
-    else if (targetRoom === 'oakhaven_town') targetRoom = 'OAK_05';
-    else if (targetRoom === 'outskirts_culvert') targetRoom = 'DRF_01';
-    if (!targetRoom) targetRoom = 'OAK_01';
-
-    setMode('vn');
-    sceneRunner.enterRoom(targetRoom, { fade: false, skipIntro: !isNewTape });
+    const targetMap = resolveLegacyMapId(save.mapId);
+    setMode('smt');
+    smtEngine.enterMap(targetMap, {
+      x: isNewTape ? undefined : save.playerPos?.x || undefined,
+      y: isNewTape ? undefined : save.playerPos?.y || undefined,
+      fade: false,
+      skipIntro: !isNewTape,
+    });
   };
 
   const titleScreen = new TitleScreen(
@@ -236,55 +272,51 @@ function bootstrap(): void {
     audio,
     saves,
     (save: SaveSlotData, isNewTape: boolean) => {
-      loadSaveIntoVn(save, isNewTape);
+      loadSaveIntoSmt(save, isNewTape);
     }
   );
 
-  // Keyboard shortcuts for VN/Map/Dungeon (Z/Enter advance dialogue, C/Esc open Cassette Deck)
+  // Global keyboard shortcuts for Overlays (Modals, Live-3D Dialogue, Signal Map)
   window.addEventListener('keydown', (e) => {
     if (modals.isOpen()) {
-      if (e.key === 'Escape' || e.key === 'x' || e.key === 'X') {
+      if (e.key === 'Escape' || e.key === 'x' || e.key === 'X' || e.key === 'Tab') {
         e.preventDefault();
         modals.close();
       }
       return;
     }
-    if (activeMode === 'vn') {
-      if (e.key === 'z' || e.key === 'Z' || e.key === 'Enter' || e.key === ' ') {
+
+    if (dialogueOverlay.isOpen()) {
+      if (e.key === ' ' || e.key === 'Enter' || e.key === 'z' || e.key === 'Z' || e.key === 'e' || e.key === 'E') {
         e.preventDefault();
-        sceneRunner.handleAdvanceTap();
-      } else if (e.key === 'c' || e.key === 'C' || e.key === 'Escape') {
-        e.preventDefault();
-        audio.playSfx('ui_confirm');
-        modals.openDeck('tapes');
+        dialogueOverlay.handleAdvance();
       }
-    } else if (activeMode === 'map') {
-      if (e.key === 'Enter' || e.key === 'z' || e.key === 'Z') {
+      return;
+    }
+
+    if (activeMode === 'map') {
+      if (e.key === 'Enter' || e.key === 'z' || e.key === 'Z' || e.key === ' ') {
         e.preventDefault();
         signalMap.travelSelected();
-      } else if (e.key === 'c' || e.key === 'C' || e.key === 'Escape') {
+      } else if (e.key === 'Escape' || e.key === 'm' || e.key === 'M' || e.key === 'Tab') {
         e.preventDefault();
-        modals.openDeck('tapes');
-      }
-    } else if (activeMode === 'dungeon') {
-      if (e.key === 'c' || e.key === 'C' || e.key === 'Escape') {
-        e.preventDefault();
-        modals.openDeck('tapes');
+        setMode('smt');
       }
     }
   });
 
   // Unlock Web Audio cleanly on first pointer/touch anywhere
-  const unlockOnce = (): void => {
-    audio.unlock();
-  };
-  window.addEventListener('pointerdown', unlockOnce, { passive: true });
+  window.addEventListener(
+    'pointerdown',
+    () => {
+      audio.unlock();
+    },
+    { passive: true }
+  );
 
-  // Focus canvas so Arrow/WASD/Z/X/C work immediately on Title Screen
   canvas.focus({ preventScroll: true });
 
-  // Register PWA service worker on deployed HTTPS hosts (e.g., GitHub Pages);
-  // skip on localhost/127.0.0.1 and embedded iframes (itch.io) to prevent stale/sandboxed SW intercepts.
+  // Register PWA service worker on deployed HTTPS hosts (skip localhost & iframes)
   const isTopLevelWindow = (() => {
     try {
       return window.self === window.top;
@@ -306,28 +338,22 @@ function bootstrap(): void {
       .catch(() => undefined);
   }
 
-  // Deterministic clamped-dt 60 FPS loop
+  // Deterministic 60 FPS loop (keeps live 3D raycaster animating softly behind Dialogue & Battle!)
   let lastTime = performance.now();
   const frame = (now: number): void => {
     const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
     lastTime = now;
 
-    if (activeMode === 'title' || activeMode === 'battle') {
+    if (activeMode === 'title') {
       input.update(dt);
       ctx.imageSmoothingEnabled = false;
-      if (activeMode === 'title') {
-        titleScreen.update(dt);
-        titleScreen.render(ctx);
-      } else {
-        battle.update(dt);
-        battle.render(ctx);
-      }
-    } else if (activeMode === 'vn') {
-      sceneRunner.update(dt);
+      titleScreen.update(dt);
+      titleScreen.render(ctx);
+    } else if (activeMode === 'smt') {
+      smtEngine.update(dt);
+      dialogueOverlay.update(dt);
     } else if (activeMode === 'map') {
       signalMap.update(dt);
-    } else if (activeMode === 'dungeon') {
-      dungeonCrawler.update(dt);
     }
 
     window.requestAnimationFrame(frame);

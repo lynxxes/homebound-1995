@@ -1,4 +1,4 @@
-const CACHE_NAME = 'homebound-1995-v3';
+const CACHE_NAME = 'homebound-1995-v4';
 const CORE_ASSETS = [
   './',
   './index.html',

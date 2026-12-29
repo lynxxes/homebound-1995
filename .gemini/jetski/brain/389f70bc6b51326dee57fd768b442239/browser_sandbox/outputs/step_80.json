@@ -1,0 +1,1 @@
+{"ok":true,"action":"script","intent":"Test holding ArrowUp for 80ms to see if Cassette Deck moves from TAPE B to TAPE A","value":{"step":"tested_hold_arrow_up"},"saved_to":"/home/antigravity/.gemini/jetski/brain/389f70bc6b51326dee57fd768b442239/browser_sandbox/outputs/step_80.json","has_screenshot":true,"has_hud":true}

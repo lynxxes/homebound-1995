@@ -1,0 +1,904 @@
+{
+  "tracks": [
+    {
+      "id": "001",
+      "number": 1,
+      "title": "Homebound (Main Title Theme)",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Title Screen (`MAIN_MENU`)",
+      "feel": "76 BPM, D Major / B Minor",
+      "file": "assets/audio/ost/001.ogg"
+    },
+    {
+      "id": "002",
+      "number": 2,
+      "title": "Channel 2 (File Select & Menu)",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Save/Load Screen",
+      "feel": "84 BPM, G Major",
+      "file": "assets/audio/ost/002.ogg"
+    },
+    {
+      "id": "003",
+      "number": 3,
+      "title": "October 14, 1995 (Oakhaven Dusk)",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Prologue Intro (`OAK_01`)",
+      "feel": "68 BPM, A Minor",
+      "file": "assets/audio/ost/003.ogg"
+    },
+    {
+      "id": "004",
+      "number": 4,
+      "title": "Cold Green Beans",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Mercer Kitchen & Living Room (`OAK_01`\u2013`OAK_02`)",
+      "feel": "72 BPM, E Minor",
+      "file": "assets/audio/ost/004.ogg"
+    },
+    {
+      "id": "005",
+      "number": 5,
+      "title": "Step Four, Step Nine",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Upstairs Hallway & Sam's Room (`OAK_03`)",
+      "feel": "92 BPM, C Major",
+      "file": "assets/audio/ost/005.ogg"
+    },
+    {
+      "id": "006",
+      "number": 6,
+      "title": "Static Lullaby (Danny's Bedroom)",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Danny's Room (`OAK_04`) \u2014 **Danny's Core Leitmotif**",
+      "feel": "78 BPM, G Major (slightly detuned B-string)",
+      "file": "assets/audio/ost/006.ogg"
+    },
+    {
+      "id": "007",
+      "number": 7,
+      "title": "Backyard Static",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Mercer Backyard (`OAK_05`)",
+      "feel": "104 BPM, A Minor",
+      "file": "assets/audio/ost/007.ogg"
+    },
+    {
+      "id": "008",
+      "number": 8,
+      "title": "Garage Demo '95 (Cassette \\#01 \u2014 Tutorial Battle)",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Prologue Battle vs. Travis & Gabe (`OAK_05`)",
+      "feel": "138 BPM, E Minor",
+      "file": "assets/audio/ost/008.ogg"
+    },
+    {
+      "id": "009",
+      "number": 9,
+      "title": "Black Water Rising",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Sycamore Creek Escape (`OAK_06`)",
+      "feel": "152 BPM, D Minor",
+      "file": "assets/audio/ost/009.ogg"
+    },
+    {
+      "id": "010",
+      "number": 10,
+      "title": "Take Care of the Jacket, Kiddo",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Sycamore Creek Culvert Sacrifice (`OAK_07`)",
+      "feel": "64 BPM, B Minor",
+      "file": "assets/audio/ost/010.ogg"
+    },
+    {
+      "id": "011",
+      "number": 11,
+      "title": "Snow on Channel 3",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Zone 1 Overworld (`DRF_01`\u2013`DRF_02`) \u2014 **The Drift Leitmotif**",
+      "feel": "74 BPM, F\\# Minor",
+      "file": "assets/audio/ost/011.ogg"
+    },
+    {
+      "id": "012",
+      "number": 12,
+      "title": "Puddle Reflection (Standard Drift Battle)",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Act I Random Encounters (`DRF` / `OVR`)",
+      "feel": "126 BPM, C Minor",
+      "file": "assets/audio/ost/012.ogg"
+    },
+    {
+      "id": "013",
+      "number": 13,
+      "title": "Amber Lamp (The Bus Stop That Never Comes)",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Safe Zone (`DRF_03`)",
+      "feel": "70 BPM, Eb Major",
+      "file": "assets/audio/ost/013.ogg"
+    },
+    {
+      "id": "014",
+      "number": 14,
+      "title": "Recess Bell at Dusk",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "The Sunken Schoolyard (`DRF_04`)",
+      "feel": "80 BPM, D Minor",
+      "file": "assets/audio/ost/014.ogg"
+    },
+    {
+      "id": "015",
+      "number": 15,
+      "title": "Recess Shoegaze '93 (Cassette \\#02)",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Battle BGM Override",
+      "feel": "118 BPM, A Major",
+      "file": "assets/audio/ost/015.ogg"
+    },
+    {
+      "id": "016",
+      "number": 16,
+      "title": "Ringing in the Fog (Service Station Payphone)",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Flooded Service Station (`DRF_05`)",
+      "feel": "76 BPM, G Minor",
+      "file": "assets/audio/ost/016.ogg"
+    },
+    {
+      "id": "017",
+      "number": 17,
+      "title": "High Voltage Drizzle",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Power-Line Causeway (`DRF_06`)",
+      "feel": "112 BPM, E Minor",
+      "file": "assets/audio/ost/017.ogg"
+    },
+    {
+      "id": "018",
+      "number": 18,
+      "title": "Creekside Drone (Cassette \\#03)",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Battle BGM Override",
+      "feel": "122 BPM, C\\# Minor",
+      "file": "assets/audio/ost/018.ogg"
+    },
+    {
+      "id": "019",
+      "number": 19,
+      "title": "Undertow Feedback (Boss: The Culvert Leviathan)",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Zone 1 Boss (`DRF_08`)",
+      "feel": "142 BPM, D Minor",
+      "file": "assets/audio/ost/019.ogg"
+    },
+    {
+      "id": "020",
+      "number": 20,
+      "title": "Resolve Achieved! (Victory Fanfare)",
+      "disc": "DISC 1 \u2014 OAKHAVEN, THE FLOOD & THE DROWNED OUTSKIRTS (Tracks 01\u201320)",
+      "usage": "Post-Battle Victory Screen",
+      "feel": "116 BPM, G Major",
+      "file": "assets/audio/ost/020.ogg"
+    },
+    {
+      "id": "021",
+      "number": 21,
+      "title": "Weeds & Sparks",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Overpass Approach (`OVR_01`)",
+      "feel": "118 BPM, A Minor",
+      "file": "assets/audio/ost/021.ogg"
+    },
+    {
+      "id": "022",
+      "number": 22,
+      "title": "Graphite & Feedback (Maya's Battle Theme)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Overpass Ambush & Maya Synergy (`OVR_01`)",
+      "feel": "134 BPM, E Major",
+      "file": "assets/audio/ost/022.ogg"
+    },
+    {
+      "id": "023",
+      "number": 23,
+      "title": "Under the Overpass (Maya's Campfire)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Zone 2 Safe Hub (`OVR_02`)",
+      "feel": "74 BPM, F Major",
+      "file": "assets/audio/ost/023.ogg"
+    },
+    {
+      "id": "024",
+      "number": 24,
+      "title": "Paper Moon Sketches (Maya's Theme)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Maya Character Moments \u2014 **Maya's Core Leitmotif**",
+      "feel": "82 BPM, 3/4 Waltz, D Major",
+      "file": "assets/audio/ost/024.ogg"
+    },
+    {
+      "id": "025",
+      "number": 25,
+      "title": "Exit 14 Nowhere",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Suspended Highway & Broken Viaduct (`OVR_03`, `OVR_05`)",
+      "feel": "98 BPM, G Minor",
+      "file": "assets/audio/ost/025.ogg"
+    },
+    {
+      "id": "026",
+      "number": 26,
+      "title": "Exact Change Only (Tollbooth Shop)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Zone Shops (`OVR_03`, `NEO_02`, `SUB_02`)",
+      "feel": "108 BPM, Bb Major",
+      "file": "assets/audio/ost/026.ogg"
+    },
+    {
+      "id": "027",
+      "number": 27,
+      "title": "42 Miles to Nowhere",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Lake George Billboard Overlook (`OVR_04`)",
+      "feel": "68 BPM, C Major",
+      "file": "assets/audio/ost/027.ogg"
+    },
+    {
+      "id": "028",
+      "number": 28,
+      "title": "Overpass Acoustic '94 (Cassette \\#04)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Battle BGM Override",
+      "feel": "114 BPM, G Major",
+      "file": "assets/audio/ost/028.ogg"
+    },
+    {
+      "id": "029",
+      "number": 29,
+      "title": "Midnight Thruway (Cassette \\#05)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Battle BGM Override",
+      "feel": "132 BPM, A Minor",
+      "file": "assets/audio/ost/029.ogg"
+    },
+    {
+      "id": "030",
+      "number": 30,
+      "title": "Lost Collar (Boss: The Stray Alpha)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Zone 2 Finale Mini-Boss (`OVR_06`)",
+      "feel": "140 BPM, E Minor",
+      "file": "assets/audio/ost/030.ogg"
+    },
+    {
+      "id": "031",
+      "number": 31,
+      "title": "Quarter in the Rain (The Neon Coast)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Boardwalk Entrance & Midway (`NEO_01`\u2013`NEO_02`)",
+      "feel": "92 BPM, Ab Major",
+      "file": "assets/audio/ost/031.ogg"
+    },
+    {
+      "id": "032",
+      "number": 32,
+      "title": "Four Flashes in '95 (The Photo Booth)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Sam & Maya Photo Booth Scene (`NEO_03`)",
+      "feel": "76 BPM, F Major",
+      "file": "assets/audio/ost/032.ogg"
+    },
+    {
+      "id": "033",
+      "number": 33,
+      "title": "8-Bit Static Blues (Starlight Pixel Arcade)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Arcade Floor & Maintenance Corridor (`NEO_04`\u2013`NEO_05`)",
+      "feel": "124 BPM, C Minor",
+      "file": "assets/audio/ost/033.ogg"
+    },
+    {
+      "id": "034",
+      "number": 34,
+      "title": "Soundwave Punk (Vesper's Theme)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Vesper Character Moments (`NEO_04`, `NEO_10`)",
+      "feel": "136 BPM, B Minor",
+      "file": "assets/audio/ost/034.ogg"
+    },
+    {
+      "id": "035",
+      "number": 35,
+      "title": "Cosmic Gutter (Saltwater Lanes)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Sunken Bowling Alley (`NEO_06`)",
+      "feel": "96 BPM, Db Major",
+      "file": "assets/audio/ost/035.ogg"
+    },
+    {
+      "id": "036",
+      "number": 36,
+      "title": "Boardwalk Synthwave '91 (Cassette \\#06)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Battle BGM Override",
+      "feel": "128 BPM, F Minor",
+      "file": "assets/audio/ost/036.ogg"
+    },
+    {
+      "id": "037",
+      "number": 37,
+      "title": "Above the Neon Rain (Ferris Wheel Gondola)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Ferris Wheel Story Scene (`NEO_07`)",
+      "feel": "78 BPM, Eb Major",
+      "file": "assets/audio/ost/037.ogg"
+    },
+    {
+      "id": "038",
+      "number": 38,
+      "title": "Polybius Punk (Cassette \\#07)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Battle BGM Override",
+      "feel": "154 BPM, G Minor",
+      "file": "assets/audio/ost/038.ogg"
+    },
+    {
+      "id": "039",
+      "number": 39,
+      "title": "CONTINUE? (9... 8... 7...) (Boss: The High-Score Phantom)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Zone 3 Boss (`NEO_11`)",
+      "feel": "148 BPM, C Minor",
+      "file": "assets/audio/ost/039.ogg"
+    },
+    {
+      "id": "040",
+      "number": 40,
+      "title": "Turn Back, Sam (The Clear Signal)",
+      "disc": "DISC 2 \u2014 THE QUIET OVERPASS & THE NEON COAST (Tracks 21\u201340)",
+      "usage": "Zone 3 Climax Walkie-Talkie Warning (`NEO_12`)",
+      "feel": "66 BPM, A Minor",
+      "file": "assets/audio/ost/040.ogg"
+    },
+    {
+      "id": "041",
+      "number": 41,
+      "title": "Scrapyard Gospel (The Iron Wastes)",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Zone 4 Overworld (`IRN_01`\u2013`IRN_02`, `IRN_07`)",
+      "feel": "94 BPM, D Minor",
+      "file": "assets/audio/ost/041.ogg"
+    },
+    {
+      "id": "042",
+      "number": 42,
+      "title": "Operators Are Standing By! (Rivet's Theme)",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Meeting Rivet (`IRN_03`)",
+      "feel": "116 BPM, C Major",
+      "file": "assets/audio/ost/042.ogg"
+    },
+    {
+      "id": "043",
+      "number": 43,
+      "title": "Scrap-Metal Stomp (Act II Battle Theme)",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Mid-Game Standard Battles (`IRN` / `SUB`)",
+      "feel": "132 BPM, E Minor",
+      "file": "assets/audio/ost/043.ogg"
+    },
+    {
+      "id": "044",
+      "number": 44,
+      "title": "AM Radio Midnight (Scrap-Town Bus Camp)",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Zone 4 Safe Hub (`IRN_04`)",
+      "feel": "80 BPM, G Major",
+      "file": "assets/audio/ost/044.ogg"
+    },
+    {
+      "id": "045",
+      "number": 45,
+      "title": "Cathode Dusk (Dead-TV Valley)",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Dead-TV Valley (`IRN_05`)",
+      "feel": "86 BPM, F\\# Minor",
+      "file": "assets/audio/ost/045.ogg"
+    },
+    {
+      "id": "046",
+      "number": 46,
+      "title": "Three Hours After School (Muffler Shop Ghost-Bay)",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Optional Side Dungeon (`IRN_06`)",
+      "feel": "84 BPM, A Minor",
+      "file": "assets/audio/ost/046.ogg"
+    },
+    {
+      "id": "047",
+      "number": 47,
+      "title": "Rust Belt Metal '92 (Cassette \\#08)",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Battle BGM Override",
+      "feel": "156 BPM, E Minor",
+      "file": "assets/audio/ost/047.ogg"
+    },
+    {
+      "id": "048",
+      "number": 48,
+      "title": "Wall of Ten Thousand Amps",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "The Amplifier Wall (`IRN_08`)",
+      "feel": "70 BPM, C Minor",
+      "file": "assets/audio/ost/048.ogg"
+    },
+    {
+      "id": "049",
+      "number": 49,
+      "title": "Feedback Lullaby (Cassette \\#09)",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Battle BGM Override",
+      "feel": "120 BPM, D Minor",
+      "file": "assets/audio/ost/049.ogg"
+    },
+    {
+      "id": "050",
+      "number": 50,
+      "title": "11 on the Dial (Boss: The Feedback Crusher)",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Zone 4 Boss (`IRN_10`)",
+      "feel": "144 BPM, D Minor",
+      "file": "assets/audio/ost/050.ogg"
+    },
+    {
+      "id": "051",
+      "number": 51,
+      "title": "Five O'Clock Forever (The Quiet Suburbs)",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Zone 5 Overworld (`SUB_01`\u2013`SUB_03`)",
+      "feel": "86 BPM, A Major",
+      "file": "assets/audio/ost/051.ogg"
+    },
+    {
+      "id": "052",
+      "number": 52,
+      "title": "Linden's Corner Mart",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Neighborhood Deli (`SUB_02`)",
+      "feel": "102 BPM, C Major",
+      "file": "assets/audio/ost/052.ogg"
+    },
+    {
+      "id": "053",
+      "number": 53,
+      "title": "Unpacked Boxes",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Moving Van Sidequest (`SUB_04`)",
+      "feel": "76 BPM, E Minor",
+      "file": "assets/audio/ost/053.ogg"
+    },
+    {
+      "id": "054",
+      "number": 54,
+      "title": "Dewey Decimal Dusk",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Maplecrest Public Library (`SUB_05`)",
+      "feel": "82 BPM, G Major",
+      "file": "assets/audio/ost/054.ogg"
+    },
+    {
+      "id": "055",
+      "number": 55,
+      "title": "5:00 PM Autumn Shoegaze (Cassette \\#10)",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Battle BGM Override",
+      "feel": "116 BPM, D Major",
+      "file": "assets/audio/ost/055.ogg"
+    },
+    {
+      "id": "056",
+      "number": 56,
+      "title": "Creekside Gazebo (Vesper & Rivet's Talk)",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Optional Gazebo Scene (`SUB_06`)",
+      "feel": "72 BPM, F Major",
+      "file": "assets/audio/ost/056.ogg"
+    },
+    {
+      "id": "057",
+      "number": 57,
+      "title": "Cardboard Echoes (Inside the Lin House)",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Lin House Dungeon (`SUB_08`)",
+      "feel": "78 BPM, B Minor",
+      "file": "assets/audio/ost/057.ogg"
+    },
+    {
+      "id": "058",
+      "number": 58,
+      "title": "Paper Moon Lullaby (Cassette \\#11)",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Battle BGM Override",
+      "feel": "110 BPM, 3/4 Waltz, A Minor",
+      "file": "assets/audio/ost/058.ogg"
+    },
+    {
+      "id": "059",
+      "number": 59,
+      "title": "Unfinished Portrait (Boss: The Empty Frame)",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Zone 5 Boss (`SUB_08`)",
+      "feel": "134 BPM, G Minor",
+      "file": "assets/audio/ost/059.ogg"
+    },
+    {
+      "id": "060",
+      "number": 60,
+      "title": "Paper Moon & Shared Earbuds (The Rooftop Promise)",
+      "disc": "DISC 3 \u2014 THE IRON WASTES & THE QUIET SUBURBS (Tracks 41\u201360)",
+      "usage": "Maya's Rooftop Romance Milestone (`SUB_09`)",
+      "feel": "70 BPM, D Major",
+      "file": "assets/audio/ost/060.ogg"
+    },
+    {
+      "id": "061",
+      "number": 61,
+      "title": "95.5 Dead Air (WOAK Lobby & Soundbooth)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Tower Base (`TWR_01`\u2013`TWR_02`)",
+      "feel": "88 BPM, C Minor",
+      "file": "assets/audio/ost/061.ogg"
+    },
+    {
+      "id": "062",
+      "number": 62,
+      "title": "Kilowatt Heartbeat (Transmitter Hall)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Tower Interior (`TWR_03`\u2013`TWR_04`)",
+      "feel": "126 BPM, F\\# Minor",
+      "file": "assets/audio/ost/062.ogg"
+    },
+    {
+      "id": "063",
+      "number": 63,
+      "title": "Dead Air 95.5 (Cassette \\#12)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Battle BGM Override",
+      "feel": "128 BPM, C Minor",
+      "file": "assets/audio/ost/063.ogg"
+    },
+    {
+      "id": "064",
+      "number": 64,
+      "title": "1,000 Feet of Rain (Exterior Lattice Climb)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "500ft Exterior Catwalks (`TWR_05`\u2013`TWR_06`)",
+      "feel": "136 BPM, E Minor",
+      "file": "assets/audio/ost/064.ogg"
+    },
+    {
+      "id": "065",
+      "number": 65,
+      "title": "Lightning Rod (Cassette \\#13)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Battle BGM Override",
+      "feel": "150 BPM, A Minor",
+      "file": "assets/audio/ost/065.ogg"
+    },
+    {
+      "id": "066",
+      "number": 66,
+      "title": "Crown of Feedback (Boss: The Static King \u2014 Midpoint Clash)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Summit Reveal & Unwinnable Clash (`TWR_07`\u2013`TWR_08`)",
+      "feel": "146 BPM, B Minor",
+      "file": "assets/audio/ost/066.ogg"
+    },
+    {
+      "id": "067",
+      "number": 67,
+      "title": "Shattered Antenna (End of Act II)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Act II Cliffhanger (`TWR_08`)",
+      "feel": "58 BPM, B Minor",
+      "file": "assets/audio/ost/067.ogg"
+    },
+    {
+      "id": "068",
+      "number": 68,
+      "title": "Downstairs Is Loud (The Shattered Basement)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Zone 7 Overworld (`BSM_01`\u2013`BSM_02`)",
+      "feel": "68 BPM, D Minor",
+      "file": "assets/audio/ost/068.ogg"
+    },
+    {
+      "id": "069",
+      "number": 69,
+      "title": "Workbench Warmth",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Basement Workbench Hub (`BSM_03`)",
+      "feel": "76 BPM, G Major",
+      "file": "assets/audio/ost/069.ogg"
+    },
+    {
+      "id": "070",
+      "number": 70,
+      "title": "Step Four Loop (The Thirteen Creaking Steps)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Endless Kitchen & Staircase (`BSM_04`\u2013`BSM_05`)",
+      "feel": "104 BPM, E Minor",
+      "file": "assets/audio/ost/070.ogg"
+    },
+    {
+      "id": "071",
+      "number": 71,
+      "title": "Step 9 Quiet (Cassette \\#14)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Battle BGM Override",
+      "feel": "118 BPM, C\\# Minor",
+      "file": "assets/audio/ost/071.ogg"
+    },
+    {
+      "id": "072",
+      "number": 72,
+      "title": "Before the Rain '91 (The Locked Attic / Cassette \\#15)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Optional Attic (`BSM_06`) & Battle BGM Override",
+      "feel": "96 BPM, D Major",
+      "file": "assets/audio/ost/072.ogg"
+    },
+    {
+      "id": "073",
+      "number": 73,
+      "title": "Just a Scared Kid (Maya Pulls Sam Back)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Mirror Bedroom & Walkie Repair (`BSM_07`)",
+      "feel": "74 BPM, G Major",
+      "file": "assets/audio/ost/073.ogg"
+    },
+    {
+      "id": "074",
+      "number": 74,
+      "title": "Not Small Anymore (Boss: The House's Shadow)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Zone 7 Boss (`BSM_09`)",
+      "feel": "140 BPM, A Minor \u2192 A Major",
+      "file": "assets/audio/ost/074.ogg"
+    },
+    {
+      "id": "075",
+      "number": 75,
+      "title": "Cathedral of Distortion (The Amp Citadel)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Zone 8 Final Dungeon (`CIT_01`\u2013`CIT_04`, `CIT_06`, `CIT_09`)",
+      "feel": "106 BPM, C Minor",
+      "file": "assets/audio/ost/075.ogg"
+    },
+    {
+      "id": "076",
+      "number": 76,
+      "title": "Ten Thousand Watts (Cassette \\#16)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Battle BGM Override",
+      "feel": "152 BPM, C Minor",
+      "file": "assets/audio/ost/076.ogg"
+    },
+    {
+      "id": "077",
+      "number": 77,
+      "title": "Unsent Memories (Optional Lost-Tape Mini-Bosses)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Citadel Optional Bosses (`CIT_05`, `CIT_08`, `CIT_11`)",
+      "feel": "128 BPM, F Minor",
+      "file": "assets/audio/ost/077.ogg"
+    },
+    {
+      "id": "078",
+      "number": 78,
+      "title": "Velvet Feedback (Cassette \\#17)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Battle BGM Override",
+      "feel": "124 BPM, Eb Major",
+      "file": "assets/audio/ost/078.ogg"
+    },
+    {
+      "id": "079",
+      "number": 79,
+      "title": "Rising Feedback (The Grand Amplifier Lift)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Spire Ascent (`CIT_12`)",
+      "feel": "92 BPM, D Minor",
+      "file": "assets/audio/ost/079.ogg"
+    },
+    {
+      "id": "080",
+      "number": 80,
+      "title": "Before the Final Signal (The Velvet Room)",
+      "disc": "DISC 4 \u2014 THE BROADCAST TOWER, SHATTERED BASEMENT & AMP CITADEL (Tracks 61\u201380)",
+      "usage": "Final Campfire & Sam/Maya Confession (`CIT_13`)",
+      "feel": "68 BPM, F Major",
+      "file": "assets/audio/ost/080.ogg"
+    },
+    {
+      "id": "081",
+      "number": 81,
+      "title": "Throne of Static (The Memory Core)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "Pre-Final Boss Cutscene (`END_01`)",
+      "feel": "76 BPM, B Minor",
+      "file": "assets/audio/ost/081.ogg"
+    },
+    {
+      "id": "082",
+      "number": 82,
+      "title": "The Static King \u2014 Movement I: Heavy Distortion",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "Final Boss Phase 1 (`END_02`)",
+      "feel": "158 BPM, B Minor",
+      "file": "assets/audio/ost/082.ogg"
+    },
+    {
+      "id": "083",
+      "number": 83,
+      "title": "The Static King \u2014 Movement II: Protective Wall",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "Final Boss Phase 2 (`END_02`)",
+      "feel": "124 BPM, B Minor",
+      "file": "assets/audio/ost/083.ogg"
+    },
+    {
+      "id": "084",
+      "number": 84,
+      "title": "The Static King \u2014 Movement III: The Broken Signal",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "Final Boss Phase 3 (`END_02`) \u2014 **Emotional Peak of the Game**",
+      "feel": "84 BPM, G Major / B Minor",
+      "file": "assets/audio/ost/084.ogg"
+    },
+    {
+      "id": "085",
+      "number": 85,
+      "title": "One Last Hit (Danny's Sacrifice)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "Climax Sacrifice Cutscene (`END_03`)",
+      "feel": "74 BPM, D Major",
+      "file": "assets/audio/ost/085.ogg"
+    },
+    {
+      "id": "086",
+      "number": 86,
+      "title": "Morning After the Flood (Sycamore Creek Dawn)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "Waking Up in the Real World (`END_04`)",
+      "feel": "72 BPM, G Major",
+      "file": "assets/audio/ost/086.ogg"
+    },
+    {
+      "id": "087",
+      "number": 87,
+      "title": "Homebound \u2014 Spring 1996 (Park Bench Epilogue)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "Epilogue Cutscene (`END_05`)",
+      "feel": "96 BPM, D Major",
+      "file": "assets/audio/ost/087.ogg"
+    },
+    {
+      "id": "088",
+      "number": 88,
+      "title": "For Sam \u2014 Play Loud (End Credits Suite)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "Full Staff Roll (`CREDITS`)",
+      "feel": "108 BPM, D Major (Medley)",
+      "file": "assets/audio/ost/088.ogg"
+    },
+    {
+      "id": "089",
+      "number": 89,
+      "title": "Clear Sky Static (Post-Game Overpass Hub)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "Post-Game Hub (`PST_01`)",
+      "feel": "92 BPM, F Major",
+      "file": "assets/audio/ost/089.ogg"
+    },
+    {
+      "id": "090",
+      "number": 90,
+      "title": "Culvert Leviathan EX (Echo Jukebox Track 01)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "EX Boss Remix (`PST_02`)",
+      "feel": "154 BPM, D Minor",
+      "file": "assets/audio/ost/090.ogg"
+    },
+    {
+      "id": "091",
+      "number": 91,
+      "title": "The Stray Alpha EX (Echo Jukebox Track 02)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "EX Boss Remix (`PST_02`)",
+      "feel": "162 BPM, E Minor",
+      "file": "assets/audio/ost/091.ogg"
+    },
+    {
+      "id": "092",
+      "number": 92,
+      "title": "High-Score Phantom EX (Echo Jukebox Track 03)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "EX Boss Remix (`PST_02`)",
+      "feel": "166 BPM, C Minor",
+      "file": "assets/audio/ost/092.ogg"
+    },
+    {
+      "id": "093",
+      "number": 93,
+      "title": "Feedback Crusher EX (Echo Jukebox Track 04)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "EX Boss Remix (`PST_02`)",
+      "feel": "156 BPM, C Minor",
+      "file": "assets/audio/ost/093.ogg"
+    },
+    {
+      "id": "094",
+      "number": 94,
+      "title": "The Empty Frame EX (Echo Jukebox Track 05)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "EX Boss Remix (`PST_02`)",
+      "feel": "146 BPM, G Minor",
+      "file": "assets/audio/ost/094.ogg"
+    },
+    {
+      "id": "095",
+      "number": 95,
+      "title": "The House's Shadow EX (Echo Jukebox Track 06)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "EX Boss Remix (`PST_02`)",
+      "feel": "148 BPM, A Minor",
+      "file": "assets/audio/ost/095.ogg"
+    },
+    {
+      "id": "096",
+      "number": 96,
+      "title": "The Static King EX \u2014 Unplugged & Overclocked (Echo Jukebox Track 07)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "EX Final Boss Rematch (`PST_02`)",
+      "feel": "160 BPM, B Minor \u2192 D Major",
+      "file": "assets/audio/ost/096.ogg"
+    },
+    {
+      "id": "097",
+      "number": 97,
+      "title": "The 1980s Crawlspace & Flooded Mill (Vault Strata I\u2013II)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "Sunken Memory Vault Floors 1\u201320 (`VLT_01`\u2013`VLT_20`)",
+      "feel": "98 BPM, G Minor",
+      "file": "assets/audio/ost/097.ogg"
+    },
+    {
+      "id": "098",
+      "number": 98,
+      "title": "Dead Frequency & Unwritten Sketchbook (Vault Strata III\u2013IV)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "Sunken Memory Vault Floors 21\u201340 (`VLT_21`\u2013`VLT_40`)",
+      "feel": "112 BPM, F\\# Minor",
+      "file": "assets/audio/ost/098.ogg"
+    },
+    {
+      "id": "099",
+      "number": 99,
+      "title": "The Unheard Chord (Secret Superboss: The First Drifter)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "Floor 50 Secret Superboss (`VLT_50`)",
+      "feel": "150 BPM, E Minor \u2192 G Major",
+      "file": "assets/audio/ost/099.ogg"
+    },
+    {
+      "id": "100",
+      "number": 100,
+      "title": "Homebound \u2014 Unplugged '96 (Golden Cassette \\#18 \u2014 Secret True Track)",
+      "disc": "DISC 5 \u2014 THE FINAL SIGNAL, EPILOGUE & POST-GAME VAULT (Tracks 81\u2013100)",
+      "usage": "Secret Post-Game Cassette Reward (`VLT_50` Clear)",
+      "feel": "102 BPM, D Major",
+      "file": "assets/audio/ost/100.ogg"
+    }
+  ]
+}

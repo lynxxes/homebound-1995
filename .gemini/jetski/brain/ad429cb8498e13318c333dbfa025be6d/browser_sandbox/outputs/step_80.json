@@ -1,0 +1,1 @@
+{"ok":true,"action":"script","intent":"Test pressing Escape to close Marge's dialogue without re-triggering interaction.","value":{"pressed":"Escape"},"saved_to":"/home/antigravity/.gemini/jetski/brain/ad429cb8498e13318c333dbfa025be6d/browser_sandbox/outputs/step_80.json","has_screenshot":true,"has_hud":true}

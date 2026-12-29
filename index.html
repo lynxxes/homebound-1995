@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0c0e" />
+    <meta
+      name="description"
+      content="HOMEBOUND (1995) — 1995 Analog Pixel RPG. Signal Detected on CH-95."
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Homebound" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="192x192" href="./assets/icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <title>HOMEBOUND (1995)</title>
+  </head>
+  <body style="background:#0b0c0e;overflow:hidden;margin:0;touch-action:none;">
+    <main id="app" aria-label="Homebound 1995 Game Viewport">
+      <div id="stage-frame">
+        <canvas
+          id="game-canvas"
+          width="480"
+          height="270"
+          tabindex="0"
+          aria-label="Homebound 1995 480 by 270 pixel canvas"
+        ></canvas>
+      </div>
+      <div id="touch-controls" aria-label="Touch Gamepad Controls" aria-hidden="true"></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

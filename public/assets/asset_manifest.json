@@ -1,0 +1,1269 @@
+{
+  "party": [
+    {
+      "id": "01_sam_mercer_sprites",
+      "path": "sprites/party/overworld/01_sam_mercer_sprites.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "01_Sam_Mercer_Sprites.jpg"
+    },
+    {
+      "id": "02_danny_mercer_sprites",
+      "path": "sprites/party/overworld/02_danny_mercer_sprites.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "02_Danny_Mercer_Sprites.jpg"
+    },
+    {
+      "id": "03_maya_lin_sprites",
+      "path": "sprites/party/overworld/03_maya_lin_sprites.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "03_Maya_Lin_Sprites.jpg"
+    },
+    {
+      "id": "04_vesper_sprites",
+      "path": "sprites/party/overworld/04_vesper_sprites.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "04_Vesper_Sprites.jpg"
+    },
+    {
+      "id": "05_rivet_sprites",
+      "path": "sprites/party/overworld/05_rivet_sprites.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "05_Rivet_Sprites.jpg"
+    },
+    {
+      "id": "sam_idle",
+      "path": "sprites/party/battle/sam_idle.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "24_Battle_Sprites_Sam_Danny_Maya.jpg"
+    },
+    {
+      "id": "sam_attack",
+      "path": "sprites/party/battle/sam_attack.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "24_Battle_Sprites_Sam_Danny_Maya.jpg"
+    },
+    {
+      "id": "sam_act",
+      "path": "sprites/party/battle/sam_act.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "24_Battle_Sprites_Sam_Danny_Maya.jpg"
+    },
+    {
+      "id": "sam_hurt",
+      "path": "sprites/party/battle/sam_hurt.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "24_Battle_Sprites_Sam_Danny_Maya.jpg"
+    },
+    {
+      "id": "sam_victory",
+      "path": "sprites/party/battle/sam_victory.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "24_Battle_Sprites_Sam_Danny_Maya.jpg"
+    },
+    {
+      "id": "danny_idle",
+      "path": "sprites/party/battle/danny_idle.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "24_Battle_Sprites_Sam_Danny_Maya.jpg"
+    },
+    {
+      "id": "danny_attack",
+      "path": "sprites/party/battle/danny_attack.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "24_Battle_Sprites_Sam_Danny_Maya.jpg"
+    },
+    {
+      "id": "danny_act",
+      "path": "sprites/party/battle/danny_act.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "24_Battle_Sprites_Sam_Danny_Maya.jpg"
+    },
+    {
+      "id": "danny_hurt",
+      "path": "sprites/party/battle/danny_hurt.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "24_Battle_Sprites_Sam_Danny_Maya.jpg"
+    },
+    {
+      "id": "danny_victory",
+      "path": "sprites/party/battle/danny_victory.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "24_Battle_Sprites_Sam_Danny_Maya.jpg"
+    },
+    {
+      "id": "maya_idle",
+      "path": "sprites/party/battle/maya_idle.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "24_Battle_Sprites_Sam_Danny_Maya.jpg"
+    },
+    {
+      "id": "maya_attack",
+      "path": "sprites/party/battle/maya_attack.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "24_Battle_Sprites_Sam_Danny_Maya.jpg"
+    },
+    {
+      "id": "maya_act",
+      "path": "sprites/party/battle/maya_act.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "24_Battle_Sprites_Sam_Danny_Maya.jpg"
+    },
+    {
+      "id": "maya_hurt",
+      "path": "sprites/party/battle/maya_hurt.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "24_Battle_Sprites_Sam_Danny_Maya.jpg"
+    },
+    {
+      "id": "maya_victory",
+      "path": "sprites/party/battle/maya_victory.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "24_Battle_Sprites_Sam_Danny_Maya.jpg"
+    },
+    {
+      "id": "vesper_idle",
+      "path": "sprites/party/battle/vesper_idle.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "25_Battle_Sprites_Vesper_Rivet_and_VFX.jpg"
+    },
+    {
+      "id": "vesper_attack",
+      "path": "sprites/party/battle/vesper_attack.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "25_Battle_Sprites_Vesper_Rivet_and_VFX.jpg"
+    },
+    {
+      "id": "vesper_act",
+      "path": "sprites/party/battle/vesper_act.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "25_Battle_Sprites_Vesper_Rivet_and_VFX.jpg"
+    },
+    {
+      "id": "vesper_hurt",
+      "path": "sprites/party/battle/vesper_hurt.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "25_Battle_Sprites_Vesper_Rivet_and_VFX.jpg"
+    },
+    {
+      "id": "vesper_victory",
+      "path": "sprites/party/battle/vesper_victory.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "25_Battle_Sprites_Vesper_Rivet_and_VFX.jpg"
+    },
+    {
+      "id": "rivet_idle",
+      "path": "sprites/party/battle/rivet_idle.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "25_Battle_Sprites_Vesper_Rivet_and_VFX.jpg"
+    },
+    {
+      "id": "rivet_attack",
+      "path": "sprites/party/battle/rivet_attack.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "25_Battle_Sprites_Vesper_Rivet_and_VFX.jpg"
+    },
+    {
+      "id": "rivet_act",
+      "path": "sprites/party/battle/rivet_act.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "25_Battle_Sprites_Vesper_Rivet_and_VFX.jpg"
+    },
+    {
+      "id": "rivet_hurt",
+      "path": "sprites/party/battle/rivet_hurt.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "25_Battle_Sprites_Vesper_Rivet_and_VFX.jpg"
+    },
+    {
+      "id": "rivet_victory",
+      "path": "sprites/party/battle/rivet_victory.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "25_Battle_Sprites_Vesper_Rivet_and_VFX.jpg"
+    },
+    {
+      "id": "vfx_slash_arc",
+      "path": "sprites/party/battle/vfx_slash_arc.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "25_Battle_Sprites_Vesper_Rivet_and_VFX.jpg"
+    },
+    {
+      "id": "vfx_sonic_wave",
+      "path": "sprites/party/battle/vfx_sonic_wave.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "25_Battle_Sprites_Vesper_Rivet_and_VFX.jpg"
+    },
+    {
+      "id": "vfx_camera_flash",
+      "path": "sprites/party/battle/vfx_camera_flash.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "25_Battle_Sprites_Vesper_Rivet_and_VFX.jpg"
+    },
+    {
+      "id": "vfx_static_bolt",
+      "path": "sprites/party/battle/vfx_static_bolt.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "25_Battle_Sprites_Vesper_Rivet_and_VFX.jpg"
+    },
+    {
+      "id": "vfx_cassette_soul",
+      "path": "sprites/party/battle/vfx_cassette_soul.png",
+      "width": 64,
+      "height": 64,
+      "source_sheet": "25_Battle_Sprites_Vesper_Rivet_and_VFX.jpg"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "08_npcs_oakhaven_prologue",
+      "path": "sprites/npcs/08_npcs_oakhaven_prologue.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "08_NPCs_Oakhaven_Prologue.jpg"
+    },
+    {
+      "id": "09_npcs_early_drift_and_coast",
+      "path": "sprites/npcs/09_npcs_early_drift_and_coast.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "09_NPCs_Early_Drift_and_Coast.jpg"
+    },
+    {
+      "id": "10_npcs_wastes_suburbs_citadel",
+      "path": "sprites/npcs/10_npcs_wastes_suburbs_citadel.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "10_NPCs_Wastes_Suburbs_Citadel.jpg"
+    },
+    {
+      "id": "11_npcs_townsfolk_and_outskirts",
+      "path": "sprites/npcs/11_npcs_townsfolk_and_outskirts.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "11_NPCs_Townsfolk_and_Outskirts.jpg"
+    },
+    {
+      "id": "12_npcs_boardwalk_and_wastes",
+      "path": "sprites/npcs/12_npcs_boardwalk_and_wastes.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "12_NPCs_Boardwalk_and_Wastes.jpg"
+    },
+    {
+      "id": "13_npcs_suburbs_tower_epilogue",
+      "path": "sprites/npcs/13_npcs_suburbs_tower_epilogue.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "13_NPCs_Suburbs_Tower_Epilogue.jpg"
+    },
+    {
+      "id": "14_npcs_quirky_drift_spirits",
+      "path": "sprites/npcs/14_npcs_quirky_drift_spirits.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "14_NPCs_Quirky_Drift_Spirits.jpg"
+    },
+    {
+      "id": "15_npcs_animals_elders_vault",
+      "path": "sprites/npcs/15_npcs_animals_elders_vault.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "15_NPCs_Animals_Elders_Vault.jpg"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "culvert_leviathan",
+      "path": "sprites/enemies/bosses/culvert_leviathan.png",
+      "width": 128,
+      "height": 128,
+      "source_sheet": "06_Bosses_Act1_Act2_Sprites.jpg"
+    },
+    {
+      "id": "stray_alpha",
+      "path": "sprites/enemies/bosses/stray_alpha.png",
+      "width": 128,
+      "height": 128,
+      "source_sheet": "06_Bosses_Act1_Act2_Sprites.jpg"
+    },
+    {
+      "id": "high_score_phantom",
+      "path": "sprites/enemies/bosses/high_score_phantom.png",
+      "width": 128,
+      "height": 128,
+      "source_sheet": "06_Bosses_Act1_Act2_Sprites.jpg"
+    },
+    {
+      "id": "feedback_crusher",
+      "path": "sprites/enemies/bosses/feedback_crusher.png",
+      "width": 128,
+      "height": 128,
+      "source_sheet": "06_Bosses_Act1_Act2_Sprites.jpg"
+    },
+    {
+      "id": "empty_frame",
+      "path": "sprites/enemies/bosses/empty_frame.png",
+      "width": 128,
+      "height": 128,
+      "source_sheet": "07_Bosses_Act3_Act4_Superboss_Sprites.jpg"
+    },
+    {
+      "id": "houses_shadow",
+      "path": "sprites/enemies/bosses/houses_shadow.png",
+      "width": 128,
+      "height": 128,
+      "source_sheet": "07_Bosses_Act3_Act4_Superboss_Sprites.jpg"
+    },
+    {
+      "id": "danny_static_king",
+      "path": "sprites/enemies/bosses/danny_static_king.png",
+      "width": 128,
+      "height": 128,
+      "source_sheet": "07_Bosses_Act3_Act4_Superboss_Sprites.jpg"
+    },
+    {
+      "id": "the_first_drifter",
+      "path": "sprites/enemies/bosses/the_first_drifter.png",
+      "width": 128,
+      "height": 128,
+      "source_sheet": "07_Bosses_Act3_Act4_Superboss_Sprites.jpg"
+    },
+    {
+      "id": "puddle_mimic",
+      "path": "sprites/enemies/common/puddle_mimic.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "16_Enemies_Act1_Outskirts_Overpass.jpg"
+    },
+    {
+      "id": "static_moth",
+      "path": "sprites/enemies/common/static_moth.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "16_Enemies_Act1_Outskirts_Overpass.jpg"
+    },
+    {
+      "id": "drowned_mailbox",
+      "path": "sprites/enemies/common/drowned_mailbox.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "16_Enemies_Act1_Outskirts_Overpass.jpg"
+    },
+    {
+      "id": "wire_hound",
+      "path": "sprites/enemies/common/wire_hound.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "16_Enemies_Act1_Outskirts_Overpass.jpg"
+    },
+    {
+      "id": "headlight_wraith",
+      "path": "sprites/enemies/common/headlight_wraith.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "16_Enemies_Act1_Outskirts_Overpass.jpg"
+    },
+    {
+      "id": "guardrail_mimic",
+      "path": "sprites/enemies/common/guardrail_mimic.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "16_Enemies_Act1_Outskirts_Overpass.jpg"
+    },
+    {
+      "id": "quarter_ghoul",
+      "path": "sprites/enemies/common/quarter_ghoul.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "17_Enemies_Act2_Coast_Wastes.jpg"
+    },
+    {
+      "id": "crt_poltergeist",
+      "path": "sprites/enemies/common/crt_poltergeist.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "17_Enemies_Act2_Coast_Wastes.jpg"
+    },
+    {
+      "id": "subwoofer_crab",
+      "path": "sprites/enemies/common/subwoofer_crab.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "17_Enemies_Act2_Coast_Wastes.jpg"
+    },
+    {
+      "id": "regret_cabinet",
+      "path": "sprites/enemies/common/regret_cabinet.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "17_Enemies_Act2_Coast_Wastes.jpg"
+    },
+    {
+      "id": "spark_vulture",
+      "path": "sprites/enemies/common/spark_vulture.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "17_Enemies_Act2_Coast_Wastes.jpg"
+    },
+    {
+      "id": "amp_beetle",
+      "path": "sprites/enemies/common/amp_beetle.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "17_Enemies_Act2_Coast_Wastes.jpg"
+    },
+    {
+      "id": "tv_stalker",
+      "path": "sprites/enemies/common/tv_stalker.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "18_Enemies_Act2_TV_Suburbs.jpg"
+    },
+    {
+      "id": "scrap_welder",
+      "path": "sprites/enemies/common/scrap_welder.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "18_Enemies_Act2_TV_Suburbs.jpg"
+    },
+    {
+      "id": "lawn_sprinkler_drone",
+      "path": "sprites/enemies/common/lawn_sprinkler_drone.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "18_Enemies_Act2_TV_Suburbs.jpg"
+    },
+    {
+      "id": "box_mimic",
+      "path": "sprites/enemies/common/box_mimic.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "18_Enemies_Act2_TV_Suburbs.jpg"
+    },
+    {
+      "id": "book_moth",
+      "path": "sprites/enemies/common/book_moth.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "18_Enemies_Act2_TV_Suburbs.jpg"
+    },
+    {
+      "id": "answering_machine_wraith",
+      "path": "sprites/enemies/common/answering_machine_wraith.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "18_Enemies_Act2_TV_Suburbs.jpg"
+    },
+    {
+      "id": "signal_lancer",
+      "path": "sprites/enemies/common/signal_lancer.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "19_Enemies_Act3_Tower_Basement_Citadel.jpg"
+    },
+    {
+      "id": "feedback_wraith",
+      "path": "sprites/enemies/common/feedback_wraith.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "19_Enemies_Act3_Tower_Basement_Citadel.jpg"
+    },
+    {
+      "id": "dead_air_drone",
+      "path": "sprites/enemies/common/dead_air_drone.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "19_Enemies_Act3_Tower_Basement_Citadel.jpg"
+    },
+    {
+      "id": "slammed_door_phantom",
+      "path": "sprites/enemies/common/slammed_door_phantom.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "19_Enemies_Act3_Tower_Basement_Citadel.jpg"
+    },
+    {
+      "id": "shattered_plate_swarm",
+      "path": "sprites/enemies/common/shattered_plate_swarm.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "19_Enemies_Act3_Tower_Basement_Citadel.jpg"
+    },
+    {
+      "id": "marshall_knight",
+      "path": "sprites/enemies/common/marshall_knight.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "19_Enemies_Act3_Tower_Basement_Citadel.jpg"
+    },
+    {
+      "id": "furnace_duct_stalker",
+      "path": "sprites/enemies/common/furnace_duct_stalker.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "20_Enemies_Endgame_and_MidBosses.jpg"
+    },
+    {
+      "id": "step_four_mimic",
+      "path": "sprites/enemies/common/step_four_mimic.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "20_Enemies_Endgame_and_MidBosses.jpg"
+    },
+    {
+      "id": "reverb_seraph",
+      "path": "sprites/enemies/common/reverb_seraph.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "20_Enemies_Endgame_and_MidBosses.jpg"
+    },
+    {
+      "id": "static_warden",
+      "path": "sprites/enemies/common/static_warden.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "20_Enemies_Endgame_and_MidBosses.jpg"
+    },
+    {
+      "id": "midboss_gutter_king",
+      "path": "sprites/enemies/common/midboss_gutter_king.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "20_Enemies_Endgame_and_MidBosses.jpg"
+    },
+    {
+      "id": "midboss_hydraulic_press",
+      "path": "sprites/enemies/common/midboss_hydraulic_press.png",
+      "width": 96,
+      "height": 96,
+      "source_sheet": "20_Enemies_Endgame_and_MidBosses.jpg"
+    },
+    {
+      "id": "feedback_hound",
+      "path": "sprites/enemies/midbosses/feedback_hound.png",
+      "width": 112,
+      "height": 112,
+      "source_sheet": "21_MidBosses_Lost_Tapes_and_Hound.jpg"
+    },
+    {
+      "id": "lost_tape_01_broken_string",
+      "path": "sprites/enemies/midbosses/lost_tape_01_broken_string.png",
+      "width": 112,
+      "height": 112,
+      "source_sheet": "21_MidBosses_Lost_Tapes_and_Hound.jpg"
+    },
+    {
+      "id": "lost_tape_02_muffler_shift",
+      "path": "sprites/enemies/midbosses/lost_tape_02_muffler_shift.png",
+      "width": 112,
+      "height": 112,
+      "source_sheet": "21_MidBosses_Lost_Tapes_and_Hound.jpg"
+    },
+    {
+      "id": "lost_tape_03_unsent_note",
+      "path": "sprites/enemies/midbosses/lost_tape_03_unsent_note.png",
+      "width": 112,
+      "height": 112,
+      "source_sheet": "21_MidBosses_Lost_Tapes_and_Hound.jpg"
+    },
+    {
+      "id": "vault_f10_vhs_devourer",
+      "path": "sprites/enemies/vault/vault_f10_vhs_devourer.png",
+      "width": 128,
+      "height": 128,
+      "source_sheet": "22_Bosses_Vault_Guardians.jpg"
+    },
+    {
+      "id": "vault_f20_dam_gatekeeper",
+      "path": "sprites/enemies/vault/vault_f20_dam_gatekeeper.png",
+      "width": 128,
+      "height": 128,
+      "source_sheet": "22_Bosses_Vault_Guardians.jpg"
+    },
+    {
+      "id": "vault_f30_first_broadcaster",
+      "path": "sprites/enemies/vault/vault_f30_first_broadcaster.png",
+      "width": 128,
+      "height": 128,
+      "source_sheet": "22_Bosses_Vault_Guardians.jpg"
+    },
+    {
+      "id": "vault_f40_architect_of_static",
+      "path": "sprites/enemies/vault/vault_f40_architect_of_static.png",
+      "width": 128,
+      "height": 128,
+      "source_sheet": "22_Bosses_Vault_Guardians.jpg"
+    },
+    {
+      "id": "culvert_leviathan_ex",
+      "path": "sprites/enemies/ex/culvert_leviathan_ex.png",
+      "width": 128,
+      "height": 128,
+      "source_sheet": "23_Bosses_EX_and_Superboss_Variations.jpg"
+    },
+    {
+      "id": "high_score_phantom_ex",
+      "path": "sprites/enemies/ex/high_score_phantom_ex.png",
+      "width": 128,
+      "height": 128,
+      "source_sheet": "23_Bosses_EX_and_Superboss_Variations.jpg"
+    },
+    {
+      "id": "danny_phase3_broken_signal",
+      "path": "sprites/enemies/ex/danny_phase3_broken_signal.png",
+      "width": 128,
+      "height": 128,
+      "source_sheet": "23_Bosses_EX_and_Superboss_Variations.jpg"
+    },
+    {
+      "id": "first_drifter_phase3_harmony",
+      "path": "sprites/enemies/ex/first_drifter_phase3_harmony.png",
+      "width": 128,
+      "height": 128,
+      "source_sheet": "23_Bosses_EX_and_Superboss_Variations.jpg"
+    }
+  ],
+  "icons": [
+    {
+      "id": "wooden_bat",
+      "path": "sprites/icons/equipment/wooden_bat.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "aluminum_bat",
+      "path": "sprites/icons/equipment/aluminum_bat.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "d_cell_flashlight",
+      "path": "sprites/icons/equipment/d_cell_flashlight.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "cracked_acoustic_guitar",
+      "path": "sprites/icons/equipment/cracked_acoustic_guitar.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "electric_guitar",
+      "path": "sprites/icons/equipment/electric_guitar.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "amber_brass_pick",
+      "path": "sprites/icons/equipment/amber_brass_pick.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "camera_35mm",
+      "path": "sprites/icons/equipment/camera_35mm.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "polaroid_camera",
+      "path": "sprites/icons/equipment/polaroid_camera.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "heavy_pipe_wrench",
+      "path": "sprites/icons/equipment/heavy_pipe_wrench.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "copper_antenna_baton",
+      "path": "sprites/icons/equipment/copper_antenna_baton.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "frayed_bandana",
+      "path": "sprites/icons/equipment/frayed_bandana.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "studded_dog_collar",
+      "path": "sprites/icons/equipment/studded_dog_collar.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "worn_zip_hoodie",
+      "path": "sprites/icons/equipment/worn_zip_hoodie.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "plaid_flannel",
+      "path": "sprites/icons/equipment/plaid_flannel.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "patched_denim_jacket",
+      "path": "sprites/icons/equipment/patched_denim_jacket.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "leather_biker_jacket",
+      "path": "sprites/icons/equipment/leather_biker_jacket.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "insulated_lineman_coat",
+      "path": "sprites/icons/equipment/insulated_lineman_coat.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "static_weave_vest",
+      "path": "sprites/icons/equipment/static_weave_vest.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "cassette_walkman",
+      "path": "sprites/icons/equipment/cassette_walkman.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "silver_harmonica",
+      "path": "sprites/icons/equipment/silver_harmonica.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "crt_shard_charm",
+      "path": "sprites/icons/equipment/crt_shard_charm.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "copper_tuning_fork",
+      "path": "sprites/icons/equipment/copper_tuning_fork.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "vintage_wristwatch",
+      "path": "sprites/icons/equipment/vintage_wristwatch.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "cyan_transistor_pendant",
+      "path": "sprites/icons/equipment/cyan_transistor_pendant.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "49_Icons_Weapons_Armor_and_Accessories.jpg"
+    },
+    {
+      "id": "diner_coffee",
+      "path": "sprites/icons/items/diner_coffee.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "steel_thermos",
+      "path": "sprites/icons/items/steel_thermos.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "burger_and_fries",
+      "path": "sprites/icons/items/burger_and_fries.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "soda_can",
+      "path": "sprites/icons/items/soda_can.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "foil_sandwich",
+      "path": "sprites/icons/items/foil_sandwich.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "slice_of_pie",
+      "path": "sprites/icons/items/slice_of_pie.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "bandage_roll",
+      "path": "sprites/icons/items/bandage_roll.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "first_aid_kit",
+      "path": "sprites/icons/items/first_aid_kit.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "battery_9v",
+      "path": "sprites/icons/items/battery_9v.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "duct_tape",
+      "path": "sprites/icons/items/duct_tape.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "strike_matches",
+      "path": "sprites/icons/items/strike_matches.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "pocket_transistor_radio",
+      "path": "sprites/icons/items/pocket_transistor_radio.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "payphone_quarters",
+      "path": "sprites/icons/items/payphone_quarters.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "rusted_house_key",
+      "path": "sprites/icons/items/rusted_house_key.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "brass_sluice_key",
+      "path": "sprites/icons/items/brass_sluice_key.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "unsent_note",
+      "path": "sprites/icons/items/unsent_note.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "snapped_guitar_string",
+      "path": "sprites/icons/items/snapped_guitar_string.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "vhs_videotape",
+      "path": "sprites/icons/items/vhs_videotape.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "blank_cassette_tape",
+      "path": "sprites/icons/items/blank_cassette_tape.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "lost_tape_amber",
+      "path": "sprites/icons/items/lost_tape_amber.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "lost_tape_cyan",
+      "path": "sprites/icons/items/lost_tape_cyan.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "ex_boss_tape_crimson",
+      "path": "sprites/icons/items/ex_boss_tape_crimson.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "reel_to_reel_spool",
+      "path": "sprites/icons/items/reel_to_reel_spool.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    },
+    {
+      "id": "vault_f50_starlight_keycard",
+      "path": "sprites/icons/items/vault_f50_starlight_keycard.png",
+      "width": 32,
+      "height": 32,
+      "source_sheet": "50_Icons_Consumables_KeyItems_and_LostTapes.jpg"
+    }
+  ],
+  "ui": [
+    {
+      "id": "26_battle_ui_kit_components",
+      "path": "sprites/ui/26_battle_ui_kit_components.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "26_Battle_UI_Kit_Components.jpg"
+    },
+    {
+      "id": "26_battle_ui_kit_homebound_v2",
+      "path": "sprites/ui/26_battle_ui_kit_homebound_v2.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "26_Battle_UI_Kit_Homebound_v2.jpg"
+    },
+    {
+      "id": "27_battle_screen_mockup_homebound_v2",
+      "path": "sprites/ui/27_battle_screen_mockup_homebound_v2.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "27_Battle_Screen_Mockup_Homebound_v2.jpg"
+    },
+    {
+      "id": "27_battle_screen_ui_mockup",
+      "path": "sprites/ui/27_battle_screen_ui_mockup.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "27_Battle_Screen_UI_Mockup.jpg"
+    },
+    {
+      "id": "28_ui_overworld_dialogue_and_hud",
+      "path": "sprites/ui/28_ui_overworld_dialogue_and_hud.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "28_UI_Overworld_Dialogue_and_HUD.jpg"
+    },
+    {
+      "id": "29_ui_pause_menu_inventory_status",
+      "path": "sprites/ui/29_ui_pause_menu_inventory_status.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "29_UI_Pause_Menu_Inventory_Status.jpg"
+    },
+    {
+      "id": "30_ui_savedeck_shop_and_echojukebox",
+      "path": "sprites/ui/30_ui_savedeck_shop_and_echojukebox.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "30_UI_SaveDeck_Shop_and_EchoJukebox.jpg"
+    },
+    {
+      "id": "31_ui_main_title_screen",
+      "path": "sprites/ui/31_ui_main_title_screen.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "31_UI_Main_Title_Screen.jpg"
+    },
+    {
+      "id": "32_ui_victory_and_game_over",
+      "path": "sprites/ui/32_ui_victory_and_game_over.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "32_UI_Victory_and_Game_Over.jpg"
+    }
+  ],
+  "tilesets": [
+    {
+      "id": "zone_00_oakhaven_tileset",
+      "path": "sprites/tilesets/zone_00_oakhaven_tileset.png",
+      "width": 464,
+      "height": 756,
+      "source_sheet": "33_Env_Prologue_Oakhaven_Town.jpg"
+    },
+    {
+      "id": "zone_01_outskirts_culvert_tileset",
+      "path": "sprites/tilesets/zone_01_outskirts_culvert_tileset.png",
+      "width": 446,
+      "height": 756,
+      "source_sheet": "34_Env_Act1_Outskirts_and_Culvert.jpg"
+    },
+    {
+      "id": "zone_02_route95_overpass_tileset",
+      "path": "sprites/tilesets/zone_02_route95_overpass_tileset.png",
+      "width": 589,
+      "height": 756,
+      "source_sheet": "35_Env_Act1_Highway_Overpass.jpg"
+    },
+    {
+      "id": "zone_03_coast_wastes_tileset",
+      "path": "sprites/tilesets/zone_03_coast_wastes_tileset.png",
+      "width": 672,
+      "height": 756,
+      "source_sheet": "36_Env_Act2_Arcade_Coast_and_Wastes.jpg"
+    },
+    {
+      "id": "zone_04_tv_suburbs_bowling_tileset",
+      "path": "sprites/tilesets/zone_04_tv_suburbs_bowling_tileset.png",
+      "width": 589,
+      "height": 756,
+      "source_sheet": "37_Env_Act2_TV_Suburbs_and_Bowling.jpg"
+    },
+    {
+      "id": "zone_05_radio_tower_basement_tileset",
+      "path": "sprites/tilesets/zone_05_radio_tower_basement_tileset.png",
+      "width": 589,
+      "height": 756,
+      "source_sheet": "38_Env_Act3_Radio_Tower_and_Basement.jpg"
+    },
+    {
+      "id": "zone_06_static_citadel_tileset",
+      "path": "sprites/tilesets/zone_06_static_citadel_tileset.png",
+      "width": 464,
+      "height": 756,
+      "source_sheet": "39_Env_Act4_Static_Citadel_and_Throne.jpg"
+    },
+    {
+      "id": "zone_07_sunken_memory_vault_tileset",
+      "path": "sprites/tilesets/zone_07_sunken_memory_vault_tileset.png",
+      "width": 589,
+      "height": 756,
+      "source_sheet": "40_Env_PostGame_Sunken_Memory_Vault.jpg"
+    },
+    {
+      "id": "interior_01_mercer_diner_pawn_tileset",
+      "path": "sprites/tilesets/interior_01_mercer_diner_pawn_tileset.png",
+      "width": 589,
+      "height": 756,
+      "source_sheet": "41_Tileset_Interiors_Mercer_House_Diner_Pawn.jpg"
+    },
+    {
+      "id": "interior_02_library_vhs_store_tileset",
+      "path": "sprites/tilesets/interior_02_library_vhs_store_tileset.png",
+      "width": 589,
+      "height": 756,
+      "source_sheet": "42_Tileset_Interiors_Library_VHS_Store.jpg"
+    },
+    {
+      "id": "master_outdoor_autotiles",
+      "path": "sprites/tilesets/master_outdoor_autotiles.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "43_Tileset_Master_Outdoor_Autotiles_Terrain.jpg"
+    },
+    {
+      "id": "master_dungeons_citadel_vault_props",
+      "path": "sprites/tilesets/master_dungeons_citadel_vault_props.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "44_Tileset_Master_Dungeons_Citadel_Vault_Props.jpg"
+    },
+    {
+      "id": "zone_08_dead_mall_school_tileset",
+      "path": "sprites/tilesets/zone_08_dead_mall_school_tileset.png",
+      "width": 589,
+      "height": 756,
+      "source_sheet": "45_Env_MidGame_Dead_Mall_and_High_School.jpg"
+    },
+    {
+      "id": "zone_09_railyard_drivein_tileset",
+      "path": "sprites/tilesets/zone_09_railyard_drivein_tileset.png",
+      "width": 464,
+      "height": 756,
+      "source_sheet": "46_Env_MidGame_RailYard_and_DriveIn.jpg"
+    },
+    {
+      "id": "zone_10_quarry_powerplant_tileset",
+      "path": "sprites/tilesets/zone_10_quarry_powerplant_tileset.png",
+      "width": 589,
+      "height": 756,
+      "source_sheet": "47_Env_LateGame_Quarry_and_PowerPlant.jpg"
+    },
+    {
+      "id": "world_map_and_epilogue_sunrise",
+      "path": "sprites/tilesets/world_map_and_epilogue_sunrise.png",
+      "width": 1344,
+      "height": 756,
+      "source_sheet": "48_Env_WorldMap_and_Epilogue_Sunrise.jpg"
+    }
+  ],
+  "map_blueprints": [
+    {
+      "id": "zone_00_oakhaven_blueprint",
+      "path": "sprites/map_blueprints/zone_00_oakhaven_blueprint.png",
+      "width": 880,
+      "height": 756,
+      "source_sheet": "33_Env_Prologue_Oakhaven_Town.jpg"
+    },
+    {
+      "id": "zone_01_outskirts_culvert_blueprint",
+      "path": "sprites/map_blueprints/zone_01_outskirts_culvert_blueprint.png",
+      "width": 898,
+      "height": 756,
+      "source_sheet": "34_Env_Act1_Outskirts_and_Culvert.jpg"
+    },
+    {
+      "id": "zone_02_route95_overpass_blueprint",
+      "path": "sprites/map_blueprints/zone_02_route95_overpass_blueprint.png",
+      "width": 755,
+      "height": 756,
+      "source_sheet": "35_Env_Act1_Highway_Overpass.jpg"
+    },
+    {
+      "id": "zone_03_coast_wastes_blueprint",
+      "path": "sprites/map_blueprints/zone_03_coast_wastes_blueprint.png",
+      "width": 672,
+      "height": 756,
+      "source_sheet": "36_Env_Act2_Arcade_Coast_and_Wastes.jpg"
+    },
+    {
+      "id": "zone_04_tv_suburbs_bowling_blueprint",
+      "path": "sprites/map_blueprints/zone_04_tv_suburbs_bowling_blueprint.png",
+      "width": 755,
+      "height": 756,
+      "source_sheet": "37_Env_Act2_TV_Suburbs_and_Bowling.jpg"
+    },
+    {
+      "id": "zone_05_radio_tower_basement_blueprint",
+      "path": "sprites/map_blueprints/zone_05_radio_tower_basement_blueprint.png",
+      "width": 755,
+      "height": 756,
+      "source_sheet": "38_Env_Act3_Radio_Tower_and_Basement.jpg"
+    },
+    {
+      "id": "zone_06_static_citadel_blueprint",
+      "path": "sprites/map_blueprints/zone_06_static_citadel_blueprint.png",
+      "width": 880,
+      "height": 756,
+      "source_sheet": "39_Env_Act4_Static_Citadel_and_Throne.jpg"
+    },
+    {
+      "id": "zone_07_sunken_memory_vault_blueprint",
+      "path": "sprites/map_blueprints/zone_07_sunken_memory_vault_blueprint.png",
+      "width": 755,
+      "height": 756,
+      "source_sheet": "40_Env_PostGame_Sunken_Memory_Vault.jpg"
+    },
+    {
+      "id": "interior_01_mercer_diner_pawn_blueprint",
+      "path": "sprites/map_blueprints/interior_01_mercer_diner_pawn_blueprint.png",
+      "width": 755,
+      "height": 756,
+      "source_sheet": "41_Tileset_Interiors_Mercer_House_Diner_Pawn.jpg"
+    },
+    {
+      "id": "interior_02_library_vhs_store_blueprint",
+      "path": "sprites/map_blueprints/interior_02_library_vhs_store_blueprint.png",
+      "width": 755,
+      "height": 756,
+      "source_sheet": "42_Tileset_Interiors_Library_VHS_Store.jpg"
+    },
+    {
+      "id": "zone_08_dead_mall_school_blueprint",
+      "path": "sprites/map_blueprints/zone_08_dead_mall_school_blueprint.png",
+      "width": 755,
+      "height": 756,
+      "source_sheet": "45_Env_MidGame_Dead_Mall_and_High_School.jpg"
+    },
+    {
+      "id": "zone_09_railyard_drivein_blueprint",
+      "path": "sprites/map_blueprints/zone_09_railyard_drivein_blueprint.png",
+      "width": 880,
+      "height": 756,
+      "source_sheet": "46_Env_MidGame_RailYard_and_DriveIn.jpg"
+    },
+    {
+      "id": "zone_10_quarry_powerplant_blueprint",
+      "path": "sprites/map_blueprints/zone_10_quarry_powerplant_blueprint.png",
+      "width": 755,
+      "height": 756,
+      "source_sheet": "47_Env_LateGame_Quarry_and_PowerPlant.jpg"
+    }
+  ]
+}

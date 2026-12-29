@@ -1,0 +1,5 @@
+{
+  "note": "List track IDs (e.g. \"001\", \"002\") present in public/assets/audio/ost/ as .ogg or .mp3, or set autoProbe: true to probe files directly.",
+  "autoProbe": false,
+  "available": []
+}

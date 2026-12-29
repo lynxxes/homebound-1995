@@ -1,0 +1,290 @@
+{
+  "maxActiveParty": 4,
+  "characters": [
+    {
+      "id": "sam",
+      "name": "SAM",
+      "fullName": "Sam Mercer",
+      "role": "Balanced Leader / Signal Seeker",
+      "joinZone": "zone_00_oakhaven",
+      "baseStats": {
+        "lv": 1,
+        "hp": 110,
+        "hz": 30,
+        "atk": 14,
+        "def": 10,
+        "spd": 12
+      },
+      "growthPerLevel": {
+        "hp": 14,
+        "hz": 4,
+        "atk": 3,
+        "def": 2,
+        "spd": 2
+      },
+      "startingGear": {
+        "weapon": "wooden_bat",
+        "armor": "worn_zip_hoodie",
+        "accessory": "cassette_walkman"
+      },
+      "tuneSkills": [
+        {
+          "id": "flashlight_reveal",
+          "name": "FLASHLIGHT",
+          "hzCost": 6,
+          "effect": "Reveals enemy weak frequency & boosts REACH clarity +25%."
+        },
+        {
+          "id": "steady_voice",
+          "name": "STEADY VOICE",
+          "hzCost": 10,
+          "effect": "Calms a static-panicked enemy and restores 25 HP to an ally."
+        },
+        {
+          "id": "brother_call",
+          "name": "CALL OUT",
+          "hzCost": 16,
+          "effect": "High-Resonance harmonic shout; breaks Static Shields in Act III\u2013IV."
+        }
+      ],
+      "sprites": {
+        "overworld": "sprites/party/overworld/01_sam_mercer_sprites.png",
+        "battle": {
+          "idle": "sprites/party/battle/sam_idle.png",
+          "attack": "sprites/party/battle/sam_attack.png",
+          "act": "sprites/party/battle/sam_act.png",
+          "hurt": "sprites/party/battle/sam_hurt.png",
+          "victory": "sprites/party/battle/sam_victory.png"
+        }
+      }
+    },
+    {
+      "id": "danny",
+      "name": "DANNY",
+      "fullName": "Danny Mercer",
+      "role": "Harmonic Striker / Acoustic Resonance",
+      "joinZone": "zone_00_oakhaven",
+      "baseStats": {
+        "lv": 2,
+        "hp": 98,
+        "hz": 45,
+        "atk": 16,
+        "def": 8,
+        "spd": 14
+      },
+      "growthPerLevel": {
+        "hp": 11,
+        "hz": 6,
+        "atk": 4,
+        "def": 2,
+        "spd": 3
+      },
+      "startingGear": {
+        "weapon": "cracked_acoustic_guitar",
+        "armor": "leather_biker_jacket",
+        "accessory": "amber_brass_pick"
+      },
+      "tuneSkills": [
+        {
+          "id": "open_chord",
+          "name": "OPEN CHORD",
+          "hzCost": 8,
+          "effect": "Deals harmonic damage to all foes and raises Clarity +20%."
+        },
+        {
+          "id": "basement_riff",
+          "name": "BASEMENT RIFF",
+          "hzCost": 14,
+          "effect": "Heavy acoustic shockwave; interrupts enemy charge attacks."
+        },
+        {
+          "id": "four_part_harmony",
+          "name": "HARMONY",
+          "hzCost": 24,
+          "effect": "Party-wide Resonance surge; doubles REACH success for 2 turns."
+        }
+      ],
+      "sprites": {
+        "overworld": "sprites/party/overworld/02_danny_mercer_sprites.png",
+        "battle": {
+          "idle": "sprites/party/battle/danny_idle.png",
+          "attack": "sprites/party/battle/danny_attack.png",
+          "act": "sprites/party/battle/danny_act.png",
+          "hurt": "sprites/party/battle/danny_hurt.png",
+          "victory": "sprites/party/battle/danny_victory.png"
+        }
+      }
+    },
+    {
+      "id": "maya",
+      "name": "MAYA",
+      "fullName": "Maya Lin",
+      "role": "Tactician / Support / Archivist",
+      "joinZone": "zone_01_outskirts_culvert",
+      "baseStats": {
+        "lv": 3,
+        "hp": 92,
+        "hz": 52,
+        "atk": 11,
+        "def": 11,
+        "spd": 15
+      },
+      "growthPerLevel": {
+        "hp": 10,
+        "hz": 7,
+        "atk": 2,
+        "def": 3,
+        "spd": 3
+      },
+      "startingGear": {
+        "weapon": "camera_35mm",
+        "armor": "patched_denim_jacket",
+        "accessory": "vintage_wristwatch"
+      },
+      "tuneSkills": [
+        {
+          "id": "snapshot_scan",
+          "name": "SNAPSHOT",
+          "hzCost": 5,
+          "effect": "Blinds enemy (slows Oscilloscope bullets 25%) & reveals lore."
+        },
+        {
+          "id": "field_notes",
+          "name": "FIELD NOTES",
+          "hzCost": 12,
+          "effect": "Heals entire party for 35 HP and clears Static/Glitch status."
+        },
+        {
+          "id": "develop_memory",
+          "name": "DEVELOP",
+          "hzCost": 18,
+          "effect": "Locks an enemy's Stability bar from decaying for 3 turns."
+        }
+      ],
+      "sprites": {
+        "overworld": "sprites/party/overworld/03_maya_lin_sprites.png",
+        "battle": {
+          "idle": "sprites/party/battle/maya_idle.png",
+          "attack": "sprites/party/battle/maya_attack.png",
+          "act": "sprites/party/battle/maya_act.png",
+          "hurt": "sprites/party/battle/maya_hurt.png",
+          "victory": "sprites/party/battle/maya_victory.png"
+        }
+      }
+    },
+    {
+      "id": "vesper",
+      "name": "VESPER",
+      "fullName": "Vesper",
+      "role": "Heavy Breaker / Static Ward",
+      "joinZone": "zone_03_coast_wastes",
+      "baseStats": {
+        "lv": 8,
+        "hp": 145,
+        "hz": 38,
+        "atk": 20,
+        "def": 16,
+        "spd": 10
+      },
+      "growthPerLevel": {
+        "hp": 18,
+        "hz": 5,
+        "atk": 4,
+        "def": 4,
+        "spd": 1
+      },
+      "startingGear": {
+        "weapon": "heavy_pipe_wrench",
+        "armor": "insulated_lineman_coat",
+        "accessory": "copper_tuning_fork"
+      },
+      "tuneSkills": [
+        {
+          "id": "static_ward",
+          "name": "STATIC WARD",
+          "hzCost": 10,
+          "effect": "Halves incoming Oscilloscope bullet damage for the next wave."
+        },
+        {
+          "id": "ground_wire",
+          "name": "GROUND WIRE",
+          "hzCost": 12,
+          "effect": "Absorbs enemy electrical static, converting it into +15 party HZ."
+        },
+        {
+          "id": "breaker_slam",
+          "name": "BREAKER SLAM",
+          "hzCost": 16,
+          "effect": "Armor-piercing wrench strike that shatters Boss barriers."
+        }
+      ],
+      "sprites": {
+        "overworld": "sprites/party/overworld/04_vesper_sprites.png",
+        "battle": {
+          "idle": "sprites/party/battle/vesper_idle.png",
+          "attack": "sprites/party/battle/vesper_attack.png",
+          "act": "sprites/party/battle/vesper_act.png",
+          "hurt": "sprites/party/battle/vesper_hurt.png",
+          "victory": "sprites/party/battle/vesper_victory.png"
+        }
+      }
+    },
+    {
+      "id": "rivet",
+      "name": "RIVET",
+      "fullName": "Rivet (Stray Hound)",
+      "role": "Speed Vanguard / Morale Booster",
+      "joinZone": "zone_02_route95_overpass",
+      "baseStats": {
+        "lv": 5,
+        "hp": 115,
+        "hz": 24,
+        "atk": 17,
+        "def": 12,
+        "spd": 19
+      },
+      "growthPerLevel": {
+        "hp": 15,
+        "hz": 3,
+        "atk": 3,
+        "def": 3,
+        "spd": 4
+      },
+      "startingGear": {
+        "weapon": "studded_dog_collar",
+        "armor": "frayed_bandana",
+        "accessory": "crt_shard_charm"
+      },
+      "tuneSkills": [
+        {
+          "id": "encourage_bark",
+          "name": "BARK",
+          "hzCost": 6,
+          "effect": "Raises party ATK +20% and widens the Tuner Sweet Spot."
+        },
+        {
+          "id": "scent_track",
+          "name": "SCENT TRACK",
+          "hzCost": 8,
+          "effect": "Guarantees next STRIKE crit and uncovers hidden loot drops."
+        },
+        {
+          "id": "loyal_guard",
+          "name": "LOYAL GUARD",
+          "hzCost": 10,
+          "effect": "Intercepts fatal hits on Sam or Danny for 1 turn."
+        }
+      ],
+      "sprites": {
+        "overworld": "sprites/party/overworld/05_rivet_sprites.png",
+        "battle": {
+          "idle": "sprites/party/battle/rivet_idle.png",
+          "attack": "sprites/party/battle/rivet_attack.png",
+          "act": "sprites/party/battle/rivet_act.png",
+          "hurt": "sprites/party/battle/rivet_hurt.png",
+          "victory": "sprites/party/battle/rivet_victory.png"
+        }
+      }
+    }
+  ]
+}

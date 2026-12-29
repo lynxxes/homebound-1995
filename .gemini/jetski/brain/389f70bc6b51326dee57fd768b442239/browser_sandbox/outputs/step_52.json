@@ -1,0 +1,1 @@
+{"ok":true,"action":"script","intent":"Press Enter once to exit Travis dialogue cleanly and verify zero re-triggering","value":{"step":"travis_dialogue_closed"},"saved_to":"/home/antigravity/.gemini/jetski/brain/389f70bc6b51326dee57fd768b442239/browser_sandbox/outputs/step_52.json","has_screenshot":true,"has_hud":true}

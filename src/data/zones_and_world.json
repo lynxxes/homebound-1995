@@ -1,0 +1,128 @@
+{
+  "worldMapSheet": "sprites/tilesets/world_map_and_epilogue_sunrise.png",
+  "zones": [
+    {
+      "id": "zone_00_oakhaven",
+      "name": "Oakhaven (1995)",
+      "act": "Prologue",
+      "tileset": "sprites/tilesets/zone_00_oakhaven_tileset.png",
+      "interiors": [
+        "interior_01_mercer_diner_pawn",
+        "interior_02_library_vhs_store"
+      ],
+      "savePoint": "Corner Payphone",
+      "ostTrack": 2,
+      "fastTravel": true
+    },
+    {
+      "id": "zone_01_outskirts_culvert",
+      "name": "Outskirts & Storm Culvert",
+      "act": "Act I",
+      "tileset": "sprites/tilesets/zone_01_outskirts_culvert_tileset.png",
+      "boss": "culvert_leviathan",
+      "savePoint": "Creek Camp Lantern",
+      "ostTrack": 11,
+      "fastTravel": true
+    },
+    {
+      "id": "zone_02_route95_overpass",
+      "name": "Route 95 Overpass",
+      "act": "Act I",
+      "tileset": "sprites/tilesets/zone_02_route95_overpass_tileset.png",
+      "boss": "stray_alpha",
+      "savePoint": "Rest Stop Payphone",
+      "ostTrack": 18,
+      "fastTravel": true
+    },
+    {
+      "id": "zone_03_coast_wastes",
+      "name": "Arcade Coast & Scrap Wastes",
+      "act": "Act II",
+      "tileset": "sprites/tilesets/zone_03_coast_wastes_tileset.png",
+      "boss": "high_score_phantom",
+      "midboss": "midboss_hydraulic_press",
+      "savePoint": "Boardwalk Payphone",
+      "ostTrack": 28,
+      "fastTravel": true
+    },
+    {
+      "id": "zone_04_tv_suburbs_bowling",
+      "name": "TV Suburbs & Bowling Alley",
+      "act": "Act II",
+      "tileset": "sprites/tilesets/zone_04_tv_suburbs_bowling_tileset.png",
+      "boss": "feedback_crusher",
+      "midboss": "midboss_gutter_king",
+      "savePoint": "Cul-de-Sac Payphone",
+      "ostTrack": 38,
+      "fastTravel": true
+    },
+    {
+      "id": "zone_08_dead_mall_school",
+      "name": "1995 Dead Mall & High School",
+      "act": "Act II-III",
+      "tileset": "sprites/tilesets/zone_08_dead_mall_school_tileset.png",
+      "midboss": "lost_tape_01_broken_string",
+      "savePoint": "Mall Atrium Payphone",
+      "ostTrack": 46,
+      "fastTravel": true
+    },
+    {
+      "id": "zone_09_railyard_drivein",
+      "name": "Freight Rail Yard & Starlight Drive-In",
+      "act": "Act II-III",
+      "tileset": "sprites/tilesets/zone_09_railyard_drivein_tileset.png",
+      "midboss": "lost_tape_02_muffler_shift",
+      "savePoint": "Rail Yard Burn Barrel",
+      "ostTrack": 52,
+      "fastTravel": true
+    },
+    {
+      "id": "zone_10_quarry_powerplant",
+      "name": "Flooded Quarry & Hydro Plant",
+      "act": "Act III",
+      "tileset": "sprites/tilesets/zone_10_quarry_powerplant_tileset.png",
+      "midboss": "lost_tape_03_unsent_note",
+      "savePoint": "Control Room Terminal",
+      "ostTrack": 60,
+      "fastTravel": true
+    },
+    {
+      "id": "zone_05_radio_tower_basement",
+      "name": "Signal Radio Tower & Mercer Basement",
+      "act": "Act III",
+      "tileset": "sprites/tilesets/zone_05_radio_tower_basement_tileset.png",
+      "boss": "houses_shadow",
+      "savePoint": "Basement Furnace",
+      "ostTrack": 68,
+      "fastTravel": true
+    },
+    {
+      "id": "zone_06_static_citadel",
+      "name": "The Static Citadel",
+      "act": "Act IV",
+      "tileset": "sprites/tilesets/zone_06_static_citadel_tileset.png",
+      "boss": "danny_static_king",
+      "savePoint": "Citadel Static Pylon",
+      "ostTrack": 78,
+      "fastTravel": true
+    },
+    {
+      "id": "zone_07_sunken_memory_vault",
+      "name": "Sunken Memory Vault (50F) & Echo Jukebox",
+      "act": "Post-Game",
+      "tileset": "sprites/tilesets/zone_07_sunken_memory_vault_tileset.png",
+      "boss": "the_first_drifter",
+      "savePoint": "Echo Jukebox Sanctuary",
+      "ostTrack": 90,
+      "fastTravel": true
+    },
+    {
+      "id": "zone_11_epilogue_overlook",
+      "name": "Sunrise Overlook & Bus Stop",
+      "act": "Epilogue",
+      "tileset": "sprites/tilesets/world_map_and_epilogue_sunrise.png",
+      "ostTrack": 99,
+      "fastTravel": false
+    }
+  ]
+}

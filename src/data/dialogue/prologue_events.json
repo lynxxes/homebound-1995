@@ -1,0 +1,768 @@
+{
+  "events": {
+    "prologue_wakeup": {
+      "id": "prologue_wakeup",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "ping",
+          "cueId": "OAK_01_INTRO",
+          "ambienceId": "AMB_RAIN_INDOOR",
+          "text": "Oakhaven, New York. October 14, 1995. 6:42 PM. Rain drums against your cracked bedroom window."
+        },
+        {
+          "speaker": "SAM",
+          "portrait": "sprites/prologue/chars/sam_portrait.png",
+          "voice": "sam",
+          "cueId": "OAK_03_UPSTAIRS_SAMS_ROOM",
+          "ambienceId": "AMB_RAIN_INDOOR",
+          "text": "Better grab my Wooden Bat and Flashlight before meeting Danny next door. Sounds like the storm is getting worse."
+        }
+      ]
+    },
+    "inspect_sam_bed": {
+      "id": "inspect_sam_bed",
+      "steps": [
+        {
+          "inspect": true,
+          "text": "Your twin bed with a blue plaid quilt. A tin of baseball cards and a comic book are tucked under the pillow."
+        }
+      ]
+    },
+    "pickup_wooden_bat": {
+      "id": "pickup_wooden_bat",
+      "ifFlag": "has_bat",
+      "altEventId": "inspect_bat_taken",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "item_pickup",
+          "setFlag": { "key": "has_bat", "value": true },
+          "giveItem": { "id": "wooden_bat", "qty": 1, "toast": "ITEM ACQUIRED: WOODEN BAT" },
+          "equipWeapon": { "memberId": "sam", "weaponId": "wooden_bat" },
+          "text": "You picked up your Little League WOODEN BAT. Taped grip, scuffed from hitting rocks by Sycamore Creek."
+        }
+      ]
+    },
+    "inspect_bat_taken": {
+      "id": "inspect_bat_taken",
+      "steps": [
+        {
+          "inspect": true,
+          "text": "Just the radiator ticking softly against the wall. You already have your bat."
+        }
+      ]
+    },
+    "pickup_flashlight": {
+      "id": "pickup_flashlight",
+      "ifFlag": "has_flashlight",
+      "altEventId": "inspect_flashlight_taken",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "light_switch",
+          "setFlag": { "key": "has_flashlight", "value": true },
+          "giveItem": { "id": "d_cell_flashlight", "qty": 1, "toast": "ITEM ACQUIRED: D-CELL FLASHLIGHT" },
+          "text": "You grabbed the heavy D-CELL FLASHLIGHT off your desk. Cuts straight through culvert fog and static."
+        }
+      ]
+    },
+    "inspect_flashlight_taken": {
+      "id": "inspect_flashlight_taken",
+      "steps": [
+        {
+          "inspect": true,
+          "text": "A half-pack of Juicy Fruit gum and crumpled math homework sit on your desk."
+        }
+      ]
+    },
+    "inspect_danny_guitar": {
+      "id": "inspect_danny_guitar",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "ping",
+          "text": "Danny's chipped sunburst electric guitar leaning against his battered Marshall practice amp. The B-string is faintly out of tune—warm and familiar."
+        }
+      ]
+    },
+    "inspect_danny_bed": {
+      "id": "inspect_danny_bed",
+      "ifFlag": "found_creek_map",
+      "altEventId": "inspect_danny_bed_after",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "confirm",
+          "setFlag": { "key": "found_creek_map", "value": true },
+          "text": "Tucked beneath the mattress corner is a pencil sketch of the Sycamore Creek culvert. Caption: 'If it gets bad. Dry spot up top.' [MEMORY SHARD FOUND]"
+        }
+      ]
+    },
+    "inspect_danny_bed_after": {
+      "id": "inspect_danny_bed_after",
+      "steps": [
+        {
+          "inspect": true,
+          "text": "A sagging twin mattress under photocopied punk flyers and a fuzz-pedal schematic."
+        }
+      ]
+    },
+    "pickup_garage_tape": {
+      "id": "pickup_garage_tape",
+      "ifFlag": "has_garage_tape",
+      "altEventId": "inspect_crate_after",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "clunk",
+          "setFlag": { "key": "has_garage_tape", "value": true },
+          "giveTape": { "id": "garage_demo_95", "title": "GARAGE DEMO '95" },
+          "text": "Milk crate packed with homemade mixtapes. You pocketed one labeled 'GARAGE DEMO '95' in Sharpie."
+        }
+      ]
+    },
+    "inspect_crate_after": {
+      "id": "inspect_crate_after",
+      "steps": [
+        {
+          "inspect": true,
+          "text": "Cracked plastic cassette cases: RAINY DAY FUZZ, MUMBLECORE '94, DO NOT PLAY IN DAD'S TRUCK."
+        }
+      ]
+    },
+    "talk_danny_bedroom": {
+      "id": "talk_danny_bedroom",
+      "steps": [
+        {
+          "speaker": "DANNY",
+          "portrait": "sprites/prologue/chars/danny_portrait.png",
+          "voice": "danny",
+          "text": "There he is. Oakhaven's most wanted. Did you use Step 9 on the stairs?"
+        },
+        {
+          "speaker": "SAM",
+          "portrait": "sprites/prologue/chars/sam_portrait.png",
+          "voice": "sam",
+          "text": "Yeah. Mom told me to keep the music low."
+        },
+        {
+          "speaker": "DANNY",
+          "portrait": "sprites/prologue/chars/danny_portrait.png",
+          "voice": "danny",
+          "text": "Saw him staring at the hallway. He didn't say anything stupid to you, did he?",
+          "choices": [
+            {
+              "label": "Just asked where you were.",
+              "nextEventId": "danny_choice_a"
+            },
+            {
+              "label": "Mom covered for me.",
+              "nextEventId": "danny_choice_b"
+            },
+            {
+              "label": "I'm fine. You okay?",
+              "incFlag": { "key": "danny_trust", "delta": 1 },
+              "nextEventId": "danny_choice_c"
+            }
+          ]
+        }
+      ]
+    },
+    "danny_choice_a": {
+      "id": "danny_choice_a",
+      "steps": [
+        {
+          "speaker": "DANNY",
+          "portrait": "sprites/prologue/chars/danny_portrait.png",
+          "voice": "danny",
+          "text": "Yeah. Same old tape on repeat. C'mon—let's duck out into Oakhaven before downstairs gets loud."
+        },
+        {
+          "inspect": true,
+          "sfx": "confirm",
+          "joinDanny": true,
+          "setFlag": { "key": "danny_joined", "value": true },
+          "text": "DANNY joined your party! He'll walk right behind you. Head down to the front door to step out into Oakhaven."
+        }
+      ]
+    },
+    "danny_choice_b": {
+      "id": "danny_choice_b",
+      "steps": [
+        {
+          "speaker": "DANNY",
+          "portrait": "sprites/prologue/chars/danny_portrait.png",
+          "voice": "danny",
+          "text": "Good. She's tired, Sam. Let's get out of the house for twenty minutes—grab a coffee at the Diner and clear our heads."
+        },
+        {
+          "inspect": true,
+          "sfx": "confirm",
+          "joinDanny": true,
+          "setFlag": { "key": "danny_joined", "value": true },
+          "text": "DANNY joined your party! He'll walk right behind you. Head down to the front door to step out into Oakhaven."
+        }
+      ]
+    },
+    "danny_choice_c": {
+      "id": "danny_choice_c",
+      "steps": [
+        {
+          "speaker": "DANNY",
+          "portrait": "sprites/prologue/chars/danny_portrait.png",
+          "voice": "danny",
+          "text": "Look at you, playing big brother. I'm fine, kiddo—just wrists aching from the muffler shop. Come on, let's head outside."
+        },
+        {
+          "inspect": true,
+          "sfx": "confirm",
+          "joinDanny": true,
+          "setFlag": { "key": "danny_joined", "value": true },
+          "text": "DANNY joined your party! He'll walk right behind you. Head down to the front door to step out into Oakhaven."
+        }
+      ]
+    },
+    "talk_mom_kitchen": {
+      "id": "talk_mom_kitchen",
+      "steps": [
+        {
+          "speaker": "MOM",
+          "portrait": "sprites/prologue/chars/mom_portrait.png",
+          "voice": "maya",
+          "text": "Go on, sweetheart. Just... keep the music low, okay? And zip your hoodie if you step out in this rain."
+        }
+      ]
+    },
+    "talk_dad_kitchen": {
+      "id": "talk_dad_kitchen",
+      "steps": [
+        {
+          "speaker": "DAD",
+          "portrait": "sprites/prologue/chars/dad_portrait.png",
+          "voice": "vesper",
+          "text": "What? Finish your food later. And if your brother gets that leather coat dripping on the hallway rug again, it's going in the bin."
+        }
+      ]
+    },
+    "inspect_fridge": {
+      "id": "inspect_fridge",
+      "steps": [
+        {
+          "inspect": true,
+          "text": "A humming 70s Admiral fridge. Held up by rusty magnets: a 1991 pizza coupon and a crayon drawing of two stick figures standing on a giant fish."
+        }
+      ]
+    },
+    "inspect_dining_table": {
+      "id": "inspect_dining_table",
+      "steps": [
+        {
+          "inspect": true,
+          "text": "Cold green beans pushed into a neat line on the Formica table. An empty chair sits beside the hallway."
+        }
+      ]
+    },
+    "inspect_crt_tv": {
+      "id": "inspect_crt_tv",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "static",
+          "text": "Zenith CRT on mute. White ticker: FLASH FLOOD WARNING — SYCAMORE CREEK BASIN UNTIL 4:00 AM — SEEK HIGHER GROUND."
+        }
+      ]
+    },
+    "inspect_sofa": {
+      "id": "inspect_sofa",
+      "steps": [
+        {
+          "inspect": true,
+          "text": "Stacks of old TV Guides and worn brown cushions smelling faintly of rain and cedar."
+        }
+      ]
+    },
+    "inspect_stairs_secret": {
+      "id": "inspect_stairs_secret",
+      "ifFlag": "found_bus_schedule",
+      "altEventId": "inspect_stairs_after",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "confirm",
+          "setFlag": { "key": "found_bus_schedule", "value": true },
+          "text": "Behind the loose baseboard is a folded Syracuse bus schedule. Circled: $14.50. Danny's handwriting: 'Don't go without Sam. Not yet.' [MEMORY SHARD FOUND]"
+        }
+      ]
+    },
+    "inspect_stairs_after": {
+      "id": "inspect_stairs_after",
+      "steps": [
+        {
+          "inspect": true,
+          "text": "Thirteen wooden steps. Step 4 creaks loud enough to wake the whole zip code. Step 9 stays silent if you hug the wall."
+        }
+      ]
+    },
+    "inspect_mailbox": {
+      "id": "inspect_mailbox",
+      "steps": [
+        {
+          "inspect": true,
+          "text": "MERCER — 412 SYCAMORE ST. A damp electric bill sticks out of the rusted flap."
+        }
+      ]
+    },
+    "inspect_sedan": {
+      "id": "inspect_sedan",
+      "steps": [
+        {
+          "inspect": true,
+          "text": "An old 1986 boxy sedan parked outside the Diner. The hood is still ticking softly in the rain."
+        }
+      ]
+    },
+    "inspect_stop_sign": {
+      "id": "inspect_stop_sign",
+      "steps": [
+        {
+          "inspect": true,
+          "text": "STOP. Someone slapped a faded 'CHANNEL 95' bumper sticker onto the metal post."
+        }
+      ]
+    },
+    "inspect_bench": {
+      "id": "inspect_bench",
+      "steps": [
+        {
+          "inspect": true,
+          "text": "Wet wooden slats facing Main Street. Streetlights smear amber reflections across the cracked asphalt."
+        }
+      ]
+    },
+    "interact_payphone": {
+      "id": "interact_payphone",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "static",
+          "text": "An old corner payphone. The receiver hums with 1995 static.",
+          "choices": [
+            {
+              "label": "Save / Load Tape",
+              "openModal": "save"
+            },
+            {
+              "label": "Listen Closer",
+              "nextEventId": "payphone_listen"
+            },
+            {
+              "label": "Hang Up"
+            }
+          ]
+        }
+      ]
+    },
+    "payphone_listen": {
+      "id": "payphone_listen",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "ping",
+          "text": "...kzzzt... A faint acoustic chord echoes under the dial tone, like a guitar played down a long wet culvert."
+        }
+      ]
+    },
+    "talk_marge_diner": {
+      "id": "talk_marge_diner",
+      "steps": [
+        {
+          "speaker": "MARGE",
+          "portrait": "sprites/prologue/chars/diner_clerk_portrait.png",
+          "voice": "maya",
+          "text": "Evening, Sam! Fresh pot of Hot Coffee is 15¢ if you need to warm up before this storm hits.",
+          "choices": [
+            {
+              "label": "Open Diner Counter",
+              "openModal": "shop"
+            },
+            {
+              "label": "Just Passing By"
+            }
+          ]
+        }
+      ]
+    },
+    "open_diner_shop": {
+      "id": "open_diner_shop",
+      "steps": [
+        {
+          "speaker": "MARGE",
+          "portrait": "sprites/prologue/chars/diner_clerk_portrait.png",
+          "voice": "maya",
+          "text": "Welcome to Oakhaven Diner! What can I get you from the counter?",
+          "openModal": "shop"
+        }
+      ]
+    },
+    "talk_travis": {
+      "id": "talk_travis",
+      "steps": [
+        {
+          "speaker": "TRAVIS",
+          "portrait": "sprites/prologue/chars/travis_portrait.png",
+          "voice": "vesper",
+          "cueId": "OAK_05_BACKYARD",
+          "text": "Oh, look. The Mercer kid playing radio in the rain. My dad says your old man owes him twenty bucks for fixing his mower.",
+          "choices": [
+            {
+              "label": "Tell him we'll pay it back.",
+              "nextEventId": "travis_calm"
+            },
+            {
+              "label": "Back off, Travis.",
+              "nextEventId": "travis_stand"
+            },
+            {
+              "label": "Stand Your Ground (Tutorial Fight)",
+              "startBattle": {
+                "enemyId": "puddle_mimic",
+                "cueId": "BATTLE_TUTORIAL_BULLIES"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "travis_calm": {
+      "id": "travis_calm",
+      "steps": [
+        {
+          "speaker": "TRAVIS",
+          "portrait": "sprites/prologue/chars/travis_portrait.png",
+          "voice": "vesper",
+          "text": "Tch... whatever. Keep your head down if you're heading toward the creek tonight."
+        }
+      ]
+    },
+    "travis_stand": {
+      "id": "travis_stand",
+      "steps": [
+        {
+          "speaker": "DANNY",
+          "portrait": "sprites/prologue/chars/danny_portrait.png",
+          "voice": "danny",
+          "text": "Turn around, Travis. Go home."
+        },
+        {
+          "speaker": "TRAVIS",
+          "portrait": "sprites/prologue/chars/travis_portrait.png",
+          "voice": "vesper",
+          "text": "Yeah, yeah... you guys are both crazy. Keep your stupid plastic walkie-talkies."
+        }
+      ]
+    },
+    "talk_gabe": {
+      "id": "talk_gabe",
+      "steps": [
+        {
+          "speaker": "GABE",
+          "portrait": "sprites/prologue/chars/gabe_portrait.png",
+          "voice": "sam",
+          "text": "Man, I don't even care about a lawnmower... Did you hear the culvert roaring past the pine trees? Water's already over the concrete."
+        }
+      ]
+    },
+    "talk_toby": {
+      "id": "talk_toby",
+      "steps": [
+        {
+          "speaker": "TOBY",
+          "portrait": "sprites/prologue/chars/baseball_kid_portrait.png",
+          "voice": "sam",
+          "text": "Hey Sam! Our TV's been stuck on snow on Channel 3 all night. My mom says it's just the storm, but it sounds like someone humming."
+        }
+      ]
+    },
+    "talk_eli": {
+      "id": "talk_eli",
+      "steps": [
+        {
+          "speaker": "ELI",
+          "portrait": "sprites/prologue/chars/headphones_teen_portrait.png",
+          "voice": "danny",
+          "text": "Shh—104.2 MHz is coming in weird tonight. Past the east gate, the streetlamps just stop. Like the road leads somewhere else."
+        }
+      ]
+    },
+    "outskirts_gate_exit": {
+      "id": "outskirts_gate_exit",
+      "ifFlag": "danny_joined",
+      "altEventId": "outskirts_gate_with_danny",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "static",
+          "text": "NORTH/EAST GATE — SYCAMORE CREEK & THE DROWNED OUTSKIRTS. The woods beyond are pitch-black in the storm."
+        },
+        {
+          "speaker": "SAM",
+          "portrait": "sprites/prologue/chars/sam_portrait.png",
+          "voice": "sam",
+          "text": "I shouldn't head toward Sycamore Creek without Danny. He's still waiting in his room inside Mercer House."
+        }
+      ]
+    },
+    "outskirts_gate_with_danny": {
+      "id": "outskirts_gate_with_danny",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "static",
+          "text": "NORTH/EAST EXIT GATE — SYCAMORE CREEK & THE DROWNED OUTSKIRTS. Rain lashes the rusted chain-link."
+        }
+      ]
+    },
+    "inspect_outskirts_sign": {
+      "id": "inspect_outskirts_sign",
+      "steps": [
+        {
+          "inspect": true,
+          "text": "COUNTY SIGNPOST: SYCAMORE CREEK STORM CULVERT AHEAD. FLASH FLOOD HAZARD — DO NOT ENTER DRAINAGE TUNNEL."
+        }
+      ]
+    },
+    "interact_camp_lantern": {
+      "id": "interact_camp_lantern",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "ping",
+          "text": "A warm amber camp lantern burning steady through the drizzle. Its flame hums faintly like an idle tape head.",
+          "choices": [
+            {
+              "label": "Save / Load Tape",
+              "openModal": "save"
+            },
+            {
+              "label": "Warm Hands (Restore HP/HZ)",
+              "nextEventId": "camp_lantern_rest"
+            },
+            {
+              "label": "Step Back"
+            }
+          ]
+        }
+      ]
+    },
+    "camp_lantern_rest": {
+      "id": "camp_lantern_rest",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "confirm",
+          "healParty": true,
+          "text": "You hold your cold hands near the amber glass. Party HP and HZ fully restored!"
+        }
+      ]
+    },
+    "pickup_loot_thermos": {
+      "id": "pickup_loot_thermos",
+      "ifFlag": "loot_outskirts_thermos",
+      "altEventId": "inspect_empty_box",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "confirm",
+          "setFlag": { "key": "loot_outskirts_thermos", "value": true },
+          "giveItem": { "id": "steel_thermos", "qty": 1, "toast": "ITEM ACQUIRED: STEEL THERMOS" },
+          "text": "You pry open a soggy cardboard box tucked beneath the pines. Inside is a heavy STEEL THERMOS (+80 HP to entire party)!"
+        }
+      ]
+    },
+    "pickup_loot_battery": {
+      "id": "pickup_loot_battery",
+      "ifFlag": "loot_outskirts_battery",
+      "altEventId": "inspect_empty_box",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "confirm",
+          "setFlag": { "key": "loot_outskirts_battery", "value": true },
+          "giveItem": { "id": "battery_9v", "qty": 1, "toast": "ITEM ACQUIRED: 9V BATTERY" },
+          "text": "Wrapped in waxed paper inside the hidden cardboard box: a fresh 9V BATTERY (+45 HZ Resonance)!"
+        }
+      ]
+    },
+    "inspect_empty_box": {
+      "id": "inspect_empty_box",
+      "steps": [
+        {
+          "inspect": true,
+          "text": "Just wet cardboard smelling like pine needles."
+        }
+      ]
+    },
+    "pickup_lost_tape_01": {
+      "id": "pickup_lost_tape_01",
+      "ifFlag": "found_lost_tape_01",
+      "altEventId": "inspect_empty_box",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "clunk",
+          "setFlag": { "key": "found_lost_tape_01", "value": true },
+          "giveItem": { "id": "lost_tape_amber", "qty": 1 },
+          "giveTape": { "id": "lost_tape_01", "title": "LOST TAPE #01" },
+          "text": "Resting on the mossy stump is an amber-shelled cassette labeled 'LOST TAPE #01 — THE BROKEN STRING'. A warm chord echoes faintly when you pocket it."
+        }
+      ]
+    },
+    "culvert_boss_entry": {
+      "id": "culvert_boss_entry",
+      "ifFlag": "culvert_leviathan_cleared",
+      "altEventId": "culvert_after_cleared",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "walkie_squelch_in",
+          "cueId": "OAK_06_CREEK_ESCAPE",
+          "ambienceId": "AMB_FLASH_FLOOD",
+          "text": "A deep sub-bass roar vibrates up through the muddy concrete. Black creek water surges out of the storm culvert bars."
+        },
+        {
+          "speaker": "DANNY",
+          "portrait": "sprites/prologue/chars/danny_portrait.png",
+          "voice": "danny",
+          "text": "The levee—watch out, Sam! Something's jammed inside the drainage pipe, and the static's spiking off the dial!"
+        },
+        {
+          "speaker": "SAM",
+          "portrait": "sprites/prologue/chars/sam_portrait.png",
+          "voice": "sam",
+          "sfx": "walkie_squelch_in",
+          "text": "Hold on... my walkie-talkie is picking up a voice on Channel 4! It's coming straight out of the culvert!"
+        },
+        {
+          "inspect": true,
+          "voice": "static",
+          "sfx": "walkie_squelch_out",
+          "text": "[STATIC]: TURN BACK. — Concrete rings crack and uncoil from the floodwater. THE CULVERT LEVIATHAN emerges!",
+          "startBattle": {
+            "enemyId": "culvert_leviathan",
+            "cueId": "BATTLE_BOSS_CULVERT_LEVIATHAN",
+            "defeatedFlag": "culvert_leviathan_cleared",
+            "onDefeatEventId": "culvert_climax_defeat",
+            "onSpareEventId": "culvert_climax_spare"
+          }
+        }
+      ]
+    },
+    "culvert_climax_spare": {
+      "id": "culvert_climax_spare",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "enemy_pacified",
+          "setFlag": { "key": "culvert_leviathan_spared", "value": true },
+          "text": "Your steady signal cuts through the howling water. The Culvert Leviathan's static dissolves into a soft hum, and the iron rings sink peacefully back beneath the creek."
+        },
+        {
+          "speaker": "DANNY",
+          "portrait": "sprites/prologue/chars/danny_portrait.png",
+          "voice": "danny",
+          "text": "You actually calmed it down, kiddo... Hands steady and everything. Wait—look upstream! The flash flood's cresting!"
+        },
+        {
+          "inspect": true,
+          "sfx": "walkie_squelch_in",
+          "cueId": "OAK_06_CREEK_ESCAPE",
+          "ambienceId": "AMB_FLASH_FLOOD",
+          "text": "A wall of dark water slams against the culvert rim. Danny heaves you onto high dry ground as the walkie-talkie sparks with white noise..."
+        },
+        {
+          "speaker": "DANNY",
+          "portrait": "sprites/prologue/chars/danny_portrait.png",
+          "voice": "danny",
+          "sfx": "walkie_squelch_out",
+          "cueId": "OAK_07_CULVERT_SACRIFICE",
+          "ambienceId": "AMB_FLASH_FLOOD",
+          "setFlag": { "key": "has_jacket", "value": true },
+          "text": "...kzzzt... Take care of the jacket, kiddo. Stay on Channel 2... I got you... ...kzzzt..."
+        },
+        {
+          "inspect": true,
+          "sfx": "clunk",
+          "setFlag": { "key": "prologue_complete", "value": true },
+          "triggerPrologueEnd": true,
+          "text": "The floodwater feels like pure snow-white static. Record your tape before crossing into Act I — Route 95 Overpass."
+        }
+      ]
+    },
+    "culvert_climax_defeat": {
+      "id": "culvert_climax_defeat",
+      "steps": [
+        {
+          "inspect": true,
+          "sfx": "enemy_defeated",
+          "setFlag": { "key": "culvert_leviathan_spared", "value": false },
+          "text": "The cracked concrete rings shatter into drifting white static. For one breathless heartbeat, the roaring creek falls completely silent."
+        },
+        {
+          "speaker": "DANNY",
+          "portrait": "sprites/prologue/chars/danny_portrait.png",
+          "voice": "danny",
+          "text": "Nice swing, Sam! You're braver than I ever was at twelve. Wait—listen! The upper levee just gave way!"
+        },
+        {
+          "inspect": true,
+          "sfx": "walkie_squelch_in",
+          "cueId": "OAK_06_CREEK_ESCAPE",
+          "ambienceId": "AMB_FLASH_FLOOD",
+          "text": "A wall of dark floodwater surges through the tunnel mouth. Danny pushes you up onto dry driftwood as your walkie-talkie erupts with Channel 2 static..."
+        },
+        {
+          "speaker": "DANNY",
+          "portrait": "sprites/prologue/chars/danny_portrait.png",
+          "voice": "danny",
+          "sfx": "walkie_squelch_out",
+          "cueId": "OAK_07_CULVERT_SACRIFICE",
+          "ambienceId": "AMB_FLASH_FLOOD",
+          "setFlag": { "key": "has_jacket", "value": true },
+          "text": "...kzzzt... Take care of the jacket, kiddo. Follow Channel 2... don't look back... ...kzzzt..."
+        },
+        {
+          "inspect": true,
+          "sfx": "clunk",
+          "setFlag": { "key": "prologue_complete", "value": true },
+          "triggerPrologueEnd": true,
+          "text": "The storm fades to crisp analog snow. Record your tape before stepping into Act I — Route 95 Overpass."
+        }
+      ]
+    },
+    "culvert_after_cleared": {
+      "id": "culvert_after_cleared",
+      "steps": [
+        {
+          "inspect": true,
+          "text": "The Storm Culvert is quiet now—only rainwater dripping past the rusted iron bars. The signal for Act I is locked on Channel 2.",
+          "choices": [
+            {
+              "label": "Rematch Culvert Leviathan",
+              "startBattle": {
+                "enemyId": "culvert_leviathan",
+                "cueId": "BATTLE_BOSS_CULVERT_LEVIATHAN",
+                "defeatedFlag": "culvert_leviathan_cleared",
+                "onDefeatEventId": "culvert_climax_defeat",
+                "onSpareEventId": "culvert_climax_spare"
+              }
+            },
+            {
+              "label": "Leave Quietly"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

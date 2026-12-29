@@ -1,0 +1,1 @@
+{"ok":true,"action":"script","intent":"Walk Sam left 400ms to locate the Flashlight interaction trigger and see if any prop collision blocks Sam.","value":{"moved":"left 400ms"},"saved_to":"/home/antigravity/.gemini/jetski/brain/ad429cb8498e13318c333dbfa025be6d/browser_sandbox/outputs/step_16.json","has_screenshot":true,"has_hud":true}

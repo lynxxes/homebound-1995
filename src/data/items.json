@@ -1,0 +1,402 @@
+{
+  "weapons": [
+    {
+      "id": "wooden_bat",
+      "name": "WOODEN BAT",
+      "user": "sam",
+      "atk": 6,
+      "price": 40,
+      "icon": "sprites/icons/equipment/wooden_bat.png",
+      "desc": "Scuffed little-league oak bat from the hall closet."
+    },
+    {
+      "id": "aluminum_bat",
+      "name": "TAPED ALUMINUM BAT",
+      "user": "sam",
+      "atk": 14,
+      "price": 120,
+      "icon": "sprites/icons/equipment/aluminum_bat.png",
+      "desc": "Athletic tape grip. Rings sharp against metal static."
+    },
+    {
+      "id": "d_cell_flashlight",
+      "name": "D-CELL FLASHLIGHT",
+      "user": "sam",
+      "atk": 22,
+      "hzBonus": 10,
+      "price": 240,
+      "icon": "sprites/icons/equipment/d_cell_flashlight.png",
+      "desc": "Heavy steel barrel. Cuts through culvert fog and static."
+    },
+    {
+      "id": "cracked_acoustic_guitar",
+      "name": "CRACKED ACOUSTIC",
+      "user": "danny",
+      "atk": 8,
+      "hzBonus": 8,
+      "price": 60,
+      "icon": "sprites/icons/equipment/cracked_acoustic_guitar.png",
+      "desc": "Danny's pawn-shop six-string. Still holds a warm chord."
+    },
+    {
+      "id": "electric_guitar",
+      "name": "STRAT ELECTRIC",
+      "user": "danny",
+      "atk": 24,
+      "hzBonus": 18,
+      "price": 320,
+      "icon": "sprites/icons/equipment/electric_guitar.png",
+      "desc": "Fender-style solid body that cuts straight through Dead Air."
+    },
+    {
+      "id": "amber_brass_pick",
+      "name": "AMBER BRASS PICK",
+      "user": "danny",
+      "atk": 16,
+      "critBonus": 0.15,
+      "price": 180,
+      "icon": "sprites/icons/equipment/amber_brass_pick.png",
+      "desc": "Widens the 88\u2013108 MHz Tuner Sweet Spot."
+    },
+    {
+      "id": "camera_35mm",
+      "name": "35MM FILM CAMERA",
+      "user": "maya",
+      "atk": 7,
+      "hzBonus": 10,
+      "price": 75,
+      "icon": "sprites/icons/equipment/camera_35mm.png",
+      "desc": "Manual shutter; freezes flickering static entities."
+    },
+    {
+      "id": "polaroid_camera",
+      "name": "INSTANT POLAROID",
+      "user": "maya",
+      "atk": 18,
+      "hzBonus": 20,
+      "price": 260,
+      "icon": "sprites/icons/equipment/polaroid_camera.png",
+      "desc": "Blinding flash reveals hidden memory weak points."
+    },
+    {
+      "id": "heavy_pipe_wrench",
+      "name": "HEAVY PIPE WRENCH",
+      "user": "vesper",
+      "atk": 16,
+      "price": 140,
+      "icon": "sprites/icons/equipment/heavy_pipe_wrench.png",
+      "desc": "Solid cast iron from the Route 95 muffler shop."
+    },
+    {
+      "id": "copper_antenna_baton",
+      "name": "COPPER ANTENNA BATON",
+      "user": "vesper",
+      "atk": 28,
+      "hzBonus": 12,
+      "price": 380,
+      "icon": "sprites/icons/equipment/copper_antenna_baton.png",
+      "desc": "Conducts and grounds high-voltage broadcast waves."
+    },
+    {
+      "id": "frayed_bandana",
+      "name": "FRAYED BANDANA",
+      "user": "rivet",
+      "def": 6,
+      "spd": 4,
+      "price": 50,
+      "icon": "sprites/icons/equipment/frayed_bandana.png",
+      "desc": "Smells like pine needles and campfire smoke."
+    },
+    {
+      "id": "studded_dog_collar",
+      "name": "STUDDED COLLAR",
+      "user": "rivet",
+      "atk": 15,
+      "def": 8,
+      "price": 160,
+      "icon": "sprites/icons/equipment/studded_dog_collar.png",
+      "desc": "Stamped with a glowing amber brass tag."
+    }
+  ],
+  "armor": [
+    {
+      "id": "worn_zip_hoodie",
+      "name": "WORN ZIP HOODIE",
+      "def": 5,
+      "price": 45,
+      "icon": "sprites/icons/equipment/worn_zip_hoodie.png",
+      "desc": "Faded grey cotton. Pockets full of stray quarters."
+    },
+    {
+      "id": "plaid_flannel",
+      "name": "PLAID FLANNEL",
+      "def": 9,
+      "price": 95,
+      "icon": "sprites/icons/equipment/plaid_flannel.png",
+      "desc": "Thick 1995 Upstate NY autumn flannel."
+    },
+    {
+      "id": "patched_denim_jacket",
+      "name": "PATCHED DENIM",
+      "def": 14,
+      "price": 175,
+      "icon": "sprites/icons/equipment/patched_denim_jacket.png",
+      "desc": "Covered in local band patches and safety pins."
+    },
+    {
+      "id": "leather_biker_jacket",
+      "name": "LEATHER JACKET",
+      "def": 20,
+      "price": 280,
+      "icon": "sprites/icons/equipment/leather_biker_jacket.png",
+      "desc": "Tough hide that shrugs off static sparks."
+    },
+    {
+      "id": "insulated_lineman_coat",
+      "name": "LINEMAN COAT",
+      "def": 26,
+      "staticResist": 0.25,
+      "price": 390,
+      "icon": "sprites/icons/equipment/insulated_lineman_coat.png",
+      "desc": "Rubber-lined utility coat from the Hydro Plant."
+    },
+    {
+      "id": "static_weave_vest",
+      "name": "STATIC-WEAVE VEST",
+      "def": 36,
+      "staticResist": 0.5,
+      "price": 650,
+      "icon": "sprites/icons/equipment/static_weave_vest.png",
+      "desc": "Woven from shielded coax braid. Endgame Citadel armor."
+    }
+  ],
+  "accessories": [
+    {
+      "id": "cassette_walkman",
+      "name": "CASSETTE WALKMAN",
+      "hzRegen": 3,
+      "price": 150,
+      "icon": "sprites/icons/equipment/cassette_walkman.png",
+      "desc": "Restores +3 HZ every turn during combat."
+    },
+    {
+      "id": "silver_harmonica",
+      "name": "SILVER HARMONICA",
+      "reachBonus": 0.25,
+      "price": 400,
+      "icon": "sprites/icons/equipment/silver_harmonica.png",
+      "desc": "Echoes the First Drifter's chord. Boosts REACH clarity."
+    },
+    {
+      "id": "crt_shard_charm",
+      "name": "CRT SHARD CHARM",
+      "atk": 6,
+      "spd": 4,
+      "price": 180,
+      "icon": "sprites/icons/equipment/crt_shard_charm.png",
+      "desc": "Hums faintly near TV Suburbs anomalies."
+    },
+    {
+      "id": "copper_tuning_fork",
+      "name": "COPPER TUNING FORK",
+      "tunerWidth": 0.2,
+      "price": 220,
+      "icon": "sprites/icons/equipment/copper_tuning_fork.png",
+      "desc": "Widens the Radio Frequency Tuner sweet spot by 20%."
+    },
+    {
+      "id": "vintage_wristwatch",
+      "name": "VINTAGE WRISTWATCH",
+      "spd": 8,
+      "price": 210,
+      "icon": "sprites/icons/equipment/vintage_wristwatch.png",
+      "desc": "Stopped at 11:42 PM. Slows Oscilloscope projectiles 10%."
+    },
+    {
+      "id": "cyan_transistor_pendant",
+      "name": "TRANSISTOR PENDANT",
+      "hzBonus": 25,
+      "price": 480,
+      "icon": "sprites/icons/equipment/cyan_transistor_pendant.png",
+      "desc": "Amplifies Resonance capacity for Vault & EX bosses."
+    }
+  ],
+  "consumables": [
+    {
+      "id": "diner_coffee",
+      "name": "HOT COFFEE",
+      "hp": 35,
+      "hz": 10,
+      "price": 15,
+      "icon": "sprites/icons/items/diner_coffee.png",
+      "desc": "Burnt Oakhaven Diner roast. Restores 35 HP & 10 HZ."
+    },
+    {
+      "id": "steel_thermos",
+      "name": "STEEL THERMOS",
+      "hp": 80,
+      "target": "party",
+      "price": 65,
+      "icon": "sprites/icons/items/steel_thermos.png",
+      "desc": "Warm soup shared with the whole party (+80 HP all)."
+    },
+    {
+      "id": "burger_and_fries",
+      "name": "DINER BURGER",
+      "hp": 110,
+      "price": 45,
+      "icon": "sprites/icons/items/burger_and_fries.png",
+      "desc": "Greasy basket special. Restores 110 HP."
+    },
+    {
+      "id": "soda_can",
+      "name": "COLD SODA",
+      "hz": 25,
+      "price": 20,
+      "icon": "sprites/icons/items/soda_can.png",
+      "desc": "Rest-stop vending machine fizz. Restores 25 HZ."
+    },
+    {
+      "id": "foil_sandwich",
+      "name": "FOIL SANDWICH",
+      "hp": 55,
+      "price": 25,
+      "icon": "sprites/icons/items/foil_sandwich.png",
+      "desc": "Packed in a brown paper bag. Restores 55 HP."
+    },
+    {
+      "id": "slice_of_pie",
+      "name": "CHERRY PIE",
+      "hp": 180,
+      "hz": 20,
+      "price": 90,
+      "icon": "sprites/icons/items/slice_of_pie.png",
+      "desc": "Late-night diner counter classic. Restores 180 HP & 20 HZ."
+    },
+    {
+      "id": "bandage_roll",
+      "name": "BANDAGE ROLL",
+      "hp": 50,
+      "cure": "bleed",
+      "price": 25,
+      "icon": "sprites/icons/items/bandage_roll.png",
+      "desc": "Stops bleeding and restores 50 HP."
+    },
+    {
+      "id": "first_aid_kit",
+      "name": "FIRST-AID KIT",
+      "hp": 250,
+      "revive": true,
+      "price": 140,
+      "icon": "sprites/icons/items/first_aid_kit.png",
+      "desc": "Revives a fallen ally with full signal clarity."
+    },
+    {
+      "id": "battery_9v",
+      "name": "9V BATTERY",
+      "hz": 45,
+      "price": 35,
+      "icon": "sprites/icons/items/battery_9v.png",
+      "desc": "Fresh alkaline charge. Restores 45 HZ."
+    },
+    {
+      "id": "duct_tape",
+      "name": "DUCT TAPE",
+      "buffDef": 15,
+      "price": 30,
+      "icon": "sprites/icons/items/duct_tape.png",
+      "desc": "Patches gear mid-fight (+15 DEF for 3 turns)."
+    },
+    {
+      "id": "strike_matches",
+      "name": "STRIKE MATCHES",
+      "dmg": 40,
+      "target": "enemy",
+      "price": 25,
+      "icon": "sprites/icons/items/strike_matches.png",
+      "desc": "Brief warm flare that startles shadow/static foes."
+    },
+    {
+      "id": "pocket_transistor_radio",
+      "name": "POCKET RADIO",
+      "clarity": 40,
+      "price": 80,
+      "icon": "sprites/icons/items/pocket_transistor_radio.png",
+      "desc": "Broadcasts a clean carrier wave (+40% REACH clarity)."
+    }
+  ],
+  "keyItems": [
+    {
+      "id": "payphone_quarters",
+      "name": "PAYPHONE QUARTERS",
+      "icon": "sprites/icons/items/payphone_quarters.png",
+      "desc": "Used at Oakhaven payphones and Arcade Coast cabinets."
+    },
+    {
+      "id": "rusted_house_key",
+      "name": "MERCER HOUSE KEY",
+      "icon": "sprites/icons/items/rusted_house_key.png",
+      "desc": "Unlocks the cellar door to the Mercer Basement."
+    },
+    {
+      "id": "brass_sluice_key",
+      "name": "1954 SLUICE KEY",
+      "icon": "sprites/icons/items/brass_sluice_key.png",
+      "desc": "Opens the lower floodgates of the Sunken Memory Vault."
+    },
+    {
+      "id": "unsent_note",
+      "name": "THE UNSENT NOTE",
+      "icon": "sprites/icons/items/unsent_note.png",
+      "desc": "Folded notebook paper addressed to Sam in Danny's handwriting."
+    },
+    {
+      "id": "snapped_guitar_string",
+      "name": "SNAPPED E-STRING",
+      "icon": "sprites/icons/items/snapped_guitar_string.png",
+      "desc": "Relic from Lost Tape #01. Resonates with Danny's guitar."
+    },
+    {
+      "id": "vhs_videotape",
+      "name": "HOME VIDEO VHS",
+      "icon": "sprites/icons/items/vhs_videotape.png",
+      "desc": "Labeled 'SUMMER 1989 \u2014 OAKHAVEN'. Static flickers at the end."
+    },
+    {
+      "id": "blank_cassette_tape",
+      "name": "BLANK 90-MIN TAPE",
+      "icon": "sprites/icons/items/blank_cassette_tape.png",
+      "desc": "Used to record custom echoes at the Echo Jukebox."
+    },
+    {
+      "id": "lost_tape_amber",
+      "name": "LOST TAPE #01 (AMBER)",
+      "icon": "sprites/icons/items/lost_tape_amber.png",
+      "desc": "Memory recording of Danny's broken string. Unlocks True Ending."
+    },
+    {
+      "id": "lost_tape_cyan",
+      "name": "LOST TAPE #02 (CYAN)",
+      "icon": "sprites/icons/items/lost_tape_cyan.png",
+      "desc": "Memory recording of the night shift at the muffler shop."
+    },
+    {
+      "id": "ex_boss_tape_crimson",
+      "name": "EX REMIX TAPE (CRIMSON)",
+      "icon": "sprites/icons/items/ex_boss_tape_crimson.png",
+      "desc": "Unlocks overcharged EX Boss rematches in the Echo Jukebox."
+    },
+    {
+      "id": "reel_to_reel_spool",
+      "name": "1954 MASTER REEL",
+      "icon": "sprites/icons/items/reel_to_reel_spool.png",
+      "desc": "Original dam broadcast reel from the First Broadcaster."
+    },
+    {
+      "id": "vault_f50_starlight_keycard",
+      "name": "FLOOR 50 KEYCARD",
+      "icon": "sprites/icons/items/vault_f50_starlight_keycard.png",
+      "desc": "Grants direct elevator access to The First Drifter."
+    }
+  ]
+}

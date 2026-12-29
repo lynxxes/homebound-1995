@@ -1,0 +1,7 @@
+node_modules/
+dist/
+drive_assets/
+itch_export/
+homebound-itch.zip
+.DS_Store
+*.log

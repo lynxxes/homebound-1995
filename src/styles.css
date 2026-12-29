@@ -1,0 +1,437 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #060608;
+  color: #f2f0e6;
+  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  touch-action: none;
+}
+
+#stage-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  background: #000000;
+  touch-action: none;
+}
+
+#game-canvas {
+  display: block;
+  flex-shrink: 0;
+  background-color: #000000;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  outline: none;
+  cursor: pointer;
+  touch-action: none;
+}
+
+/* ============================================================================
+   1995 ANALOG CASSETTE-DECK TOUCH CONTROLS
+   Hidden by default; shown via TouchControls.ts (`#touch-controls.visible`)
+   ============================================================================ */
+
+#touch-controls {
+  display: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+#touch-controls.visible {
+  display: flex;
+}
+
+/* Shared 1995 cassette hardware button & bezel styling */
+.tc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tc-brand-tag {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: rgba(242, 241, 235, 0.52);
+  padding: 2px 6px;
+  border-left: 2px solid #e09132;
+}
+
+.tc-utility-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.tc-util-btn {
+  height: 28px;
+  min-width: 54px;
+  padding: 0 10px;
+  border: 1px solid rgba(242, 241, 235, 0.45);
+  border-radius: 3px;
+  background: rgba(18, 20, 25, 0.86);
+  color: #f2f1eb;
+  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 0 #050608;
+  touch-action: none;
+}
+
+.tc-util-btn.active-toggle {
+  border-color: #3ec6d8;
+  color: #3ec6d8;
+}
+
+.tc-util-btn.pressed,
+.tc-util-btn:active {
+  background: #e09132;
+  border-color: #f2f1eb;
+  color: #0b0c0e;
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.tc-deck {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.tc-dpad-zone,
+.tc-ab-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.tc-zone-label {
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: rgba(242, 241, 235, 0.42);
+}
+
+/* 4-way smooth thumb-slide D-pad */
+.tc-dpad {
+  position: relative;
+  width: 138px;
+  height: 138px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 5px;
+  border-radius: 14px;
+  background: rgba(17, 19, 24, 0.88);
+  border: 1px solid rgba(242, 241, 235, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.8), 0 4px 12px rgba(0, 0, 0, 0.55);
+  touch-action: none;
+}
+
+.tc-dpad.engaged {
+  border-color: rgba(224, 145, 50, 0.72);
+}
+
+.tc-dpad-pad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1b1e25;
+  border: 1px solid rgba(242, 241, 235, 0.36);
+  color: rgba(242, 241, 235, 0.78);
+  font-size: 13px;
+  line-height: 1;
+  transition: background-color 0.04s linear, color 0.04s linear;
+  pointer-events: none;
+}
+
+.tc-dpad-up {
+  grid-column: 2;
+  grid-row: 1;
+  border-radius: 4px 4px 0 0;
+  border-bottom: none;
+}
+
+.tc-dpad-left {
+  grid-column: 1;
+  grid-row: 2;
+  border-radius: 4px 0 0 4px;
+  border-right: none;
+}
+
+.tc-dpad-right {
+  grid-column: 3;
+  grid-row: 2;
+  border-radius: 0 4px 4px 0;
+  border-left: none;
+}
+
+.tc-dpad-down {
+  grid-column: 2;
+  grid-row: 3;
+  border-radius: 0 0 4px 4px;
+  border-top: none;
+}
+
+.tc-dpad-center {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #15171d;
+  pointer-events: none;
+}
+
+.tc-pivot-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2b2f38;
+  border: 1px solid rgba(242, 241, 235, 0.25);
+}
+
+.tc-dpad.engaged .tc-pivot-led {
+  background: #e09132;
+  border-color: #f2f1eb;
+  box-shadow: 0 0 6px rgba(224, 145, 50, 0.85);
+}
+
+.tc-dpad-pad.pressed {
+  background: #e09132;
+  border-color: #f2f1eb;
+  color: #0b0c0e;
+}
+
+/* Staggered A / B cassette-deck action buttons */
+.tc-ab-cluster {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 6px 4px;
+  touch-action: none;
+}
+
+.tc-action-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(20, 22, 28, 0.9);
+  border: 1px solid rgba(242, 241, 235, 0.55);
+  color: #f2f1eb;
+  font-family: 'Press Start 2P', 'Silkscreen', monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.1), 0 3px 0 #050608;
+  touch-action: none;
+}
+
+.tc-btn-b {
+  border-color: rgba(62, 198, 216, 0.82);
+  color: #3ec6d8;
+  transform: translateY(8px);
+}
+
+.tc-btn-a {
+  border-color: rgba(224, 145, 50, 0.95);
+  color: #e09132;
+  transform: translateY(-8px);
+}
+
+.tc-btn-letter {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.tc-btn-sub {
+  font-family: 'Silkscreen', monospace;
+  font-size: 7px;
+  letter-spacing: 0.06em;
+  opacity: 0.78;
+}
+
+.tc-btn-a.pressed,
+.tc-btn-a:active {
+  background: #e09132;
+  border-color: #f2f1eb;
+  color: #0b0c0e;
+  box-shadow: 0 0 10px rgba(224, 145, 50, 0.55);
+}
+
+.tc-btn-b.pressed,
+.tc-btn-b:active {
+  background: #3ec6d8;
+  border-color: #f2f1eb;
+  color: #0b0c0e;
+  box-shadow: 0 0 10px rgba(62, 198, 216, 0.55);
+}
+
+/* ============================================================================
+   RESPONSIVE MOBILE LAYOUT — PORTRAIT (HANDHELD MODE)
+   Canvas docked cleanly in top half; cassette-deck controls in lower half
+   so thumbs NEVER overlap the 480x270 game viewport.
+   ============================================================================ */
+
+@media (orientation: portrait) {
+  #app.touch-active {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    background: #0b0c0e;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  #app.touch-active #stage-frame {
+    flex: 0 0 auto;
+    width: 100%;
+    height: min(46dvh, calc(100vw * 9 / 16 + 12px));
+    padding: 6px 4px;
+    background: #000000;
+    border-bottom: 1px solid rgba(224, 145, 50, 0.45);
+  }
+
+  #app.touch-active #touch-controls.visible {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12px 18px 20px 18px;
+    background: linear-gradient(180deg, #111318 0%, #0b0c0e 100%);
+    pointer-events: auto;
+  }
+
+  #app.touch-active .tc-deck {
+    flex: 1 1 auto;
+    align-items: center;
+    padding: 8px 4px 12px 4px;
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE MOBILE LAYOUT — LANDSCAPE (MAXIMIZED CANVAS + TRANSLUCENT OVERLAYS)
+   ============================================================================ */
+
+@media (orientation: landscape) {
+  #app.touch-active {
+    background: #000000;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  #app.touch-active #stage-frame {
+    width: 100%;
+    height: 100%;
+  }
+
+  #app.touch-active #touch-controls.visible {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(8px + env(safe-area-inset-top, 0px))
+      calc(14px + env(safe-area-inset-right, 0px))
+      calc(12px + env(safe-area-inset-bottom, 0px))
+      calc(14px + env(safe-area-inset-left, 0px));
+    pointer-events: none;
+    z-index: 25;
+  }
+
+  #app.touch-active .tc-brand-tag,
+  #app.touch-active .tc-zone-label {
+    display: none;
+  }
+
+  #app.touch-active .tc-topbar {
+    justify-content: flex-end;
+  }
+
+  #app.touch-active .tc-util-btn {
+    background: rgba(11, 12, 14, 0.56);
+    border-color: rgba(242, 241, 235, 0.36);
+  }
+
+  #app.touch-active .tc-dpad {
+    width: 122px;
+    height: 122px;
+    background: rgba(11, 12, 14, 0.44);
+    border-color: rgba(242, 241, 235, 0.25);
+    box-shadow: none;
+  }
+
+  #app.touch-active .tc-dpad-pad {
+    background: rgba(20, 22, 28, 0.55);
+  }
+
+  #app.touch-active .tc-action-btn {
+    width: 54px;
+    height: 54px;
+    background: rgba(14, 16, 21, 0.56);
+    box-shadow: none;
+  }
+}
+
+/* Compact screens (small phones like iPhone SE) */
+@media (max-width: 380px) and (orientation: portrait) {
+  .tc-dpad {
+    width: 124px;
+    height: 124px;
+  }
+  .tc-action-btn {
+    width: 54px;
+    height: 54px;
+  }
+  .tc-ab-cluster {
+    gap: 10px;
+  }
+}

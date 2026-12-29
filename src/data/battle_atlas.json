@@ -1,0 +1,488 @@
+{
+  "image": "sprites/battle/battle_atlas.png",
+  "version": "8b0cc7d88b",
+  "width": 1024,
+  "height": 818,
+  "frames": {
+    "sprites/enemies/bosses/culvert_leviathan.png": {
+      "x": 2,
+      "y": 2,
+      "w": 128,
+      "h": 128
+    },
+    "sprites/enemies/bosses/danny_static_king.png": {
+      "x": 132,
+      "y": 2,
+      "w": 128,
+      "h": 128
+    },
+    "sprites/enemies/bosses/empty_frame.png": {
+      "x": 262,
+      "y": 2,
+      "w": 128,
+      "h": 128
+    },
+    "sprites/enemies/bosses/feedback_crusher.png": {
+      "x": 392,
+      "y": 2,
+      "w": 128,
+      "h": 128
+    },
+    "sprites/enemies/bosses/high_score_phantom.png": {
+      "x": 522,
+      "y": 2,
+      "w": 128,
+      "h": 128
+    },
+    "sprites/enemies/bosses/houses_shadow.png": {
+      "x": 652,
+      "y": 2,
+      "w": 128,
+      "h": 128
+    },
+    "sprites/enemies/bosses/stray_alpha.png": {
+      "x": 782,
+      "y": 2,
+      "w": 128,
+      "h": 128
+    },
+    "sprites/enemies/bosses/the_first_drifter.png": {
+      "x": 2,
+      "y": 132,
+      "w": 128,
+      "h": 128
+    },
+    "sprites/enemies/ex/culvert_leviathan_ex.png": {
+      "x": 132,
+      "y": 132,
+      "w": 128,
+      "h": 128
+    },
+    "sprites/enemies/ex/danny_phase3_broken_signal.png": {
+      "x": 262,
+      "y": 132,
+      "w": 128,
+      "h": 128
+    },
+    "sprites/enemies/ex/first_drifter_phase3_harmony.png": {
+      "x": 392,
+      "y": 132,
+      "w": 128,
+      "h": 128
+    },
+    "sprites/enemies/ex/high_score_phantom_ex.png": {
+      "x": 522,
+      "y": 132,
+      "w": 128,
+      "h": 128
+    },
+    "sprites/enemies/vault/vault_f10_vhs_devourer.png": {
+      "x": 652,
+      "y": 132,
+      "w": 128,
+      "h": 128
+    },
+    "sprites/enemies/vault/vault_f20_dam_gatekeeper.png": {
+      "x": 782,
+      "y": 132,
+      "w": 128,
+      "h": 128
+    },
+    "sprites/enemies/vault/vault_f30_first_broadcaster.png": {
+      "x": 2,
+      "y": 262,
+      "w": 128,
+      "h": 128
+    },
+    "sprites/enemies/vault/vault_f40_architect_of_static.png": {
+      "x": 132,
+      "y": 262,
+      "w": 128,
+      "h": 128
+    },
+    "sprites/enemies/midbosses/feedback_hound.png": {
+      "x": 262,
+      "y": 262,
+      "w": 112,
+      "h": 112
+    },
+    "sprites/enemies/midbosses/lost_tape_01_broken_string.png": {
+      "x": 376,
+      "y": 262,
+      "w": 112,
+      "h": 112
+    },
+    "sprites/enemies/midbosses/lost_tape_02_muffler_shift.png": {
+      "x": 490,
+      "y": 262,
+      "w": 112,
+      "h": 112
+    },
+    "sprites/enemies/midbosses/lost_tape_03_unsent_note.png": {
+      "x": 604,
+      "y": 262,
+      "w": 112,
+      "h": 112
+    },
+    "sprites/enemies/common/amp_beetle.png": {
+      "x": 718,
+      "y": 262,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/answering_machine_wraith.png": {
+      "x": 816,
+      "y": 262,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/book_moth.png": {
+      "x": 914,
+      "y": 262,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/box_mimic.png": {
+      "x": 2,
+      "y": 392,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/crt_poltergeist.png": {
+      "x": 100,
+      "y": 392,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/dead_air_drone.png": {
+      "x": 198,
+      "y": 392,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/drowned_mailbox.png": {
+      "x": 296,
+      "y": 392,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/feedback_wraith.png": {
+      "x": 394,
+      "y": 392,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/furnace_duct_stalker.png": {
+      "x": 492,
+      "y": 392,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/guardrail_mimic.png": {
+      "x": 590,
+      "y": 392,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/headlight_wraith.png": {
+      "x": 688,
+      "y": 392,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/lawn_sprinkler_drone.png": {
+      "x": 786,
+      "y": 392,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/marshall_knight.png": {
+      "x": 884,
+      "y": 392,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/midboss_gutter_king.png": {
+      "x": 2,
+      "y": 490,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/midboss_hydraulic_press.png": {
+      "x": 100,
+      "y": 490,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/puddle_mimic.png": {
+      "x": 198,
+      "y": 490,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/quarter_ghoul.png": {
+      "x": 296,
+      "y": 490,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/regret_cabinet.png": {
+      "x": 394,
+      "y": 490,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/reverb_seraph.png": {
+      "x": 492,
+      "y": 490,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/scrap_welder.png": {
+      "x": 590,
+      "y": 490,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/shattered_plate_swarm.png": {
+      "x": 688,
+      "y": 490,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/signal_lancer.png": {
+      "x": 786,
+      "y": 490,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/slammed_door_phantom.png": {
+      "x": 884,
+      "y": 490,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/spark_vulture.png": {
+      "x": 2,
+      "y": 588,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/static_moth.png": {
+      "x": 100,
+      "y": 588,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/static_warden.png": {
+      "x": 198,
+      "y": 588,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/step_four_mimic.png": {
+      "x": 296,
+      "y": 588,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/subwoofer_crab.png": {
+      "x": 394,
+      "y": 588,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/tv_stalker.png": {
+      "x": 492,
+      "y": 588,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/enemies/common/wire_hound.png": {
+      "x": 590,
+      "y": 588,
+      "w": 96,
+      "h": 96
+    },
+    "sprites/party/battle/danny_act.png": {
+      "x": 688,
+      "y": 588,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/danny_attack.png": {
+      "x": 754,
+      "y": 588,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/danny_hurt.png": {
+      "x": 820,
+      "y": 588,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/danny_idle.png": {
+      "x": 886,
+      "y": 588,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/danny_victory.png": {
+      "x": 952,
+      "y": 588,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/maya_act.png": {
+      "x": 2,
+      "y": 686,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/maya_attack.png": {
+      "x": 68,
+      "y": 686,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/maya_hurt.png": {
+      "x": 134,
+      "y": 686,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/maya_idle.png": {
+      "x": 200,
+      "y": 686,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/maya_victory.png": {
+      "x": 266,
+      "y": 686,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/rivet_act.png": {
+      "x": 332,
+      "y": 686,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/rivet_attack.png": {
+      "x": 398,
+      "y": 686,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/rivet_hurt.png": {
+      "x": 464,
+      "y": 686,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/rivet_idle.png": {
+      "x": 530,
+      "y": 686,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/rivet_victory.png": {
+      "x": 596,
+      "y": 686,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/sam_act.png": {
+      "x": 662,
+      "y": 686,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/sam_attack.png": {
+      "x": 728,
+      "y": 686,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/sam_hurt.png": {
+      "x": 794,
+      "y": 686,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/sam_idle.png": {
+      "x": 860,
+      "y": 686,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/sam_victory.png": {
+      "x": 926,
+      "y": 686,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/vesper_act.png": {
+      "x": 2,
+      "y": 752,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/vesper_attack.png": {
+      "x": 68,
+      "y": 752,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/vesper_hurt.png": {
+      "x": 134,
+      "y": 752,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/vesper_idle.png": {
+      "x": 200,
+      "y": 752,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/vesper_victory.png": {
+      "x": 266,
+      "y": 752,
+      "w": 64,
+      "h": 64
+    },
+    "sprites/party/battle/vfx_camera_flash.png": {
+      "x": 332,
+      "y": 752,
+      "w": 44,
+      "h": 43
+    },
+    "sprites/party/battle/vfx_static_bolt.png": {
+      "x": 378,
+      "y": 752,
+      "w": 37,
+      "h": 41
+    },
+    "sprites/party/battle/vfx_slash_arc.png": {
+      "x": 417,
+      "y": 752,
+      "w": 46,
+      "h": 40
+    },
+    "sprites/party/battle/vfx_sonic_wave.png": {
+      "x": 465,
+      "y": 752,
+      "w": 54,
+      "h": 39
+    },
+    "sprites/party/battle/vfx_cassette_soul.png": {
+      "x": 521,
+      "y": 752,
+      "w": 34,
+      "h": 33
+    }
+  }
+}

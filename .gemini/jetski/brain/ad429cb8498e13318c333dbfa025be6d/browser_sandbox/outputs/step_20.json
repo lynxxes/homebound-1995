@@ -1,0 +1,1 @@
+{"ok":true,"action":"script","intent":"Walk Sam right and up toward the orange glow on the right side of Sam's bedroom to check for [Z] CHECK prompt.","value":{"moved":"right 700, up 300"},"saved_to":"/home/antigravity/.gemini/jetski/brain/ad429cb8498e13318c333dbfa025be6d/browser_sandbox/outputs/step_20.json","has_screenshot":true,"has_hud":true}

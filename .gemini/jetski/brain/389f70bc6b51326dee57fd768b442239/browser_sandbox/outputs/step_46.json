@@ -1,0 +1,1 @@
+{"ok":true,"action":"script","intent":"Walk right up to the street NPC to see the [Z] prompt label","value":{"step":"at_street_npc"},"saved_to":"/home/antigravity/.gemini/jetski/brain/389f70bc6b51326dee57fd768b442239/browser_sandbox/outputs/step_46.json","has_screenshot":true,"has_hud":true}

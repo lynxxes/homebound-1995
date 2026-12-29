@@ -1,0 +1,1 @@
+{"ok":true,"action":"script","intent":"Navigate to http://localhost:4174 and inspect initial title screen","value":{"status":200,"title":"","url":"http://localhost:4174/"},"saved_to":"/home/antigravity/.gemini/jetski/brain/251e9a1f21d89e22b298e515bebb6049/browser_sandbox/outputs/step_2.json","has_screenshot":true,"has_hud":true}

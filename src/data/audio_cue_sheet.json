@@ -1,0 +1,451 @@
+{
+  "project": "Homebound (1995)",
+  "schemaVersion": "1.1.0",
+  "discCoverage": "Disc 1 Complete (Tracks 01\u201320 + Title Variants + Track 24 Maya's Theme)",
+  "audioBaseDir": "/assets/music/",
+  "sourceDriveFolder": "Music",
+  "defaultCrossfadeMs": 900,
+  "defaultVolume": 0.72,
+  "duckVolumeDuringDialogue": 0.45,
+  "tracks": [
+    {
+      "id": "homebound_beginning",
+      "ostNumber": "01",
+      "title": "Homebound (Main Title Theme)",
+      "filename": "Homebound (Beginning).mp3",
+      "category": "title",
+      "loop": true,
+      "volume": 0.78,
+      "fadeInMs": 1200,
+      "fadeOutMs": 1000,
+      "leitmotif": "Homebound Main Theme"
+    },
+    {
+      "id": "homebound_corrupted",
+      "ostNumber": "01b",
+      "title": "Homebound (Corrupted Title Variant)",
+      "filename": "Homebound (Corrupted).mp3",
+      "category": "title",
+      "loop": true,
+      "volume": 0.78,
+      "fadeInMs": 1200,
+      "fadeOutMs": 1000,
+      "leitmotif": "Homebound Main Theme (Static/Distorted)"
+    },
+    {
+      "id": "homebound_endgame",
+      "ostNumber": "01c",
+      "title": "Homebound (Endgame Title Variant)",
+      "filename": "Homebound (Endgame).mp3",
+      "category": "title",
+      "loop": true,
+      "volume": 0.78,
+      "fadeInMs": 1500,
+      "fadeOutMs": 1200,
+      "leitmotif": "Homebound Main Theme (Resolved)"
+    },
+    {
+      "id": "channel_2_menu",
+      "ostNumber": "02",
+      "title": "Channel 2 (File Select & Menu)",
+      "filename": "Channel 2 (File Select & Menu).mp3",
+      "category": "ui",
+      "loop": true,
+      "volume": 0.65,
+      "fadeInMs": 450,
+      "fadeOutMs": 450,
+      "leitmotif": "Sam's Motif / Analog Deck Hum"
+    },
+    {
+      "id": "october_14_1995",
+      "ostNumber": "03",
+      "title": "October 14, 1995 (Oakhaven Dusk)",
+      "filename": "October 14, 1995.mp3",
+      "category": "overworld",
+      "loop": true,
+      "volume": 0.72,
+      "fadeInMs": 1200,
+      "fadeOutMs": 900,
+      "leitmotif": "Oakhaven Dusk"
+    },
+    {
+      "id": "cold_green_beans",
+      "ostNumber": "04",
+      "title": "Cold Green Beans",
+      "filename": "Cold Green Beans.mp3",
+      "category": "interior",
+      "loop": true,
+      "volume": 0.68,
+      "fadeInMs": 800,
+      "fadeOutMs": 800,
+      "leitmotif": "Mercer Household"
+    },
+    {
+      "id": "step_four_step_nine",
+      "ostNumber": "05",
+      "title": "Step Four, Step Nine",
+      "filename": "Step Four, Step Nine.mp3",
+      "category": "interior",
+      "loop": true,
+      "volume": 0.68,
+      "fadeInMs": 800,
+      "fadeOutMs": 800,
+      "leitmotif": "Sam's Quiet"
+    },
+    {
+      "id": "static_lullaby",
+      "ostNumber": "06",
+      "title": "Static Lullaby (Danny's Bedroom)",
+      "filename": "Static Lullaby.mp3",
+      "category": "character",
+      "loop": true,
+      "volume": 0.7,
+      "fadeInMs": 900,
+      "fadeOutMs": 900,
+      "leitmotif": "Danny's Core Leitmotif"
+    },
+    {
+      "id": "backyard_static",
+      "ostNumber": "07",
+      "title": "Backyard Static",
+      "filename": "Backyard Static.mp3",
+      "category": "overworld",
+      "loop": true,
+      "volume": 0.72,
+      "fadeInMs": 700,
+      "fadeOutMs": 600,
+      "leitmotif": "First Interference"
+    },
+    {
+      "id": "garage_demo_95",
+      "ostNumber": "08",
+      "title": "Garage Demo '95 (Cassette #01)",
+      "filename": "Garage Demo '95.mp3",
+      "category": "battle_cassette",
+      "loop": true,
+      "volume": 0.76,
+      "fadeInMs": 200,
+      "fadeOutMs": 600,
+      "leitmotif": "Cassette #01",
+      "cassetteItemId": "cassette_01_garage_demo"
+    },
+    {
+      "id": "black_water_rising",
+      "ostNumber": "09",
+      "title": "Black Water Rising",
+      "filename": "Black Water Rising.mp3",
+      "category": "event_urgent",
+      "loop": true,
+      "volume": 0.8,
+      "fadeInMs": 300,
+      "fadeOutMs": 700,
+      "leitmotif": "Sycamore Creek Flood"
+    },
+    {
+      "id": "take_care",
+      "ostNumber": "10",
+      "title": "Take Care of the Jacket, Kiddo",
+      "filename": "Take Care.mp3",
+      "category": "cutscene",
+      "loop": false,
+      "volume": 0.82,
+      "fadeInMs": 600,
+      "fadeOutMs": 1500,
+      "leitmotif": "Danny's Sacrifice"
+    },
+    {
+      "id": "channel_3",
+      "ostNumber": "11",
+      "title": "Snow on Channel 3",
+      "filename": "Channel 3.mp3",
+      "category": "overworld",
+      "loop": true,
+      "volume": 0.72,
+      "fadeInMs": 1200,
+      "fadeOutMs": 900,
+      "leitmotif": "The Drift Core Leitmotif"
+    },
+    {
+      "id": "puddle_reflection",
+      "ostNumber": "12",
+      "title": "Puddle Reflection",
+      "filename": "Puddle Reflection.mp3",
+      "category": "battle",
+      "loop": true,
+      "volume": 0.75,
+      "fadeInMs": 150,
+      "fadeOutMs": 500,
+      "leitmotif": "Act I Drift Encounter"
+    },
+    {
+      "id": "amber_lamp",
+      "ostNumber": "13",
+      "title": "Amber Lamp (The Bus Stop That Never Comes)",
+      "filename": "Amber Lamp.mp3",
+      "category": "safe_zone",
+      "loop": true,
+      "volume": 0.68,
+      "fadeInMs": 1000,
+      "fadeOutMs": 900,
+      "leitmotif": "Camp Lantern / Safe Zone"
+    },
+    {
+      "id": "recess_bell",
+      "ostNumber": "14",
+      "title": "Recess Bell at Dusk",
+      "filename": "Recess Bell.mp3",
+      "category": "overworld",
+      "loop": true,
+      "volume": 0.72,
+      "fadeInMs": 900,
+      "fadeOutMs": 900,
+      "leitmotif": "Sunken Schoolyard"
+    },
+    {
+      "id": "recess_shoegaze_93",
+      "ostNumber": "15",
+      "title": "Recess Shoegaze '93 (Cassette #02)",
+      "filename": "Recess Shoegaze '93.mp3",
+      "category": "battle_cassette",
+      "loop": true,
+      "volume": 0.76,
+      "fadeInMs": 200,
+      "fadeOutMs": 600,
+      "leitmotif": "Cassette #02",
+      "cassetteItemId": "cassette_02_recess_shoegaze"
+    },
+    {
+      "id": "ringing_fog",
+      "ostNumber": "16",
+      "title": "Ringing in the Fog (Service Station Payphone)",
+      "filename": "Ringing Fog.mp3",
+      "category": "overworld",
+      "loop": true,
+      "volume": 0.7,
+      "fadeInMs": 900,
+      "fadeOutMs": 900,
+      "leitmotif": "Flooded Service Station"
+    },
+    {
+      "id": "high_voltage_drizzle",
+      "ostNumber": "17",
+      "title": "High Voltage Drizzle",
+      "filename": "High Voltage Drizzle.mp3",
+      "category": "dungeon",
+      "loop": true,
+      "volume": 0.74,
+      "fadeInMs": 800,
+      "fadeOutMs": 800,
+      "leitmotif": "Power-Line Causeway"
+    },
+    {
+      "id": "creekside_drone",
+      "ostNumber": "18",
+      "title": "Creekside Drone (Cassette #03)",
+      "filename": "Creekside Drone (Cassette #03).mp3",
+      "category": "battle_cassette",
+      "loop": true,
+      "volume": 0.76,
+      "fadeInMs": 200,
+      "fadeOutMs": 600,
+      "leitmotif": "Cassette #03",
+      "cassetteItemId": "cassette_03_creekside_drone"
+    },
+    {
+      "id": "undertow_feedback",
+      "ostNumber": "19",
+      "title": "Undertow Feedback (Boss: The Culvert Leviathan)",
+      "filename": "Undertow Feedback.mp3",
+      "category": "boss",
+      "loop": true,
+      "volume": 0.82,
+      "fadeInMs": 200,
+      "fadeOutMs": 800,
+      "leitmotif": "Zone 1 Boss / Danny Lullaby Echo"
+    },
+    {
+      "id": "resolve_achieved",
+      "ostNumber": "20",
+      "title": "Resolve Achieved! (Victory Fanfare)",
+      "filename": "Resolve Achieved!.mp3",
+      "category": "victory",
+      "loop": true,
+      "volume": 0.76,
+      "fadeInMs": 100,
+      "fadeOutMs": 600,
+      "leitmotif": "Post-Battle Victory"
+    },
+    {
+      "id": "paper_moon_sketches",
+      "ostNumber": "24",
+      "title": "Paper Moon Sketches (Maya's Theme)",
+      "filename": "Paper Moon Sketches.mp3",
+      "category": "character",
+      "loop": true,
+      "volume": 0.72,
+      "fadeInMs": 900,
+      "fadeOutMs": 900,
+      "leitmotif": "Maya's Core Leitmotif"
+    }
+  ],
+  "sceneCues": [
+    {
+      "cueId": "MAIN_MENU",
+      "trackId": "homebound_beginning",
+      "trigger": "Title screen boot when no save file exists or latest save is in Prologue / Act I / Act II (pre-Tower).",
+      "crossfadeMs": 1200
+    },
+    {
+      "cueId": "MAIN_MENU_CORRUPTED",
+      "trackId": "homebound_corrupted",
+      "trigger": "Title screen boot when latest save file has passed the Act II Radio Tower cliffhanger (Act III).",
+      "crossfadeMs": 1200
+    },
+    {
+      "cueId": "MAIN_MENU_ENDGAME",
+      "trackId": "homebound_endgame",
+      "trigger": "Title screen boot when latest save file is in Act IV or has cleared the main story (Post-Game).",
+      "crossfadeMs": 1500
+    },
+    {
+      "cueId": "SAVE_DECK",
+      "trackId": "channel_2_menu",
+      "trigger": "Cassette Save/Load Deck UI or Tape Deck terminal opened.",
+      "crossfadeMs": 450
+    },
+    {
+      "cueId": "PAUSE_MENU_OPTIONAL",
+      "trackId": "channel_2_menu",
+      "trigger": "Optional Pause Menu BGM (or duck current scene track by 40% if player keeps ambient continuity).",
+      "crossfadeMs": 350
+    },
+    {
+      "cueId": "OAK_01_INTRO",
+      "trackId": "october_14_1995",
+      "trigger": "Prologue opening narration ('October 14, 1995') and Oakhaven exterior street dusk.",
+      "crossfadeMs": 1200
+    },
+    {
+      "cueId": "OAK_01_02_KITCHEN_LIVING",
+      "trackId": "cold_green_beans",
+      "trigger": "Entering Mercer House Kitchen & Living Room (Prologue dinner/evening scenes).",
+      "crossfadeMs": 800
+    },
+    {
+      "cueId": "OAK_03_UPSTAIRS_SAMS_ROOM",
+      "trackId": "step_four_step_nine",
+      "trigger": "Entering Upstairs Hallway and Sam's Bedroom.",
+      "crossfadeMs": 800
+    },
+    {
+      "cueId": "OAK_04_DANNYS_ROOM",
+      "trackId": "static_lullaby",
+      "trigger": "Entering Danny's Bedroom and inspecting his cassette deck / radio notes.",
+      "crossfadeMs": 900
+    },
+    {
+      "cueId": "OAK_05_BACKYARD",
+      "trackId": "backyard_static",
+      "trigger": "Stepping into Mercer Backyard as the radio static spikes and bullies confront Sam & Danny.",
+      "crossfadeMs": 700
+    },
+    {
+      "cueId": "BATTLE_TUTORIAL_BULLIES",
+      "trackId": "garage_demo_95",
+      "trigger": "Prologue tutorial combat against Travis & Gabe in OAK_05 (introduces Cassette #01).",
+      "crossfadeMs": 200,
+      "respectsCassetteOverride": false
+    },
+    {
+      "cueId": "OAK_06_CREEK_ESCAPE",
+      "trackId": "black_water_rising",
+      "trigger": "Sycamore Creek flash-flood chase and culvert approach sequence.",
+      "crossfadeMs": 300
+    },
+    {
+      "cueId": "OAK_07_CULVERT_SACRIFICE",
+      "trackId": "take_care",
+      "trigger": "Prologue climax cutscene: Danny hands Sam the jacket at the Sycamore Creek culvert. Plays once (no loop) into fade-to-white.",
+      "crossfadeMs": 600
+    },
+    {
+      "cueId": "DRF_01_02_DROWNED_OUTSKIRTS",
+      "trackId": "channel_3",
+      "trigger": "Waking up in The Drift \u2014 Zone 1 Overworld (The Drowned Outskirts).",
+      "crossfadeMs": 1200
+    },
+    {
+      "cueId": "BATTLE_ACT1_STANDARD",
+      "trackId": "puddle_reflection",
+      "trigger": "Standard random encounters in Zone 1 (The Drowned Outskirts) and Act I Drift zones.",
+      "crossfadeMs": 150,
+      "respectsCassetteOverride": true
+    },
+    {
+      "cueId": "DRF_03_BUS_STOP_SAFE_ZONE",
+      "trackId": "amber_lamp",
+      "trigger": "Zone 1 Safe Zone / Camp Lantern at The Bus Stop That Never Comes.",
+      "crossfadeMs": 1000
+    },
+    {
+      "cueId": "DRF_04_SUNKEN_SCHOOLYARD",
+      "trackId": "recess_bell",
+      "trigger": "Entering The Sunken Schoolyard sub-zone in Zone 1.",
+      "crossfadeMs": 900
+    },
+    {
+      "cueId": "DRF_05_SERVICE_STATION",
+      "trackId": "ringing_fog",
+      "trigger": "Entering the Flooded Service Station and inspecting the ringing payphone (DRF_05).",
+      "crossfadeMs": 900
+    },
+    {
+      "cueId": "DRF_06_POWER_LINE_CAUSEWAY",
+      "trackId": "high_voltage_drizzle",
+      "trigger": "Entering the Power-Line Causeway dungeon corridor leading to the Culvert (DRF_06).",
+      "crossfadeMs": 800
+    },
+    {
+      "cueId": "BATTLE_BOSS_CULVERT_LEVIATHAN",
+      "trackId": "undertow_feedback",
+      "trigger": "Zone 1 Boss Battle vs. The Culvert Leviathan (DRF_08).",
+      "crossfadeMs": 200,
+      "respectsCassetteOverride": false
+    },
+    {
+      "cueId": "BATTLE_VICTORY_FANFARE",
+      "trackId": "resolve_achieved",
+      "trigger": "Post-battle Resolve Achieved victory screen (loops cleanly until player exits victory screen).",
+      "crossfadeMs": 100
+    },
+    {
+      "cueId": "CHARACTER_MAYA_MOMENTS",
+      "trackId": "paper_moon_sketches",
+      "trigger": "Maya's introduction, sketchbook cutscenes, and Maya character bond events (Act I\u2013IV).",
+      "crossfadeMs": 900
+    }
+  ],
+  "cassetteOverrides": [
+    {
+      "slot": 1,
+      "cassetteItemId": "cassette_01_garage_demo",
+      "displayName": "Cassette #01: Garage Demo '95",
+      "trackId": "garage_demo_95",
+      "unlockedAt": "OAK_05_BACKYARD"
+    },
+    {
+      "slot": 2,
+      "cassetteItemId": "cassette_02_recess_shoegaze",
+      "displayName": "Cassette #02: Recess Shoegaze '93",
+      "trackId": "recess_shoegaze_93",
+      "unlockedAt": "DRF_04_SUNKEN_SCHOOLYARD"
+    },
+    {
+      "slot": 3,
+      "cassetteItemId": "cassette_03_creekside_drone",
+      "displayName": "Cassette #03: Creekside Drone",
+      "trackId": "creekside_drone",
+      "unlockedAt": "DRF_06_POWER_LINE_CAUSEWAY"
+    }
+  ]
+}

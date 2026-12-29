@@ -1148,8 +1148,10 @@ export class SmtDungeonEngine {
       this.renderRadioTowerSkybox(ctx, W, horizon);
     }
 
-    // 4. Depth-Buffered 3D Billboards (NPCs & In-World Pickups)
-    this.renderBillboards(ctx, W, H, horizon, dirX, dirY, planeX, planeY);
+    // 4. Depth-Buffered 3D Billboards (Exploration only — keep live 3D room/corridor clean behind Dialogue portraits & Battle enemies!)
+    if (!this.viewportEl.classList.contains('is-battle') && !this.viewportEl.classList.contains('is-dimmed')) {
+      this.renderBillboards(ctx, W, H, horizon, dirX, dirY, planeX, planeY);
+    }
 
     // 5. Subtle Diagonal 1-Bit Rain Streaks (Outdoors)
     if (this.mapDef.hasRain) {

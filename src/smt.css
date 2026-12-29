@@ -820,13 +820,14 @@
 .smt-btl-enemy-img {
   position: relative;
   z-index: 1;
-  max-height: min(34dvh, 220px);
-  max-width: min(64vw, 240px);
+  min-height: 156px;
+  max-height: min(36dvh, 240px);
+  max-width: min(68vw, 250px);
   width: auto;
-  height: auto;
+  height: min(30dvh, 196px);
   object-fit: contain;
   image-rendering: pixelated;
-  filter: contrast(1.26) drop-shadow(0 0 14px rgba(6, 6, 8, 0.96));
+  filter: contrast(1.28) drop-shadow(0 0 14px rgba(6, 6, 8, 0.96));
 }
 
 .smt-btl-shadow {

@@ -84,6 +84,22 @@ export class SceneRunner {
     this.saves = saves;
     this.cb = callbacks;
     this.buildDom();
+    this.preloadVnAssets();
+  }
+
+  private preloadVnAssets(): void {
+    const urls = new Set<string>();
+    for (const room of Object.values(VN_ROOMS)) {
+      urls.add(resolveAssetUrl(room.sceneImage));
+    }
+    for (const p of Object.values(PORTRAIT_FILES)) {
+      urls.add(resolveAssetUrl(p));
+    }
+    urls.forEach((url) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = url;
+    });
   }
 
   private buildDom(): void {

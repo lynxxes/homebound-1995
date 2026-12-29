@@ -38,13 +38,12 @@ export interface SmtBattleCallbacks {
 type BattlePhase = 'command' | 'tune_menu' | 'tape_menu' | 'busy' | 'victory' | 'defeat';
 
 /**
- * Classic SMT First-Person Turn-Based Battle Overlay (`src/battle/SmtBattleOverlay.ts`)
- *
- * Renders directly over the live 1-bit 3D corridor:
- * - Enemy 1-bit sprite materializes in center of corridor with CRT contrast & hit feedback
- * - 4 punchy bottom commands: [STRIKE], [TUNE] (SMT Signal Negotiation), [TAPE] (Cassette skills/items), [FLEE]
- * - Compact party status strip (SAM + DANNY / MAYA HP & SIG) visible ONLY during combat
- * - Crossfades battle OST via AudioManager (respecting Cassette #01-#03 overrides!)
+ * Classic SMT First-Person Encounter Overlay (`src/battle/SmtBattleOverlay.ts`)
+ * Visually aligned to `00_REF_SMT_03_Mobile_Encounter.jpg`:
+ * - Top full-width bar: `<ZONE> // SIGNAL ENCOUNTER` + flashing Beacon Red oscilloscope waveform in brackets
+ * - Center stage over live 3D corridor: centered 1-bit Signal enemy with live cyan static arcs + floor shadow
+ * - Bottom dock: compact single-row party vitals strip (SAM & DANNY/MAYA HP in amber, SIG in cyan)
+ *   above a clean, thumb-friendly 2x2 notched double-border command grid: STRIKE, TUNE (cyan), TAPE, FLEE
  */
 export class SmtBattleOverlay {
   private readonly root: HTMLElement;
@@ -53,6 +52,7 @@ export class SmtBattleOverlay {
   private readonly cb: SmtBattleCallbacks;
 
   private active = false;
+  private elapsed = 0;
   private phase: BattlePhase = 'command';
   private spec: BattleLaunchSpec | null = null;
   private enemy: BestiaryEntry | null = null;
@@ -67,10 +67,12 @@ export class SmtBattleOverlay {
 
   // DOM refs
   private shellEl!: HTMLElement;
+  private zoneHeaderEl!: HTMLElement;
+  private redWaveCanvasEl!: HTMLCanvasElement;
+  private enemyArcCanvasEl!: HTMLCanvasElement;
   private enemyNameEl!: HTMLElement;
   private enemyHpBarEl!: HTMLElement;
   private enemyClarityBarEl!: HTMLElement;
-  private enemyTxEl!: HTMLElement;
   private enemySpriteWrapEl!: HTMLElement;
   private enemySpriteImgEl!: HTMLImageElement;
   private hitBannerEl!: HTMLElement;
@@ -94,47 +96,52 @@ export class SmtBattleOverlay {
   private buildDom(): void {
     this.root.innerHTML = `
       <div class="smt-btl-shell" data-role="btl-shell">
-        <!-- Top Enemy Signal Readout -->
-        <header class="smt-btl-top">
-          <div class="smt-btl-enemy-head">
-            <span class="smt-btl-ch">CH-04 // SIGNAL HOSTILE</span>
-            <strong class="smt-btl-enemy-name" data-role="enemy-name">STATIC MOTH</strong>
+        <!-- Top Encounter Bar (Exact Match to 00_REF_SMT_03_Mobile_Encounter.jpg) -->
+        <header class="smt-btl-topbar">
+          <span class="smt-btl-zone-title" data-role="zone-title">THE DRIFT // SIGNAL ENCOUNTER</span>
+          <div class="smt-btl-red-scope" aria-label="Encounter Static Waveform">
+            <span class="scope-br tl"></span>
+            <span class="scope-br tr"></span>
+            <span class="scope-br bl"></span>
+            <span class="scope-br br"></span>
+            <canvas class="smt-btl-red-canvas" data-role="red-wave" width="112" height="24"></canvas>
           </div>
-          <div class="smt-btl-bars">
-            <div class="smt-btl-bar-row">
-              <span class="amber">HP</span>
+        </header>
+
+        <!-- Center Stage: 1-Bit Enemy Materialized Directly Inside the Live 3D Corridor -->
+        <div class="smt-btl-stage">
+          <div class="smt-btl-enemy-pill">
+            <strong class="smt-btl-enemy-name" data-role="enemy-name">STATIC MOTH</strong>
+            <div class="smt-btl-mini-bars">
               <div class="smt-btl-track"><div class="smt-btl-fill amber" data-role="enemy-hp"></div></div>
-            </div>
-            <div class="smt-btl-bar-row">
-              <span class="cyan">TUNE</span>
               <div class="smt-btl-track"><div class="smt-btl-fill cyan" data-role="enemy-clarity"></div></div>
             </div>
           </div>
-          <div class="smt-btl-tx" data-role="enemy-tx">[STATIC]: "..."</div>
-        </header>
 
-        <!-- Center Stage: 1-Bit Enemy Materialized Directly in the Live 3D Corridor -->
-        <div class="smt-btl-stage">
           <div class="smt-btl-enemy-wrap" data-role="enemy-wrap">
-            <img class="smt-btl-enemy-img" data-role="enemy-img" alt="Enemy Anomaly" />
+            <canvas class="smt-btl-arc-canvas" data-role="arc-canvas" width="280" height="120" aria-hidden="true"></canvas>
+            <img class="smt-btl-enemy-img" data-role="enemy-img" alt="Signal Anomaly" />
             <div class="smt-btl-hit-banner hidden" data-role="hit-banner">WEAK POINT!</div>
           </div>
+          <div class="smt-btl-shadow" aria-hidden="true"></div>
         </div>
 
-        <!-- Bottom Combat Dock (Party Strip + Combat Log + 4 SMT Commands) -->
+        <!-- Bottom Combat Dock (Compact Single-Row Party Vitals + 2x2 Notched Command Grid) -->
         <footer class="smt-btl-dock">
-          <div class="smt-btl-party-strip" data-role="party-strip"></div>
           <div class="smt-btl-log" data-role="btl-log">Signal anomaly detected!</div>
+          <div class="smt-btl-party-strip" data-role="party-strip"></div>
           <div class="smt-btl-commands" data-role="cmd-grid"></div>
         </footer>
       </div>
     `;
 
     this.shellEl = this.root.querySelector('[data-role="btl-shell"]')!;
+    this.zoneHeaderEl = this.root.querySelector('[data-role="zone-title"]')!;
+    this.redWaveCanvasEl = this.root.querySelector('[data-role="red-wave"]')!;
+    this.enemyArcCanvasEl = this.root.querySelector('[data-role="arc-canvas"]')!;
     this.enemyNameEl = this.root.querySelector('[data-role="enemy-name"]')!;
     this.enemyHpBarEl = this.root.querySelector('[data-role="enemy-hp"]')!;
     this.enemyClarityBarEl = this.root.querySelector('[data-role="enemy-clarity"]')!;
-    this.enemyTxEl = this.root.querySelector('[data-role="enemy-tx"]')!;
     this.enemySpriteWrapEl = this.root.querySelector('[data-role="enemy-wrap"]')!;
     this.enemySpriteImgEl = this.root.querySelector('[data-role="enemy-img"]')!;
     this.hitBannerEl = this.root.querySelector('[data-role="hit-banner"]')!;
@@ -147,7 +154,7 @@ export class SmtBattleOverlay {
     return this.active;
   }
 
-  public startEncounter(spec: BattleLaunchSpec): void {
+  public startEncounter(spec: BattleLaunchSpec, zoneLabel = 'THE DRIFT'): void {
     const found = BESTIARY.find((e) => e.id === spec.enemyId) ?? BESTIARY[0]!;
     this.spec = spec;
     this.enemy = found;
@@ -164,13 +171,14 @@ export class SmtBattleOverlay {
     this.audio.setBattleAmbienceDucking(true);
     void this.audio.playCue(spec.cueId ?? 'BATTLE_ACT1_STANDARD');
 
+    const shortZone = zoneLabel.split('//')[0]?.trim().toUpperCase() || 'THE DRIFT';
+    this.zoneHeaderEl.textContent = `${shortZone} // SIGNAL ENCOUNTER`;
     this.enemyNameEl.textContent = found.name.toUpperCase();
-    this.enemyTxEl.textContent = `[STATIC]: "${found.transmission}"`;
     this.enemySpriteImgEl.src = resolveAssetUrl(found.sprite);
     this.enemySpriteWrapEl.classList.remove('hit-shake', 'pacified', 'defeated');
     this.hitBannerEl.classList.add('hidden');
 
-    this.logText = `${found.name.toUpperCase()} materializes in the corridor! Choose your command.`;
+    this.logText = `[STATIC]: "${found.transmission}"`;
     this.refreshUi();
   }
 
@@ -184,13 +192,83 @@ export class SmtBattleOverlay {
     this.audio.setBattleAmbienceDucking(false);
   }
 
+  public update(dt: number): void {
+    if (!this.active) return;
+    this.elapsed += dt;
+    this.renderRedEncounterScope();
+    this.renderCyanEnemyArcs();
+  }
+
+  private renderRedEncounterScope(): void {
+    const ctx = this.redWaveCanvasEl.getContext('2d');
+    if (!ctx) return;
+    const w = this.redWaveCanvasEl.width;
+    const h = this.redWaveCanvasEl.height;
+    ctx.fillStyle = '#060608';
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle red baseline
+    ctx.fillStyle = 'rgba(214, 51, 51, 0.25)';
+    ctx.fillRect(0, Math.floor(h / 2), w, 1);
+
+    // Sharp flashing Beacon Red ECG static spike waveform (exact match to Mockup 3!)
+    const flash = Math.sin(this.elapsed * 10) > -0.4;
+    ctx.strokeStyle = flash ? '#D63333' : '#FF5A5A';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    const mid = h / 2;
+    for (let x = 0; x < w; x += 2) {
+      const phase = (x * 0.24 + this.elapsed * 12) % (Math.PI * 2);
+      let amp = Math.sin(phase) * 2.5;
+      if (Math.abs(Math.sin(x * 0.11 + this.elapsed * 4.5)) > 0.86) {
+        amp = (x % 4 === 0 ? -1 : 1) * (h * 0.42);
+      }
+      const y = mid + amp;
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  private renderCyanEnemyArcs(): void {
+    const ctx = this.enemyArcCanvasEl.getContext('2d');
+    if (!ctx) return;
+    const w = this.enemyArcCanvasEl.width;
+    const h = this.enemyArcCanvasEl.height;
+    ctx.clearRect(0, 0, w, h);
+
+    // Horizontal crackling cyan oscilloscope wave behind the centered 1-bit enemy (exact Mockup 3 look!)
+    ctx.strokeStyle = '#36B5CC';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    const mid = h / 2;
+    for (let x = 0; x < w; x += 4) {
+      const env = Math.sin((x / w) * Math.PI);
+      const zig =
+        Math.sin(x * 0.16 + this.elapsed * 11) * 14 +
+        Math.cos(x * 0.37 - this.elapsed * 19) * 10;
+      const y = mid + zig * env;
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Subtle white inner lightning core
+    ctx.strokeStyle = 'rgba(242, 240, 230, 0.72)';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+  }
+
   private getParty(): SavedPartyMember[] {
     const save = this.saves.getActiveSave();
     return save?.party ?? [];
   }
 
   private refreshUi(): void {
-    const hpPct = Math.max(0, Math.min(100, Math.round((this.enemyHp / Math.max(1, this.enemyMaxHp)) * 100)));
+    const hpPct = Math.max(
+      0,
+      Math.min(100, Math.round((this.enemyHp / Math.max(1, this.enemyMaxHp)) * 100))
+    );
     const clPct = Math.max(
       0,
       Math.min(100, Math.round((this.enemyClarity / Math.max(1, this.enemyClarityMax)) * 100))
@@ -199,23 +277,26 @@ export class SmtBattleOverlay {
     this.enemyClarityBarEl.style.width = `${clPct}%`;
     this.logEl.textContent = this.logText;
 
-    // Compact party strip visible ONLY during combat
+    // Compact single-row party vitals strip matching 00_REF_SMT_03_Mobile_Encounter.jpg:
+    // SAM   HP 42/42 [amber bar]  SIG 18/20 [cyan bar]   |   DANNY   HP 55/55 [amber bar]  SIG 14/15 [cyan bar]
     const party = this.getParty();
     this.partyStripEl.innerHTML = party
-      .slice(0, 3)
+      .slice(0, 2)
       .map((m) => {
         const hp = Math.max(0, m.hp);
         const hz = Math.max(0, m.hz);
-        const low = hp > 0 && hp <= Math.floor(m.maxHp * 0.28);
+        const hpW = Math.round((hp / Math.max(1, m.maxHp)) * 100);
+        const hzW = Math.round((hz / Math.max(1, m.maxHz)) * 100);
         return `
-          <div class="smt-btl-member ${hp <= 0 ? 'down' : low ? 'low' : ''}">
-            <div class="smt-btl-m-head">
-              <strong>${m.name.toUpperCase()}</strong>
-              <span>LV.${m.lv}</span>
+          <div class="smt-vital-col ${hp <= 0 ? 'down' : ''}">
+            <strong class="smt-vital-name">${m.name.toUpperCase()}</strong>
+            <div class="smt-vital-metric">
+              <div class="smt-vital-nums"><span class="amber">HP</span><span>${hp}/${m.maxHp}</span></div>
+              <div class="smt-vital-bar"><span class="fill-amber" style="width:${hpW}%"></span></div>
             </div>
-            <div class="smt-btl-m-stats">
-              <span class="amber">HP ${hp}/${m.maxHp}</span>
-              <span class="cyan">SIG ${hz}/${m.maxHz}</span>
+            <div class="smt-vital-metric">
+              <div class="smt-vital-nums"><span class="cyan">SIG</span><span>${hz}/${m.maxHz}</span></div>
+              <div class="smt-vital-bar"><span class="fill-cyan" style="width:${hzW}%"></span></div>
             </div>
           </div>
         `;
@@ -228,7 +309,7 @@ export class SmtBattleOverlay {
   private renderCommands(): void {
     if (this.phase === 'busy') {
       this.commandGridEl.innerHTML = `
-        <button type="button" class="smt-cmd-btn muted" disabled>[ TRANSMITTING SIGNAL... ]</button>
+        <button type="button" class="smt-cmd-btn muted full-span" disabled>TRANSMITTING SIGNAL...</button>
       `;
       return;
     }
@@ -236,7 +317,7 @@ export class SmtBattleOverlay {
     if (this.phase === 'command') {
       const canSpare = this.enemyClarity >= this.enemyClarityMax;
       this.commandGridEl.innerHTML = `
-        <button type="button" class="smt-cmd-btn accent-amber" data-cmd="strike">STRIKE</button>
+        <button type="button" class="smt-cmd-btn" data-cmd="strike">STRIKE</button>
         <button type="button" class="smt-cmd-btn accent-cyan ${canSpare ? 'pulse-ready' : ''}" data-cmd="tune">${canSpare ? 'TUNE ★' : 'TUNE'}</button>
         <button type="button" class="smt-cmd-btn" data-cmd="tape">TAPE</button>
         <button type="button" class="smt-cmd-btn ${this.isBoss ? 'muted' : ''}" data-cmd="flee" ${this.isBoss ? 'disabled' : ''}>${this.isBoss ? 'LOCKED' : 'FLEE'}</button>
@@ -245,13 +326,13 @@ export class SmtBattleOverlay {
       this.commandGridEl.querySelector('[data-cmd="tune"]')?.addEventListener('click', () => {
         this.audio.playSfx('ui_cursor');
         this.phase = 'tune_menu';
-        this.logText = 'SIGNAL NEGOTIATION — Match the anomaly frequency to calm or spare it.';
+        this.logText = 'SIGNAL NEGOTIATION — Match frequency to calm/spare or extract Shards.';
         this.refreshUi();
       });
       this.commandGridEl.querySelector('[data-cmd="tape"]')?.addEventListener('click', () => {
         this.audio.playSfx('ui_cursor');
         this.phase = 'tape_menu';
-        this.logText = 'CASSETTE DECK — Trigger a Tape Resonance skill or pack supply.';
+        this.logText = 'CASSETTE DECK — Trigger Tape skills or pack healing.';
         this.refreshUi();
       });
       this.commandGridEl.querySelector('[data-cmd="flee"]')?.addEventListener('click', () => this.doFlee());
@@ -262,8 +343,8 @@ export class SmtBattleOverlay {
       const canSpare = this.enemyClarity >= this.enemyClarityMax;
       this.commandGridEl.innerHTML = `
         <button type="button" class="smt-cmd-btn accent-cyan" data-tune="soothe">SOOTHE (+35%)</button>
-        <button type="button" class="smt-cmd-btn" data-tune="question">QUESTION (SHARDS)</button>
-        <button type="button" class="smt-cmd-btn ${canSpare ? 'accent-amber pulse-ready' : 'accent-cyan'}" data-tune="match">${canSpare ? 'SPARE SIGNAL ★' : 'MATCH 89.4 MHz'}</button>
+        <button type="button" class="smt-cmd-btn" data-tune="question">QUESTION (¢)</button>
+        <button type="button" class="smt-cmd-btn ${canSpare ? 'accent-amber pulse-ready' : 'accent-cyan'}" data-tune="match">${canSpare ? 'SPARE ★' : '89.4 MHz'}</button>
         <button type="button" class="smt-cmd-btn" data-tune="back">◀ BACK</button>
       `;
       this.commandGridEl.querySelector('[data-tune="soothe"]')?.addEventListener('click', () => this.doTune('soothe'));
@@ -280,12 +361,10 @@ export class SmtBattleOverlay {
     if (this.phase === 'tape_menu') {
       const save = this.saves.getActiveSave();
       const thermosQty = (save?.inventory.warm_thermos ?? 0) + (save?.inventory.diner_coffee ?? 0);
-      const batteryQty = save?.inventory.battery_9v ?? 0;
-
       this.commandGridEl.innerHTML = `
-        <button type="button" class="smt-cmd-btn accent-amber" data-tape="riff">TAPE RIFF (10 SIG)</button>
-        <button type="button" class="smt-cmd-btn accent-cyan" data-tape="heal">HEAL PACK (${thermosQty})</button>
-        <button type="button" class="smt-cmd-btn" data-tape="guard">SIGNAL SHIELD ${batteryQty > 0 ? '(+BAT)' : ''}</button>
+        <button type="button" class="smt-cmd-btn accent-amber" data-tape="riff">RIFF (10 SIG)</button>
+        <button type="button" class="smt-cmd-btn accent-cyan" data-tape="heal">HEAL (${thermosQty})</button>
+        <button type="button" class="smt-cmd-btn" data-tape="guard">SHIELD (+SIG)</button>
         <button type="button" class="smt-cmd-btn" data-tape="back">◀ BACK</button>
       `;
       this.commandGridEl.querySelector('[data-tape="riff"]')?.addEventListener('click', () => this.doTapeAction('riff'));
@@ -301,7 +380,7 @@ export class SmtBattleOverlay {
 
     if (this.phase === 'victory') {
       this.commandGridEl.innerHTML = `
-        <button type="button" class="smt-cmd-btn accent-amber full-span" data-end="continue">[ RETURN TO CORRIDOR ]</button>
+        <button type="button" class="smt-cmd-btn accent-amber full-span" data-end="continue">RETURN TO CORRIDOR</button>
       `;
       this.commandGridEl.querySelector('[data-end="continue"]')?.addEventListener('click', () => {
         this.audio.playSfx('ui_confirm');
@@ -325,8 +404,8 @@ export class SmtBattleOverlay {
 
     if (this.phase === 'defeat') {
       this.commandGridEl.innerHTML = `
-        <button type="button" class="smt-cmd-btn accent-amber" data-defeat="rewind">[ << REWIND TAPE ]</button>
-        <button type="button" class="smt-cmd-btn accent-red" data-defeat="title">[ RETURN TO TITLE ]</button>
+        <button type="button" class="smt-cmd-btn accent-amber" data-defeat="rewind"><< REWIND</button>
+        <button type="button" class="smt-cmd-btn accent-red" data-defeat="title">TITLE</button>
       `;
       this.commandGridEl.querySelector('[data-defeat="rewind"]')?.addEventListener('click', () => {
         this.audio.playSfx('tape_load');
@@ -371,7 +450,7 @@ export class SmtBattleOverlay {
     }
 
     this.logText = isCrit
-      ? `CRIT! Sam's swing fractures ${this.enemy.name}'s static shell for ${raw} DMG!`
+      ? `CRIT! Fractured ${this.enemy.name}'s static shell for ${raw} DMG!`
       : `Party strikes ${this.enemy.name} for ${raw} DMG!`;
     this.queueEnemyTurn();
   }
@@ -394,8 +473,8 @@ export class SmtBattleOverlay {
       this.flashHit(`TUNE +${gain}%`, false);
       this.logText =
         this.enemyClarity >= this.enemyClarityMax
-          ? `${this.enemy.name}'s waveform stabilizes! Select [TUNE] -> [SPARE SIGNAL ★] to pacify it!`
-          : `Sam hums Danny's chord through the walkie. ${this.enemy.name}'s distortion drops!`;
+          ? `${this.enemy.name} stabilized! Choose [TUNE] -> [SPARE ★] to calm it!`
+          : `Sam hums Danny's chord. ${this.enemy.name}'s static softens (+${gain}%).`;
       this.queueEnemyTurn();
       return;
     }
@@ -412,12 +491,11 @@ export class SmtBattleOverlay {
       this.enemyClarity = Math.min(this.enemyClarityMax, this.enemyClarity + 22);
       this.audio.playSfx('item_pickup');
       this.flashHit(`+${shards}¢  +10 SIG`, false);
-      this.logText = `You broadcast a bearing query. Extracted +${shards}¢ Memory Shards & +10 SIG charge!`;
+      this.logText = `Extracted +${shards}¢ Memory Shards & +10 SIG charge!`;
       this.queueEnemyTurn();
       return;
     }
 
-    // Match 89.4 MHz (higher clarity jump, costs 6 SIG on lead)
     const lead = this.getParty()[0];
     if (lead && lead.hz >= 6) {
       lead.hz -= 6;
@@ -427,12 +505,12 @@ export class SmtBattleOverlay {
       this.flashHit(`89.4 MHz LOCK! +${gain}%`, false);
       this.logText =
         this.enemyClarity >= this.enemyClarityMax
-          ? `Frequency locked! ${this.enemy.name} resonates calmly—choose [TUNE] -> [SPARE SIGNAL ★]!`
-          : `Walkie-talkie locks onto 89.4 MHz! ${this.enemy.name}'s static clears rapidly.`;
+          ? `Frequency locked! Choose [TUNE] -> [SPARE ★] to pacify!`
+          : `Walkie locks onto 89.4 MHz! Static distortion clears rapidly.`;
       this.queueEnemyTurn();
     } else {
       this.audio.playSfx('ui_error');
-      this.logText = 'Not enough Signal (need 6 SIG). Try [SOOTHE] or [QUESTION] to recharge!';
+      this.logText = 'Need 6 SIG. Use [SOOTHE] or [QUESTION] to recharge!';
       this.refreshUi();
     }
   }
@@ -445,7 +523,7 @@ export class SmtBattleOverlay {
     if (action === 'riff') {
       if (!lead || lead.hz < 10) {
         this.audio.playSfx('ui_error');
-        this.logText = 'Need 10 SIG to play a Cassette Resonance Riff!';
+        this.logText = 'Need 10 SIG to trigger Tape Riff!';
         this.refreshUi();
         return;
       }
@@ -459,7 +537,7 @@ export class SmtBattleOverlay {
         this.completeVictory(false);
         return;
       }
-      this.logText = `Cassette overdrive blasts analog warmth across the corridor: ${dmg} DMG & +25% TUNE!`;
+      this.logText = `Cassette overdrive deals ${dmg} DMG & +25% TUNE!`;
       this.queueEnemyTurn();
       return;
     }
@@ -474,14 +552,12 @@ export class SmtBattleOverlay {
         this.saves.removeItem('diner_coffee', 1);
         usedName = 'DINER COFFEE';
       }
-
       if (!usedName) {
         this.audio.playSfx('ui_error');
         this.logText = 'No Thermos or Coffee left in pack!';
         this.refreshUi();
         return;
       }
-
       for (const m of party) {
         if (m.hp > 0) {
           m.hp = Math.min(m.maxHp, m.hp + 45);
@@ -489,18 +565,17 @@ export class SmtBattleOverlay {
         }
       }
       this.audio.playSfx('skill_heal');
-      this.logText = `Shared ${usedName}! Party recovered +45 HP and +15 SIG.`;
+      this.logText = `Shared ${usedName}! Party restored +45 HP / +15 SIG.`;
       this.queueEnemyTurn();
       return;
     }
 
-    // Signal Shield (reduces incoming enemy hit by 55% + restores 8 SIG)
     this.partyDefenseBuff = 2;
     for (const m of party) {
       if (m.hp > 0) m.hz = Math.min(m.maxHz, m.hz + 8);
     }
     this.audio.playSfx('guard_brace');
-    this.logText = 'Raised analog Signal Shield! Incoming damage halved and +8 SIG restored.';
+    this.logText = 'Analog Signal Shield raised! Damage halved & +8 SIG restored.';
     this.queueEnemyTurn();
   }
 
@@ -552,16 +627,15 @@ export class SmtBattleOverlay {
       void this.shellEl.offsetWidth;
       this.shellEl.classList.add('hurt-flash');
 
-      const stillAlive = this.getParty().some((m) => m.hp > 0);
-      if (!stillAlive) {
+      if (!this.getParty().some((m) => m.hp > 0)) {
         this.triggerDefeat();
         return;
       }
 
-      this.logText = `${this.enemy.name} surges with white noise! ${target.name.toUpperCase()} takes ${dmg} DMG.`;
+      this.logText = `${this.enemy.name} surges with static! ${target.name.toUpperCase()} takes ${dmg} DMG.`;
       this.phase = 'command';
       this.refreshUi();
-    }, 520);
+    }, 500);
   }
 
   private completeVictory(pacified: boolean): void {
@@ -591,15 +665,15 @@ export class SmtBattleOverlay {
     }
 
     this.logText = pacified
-      ? `STATIC QUIETED! ${this.enemy.name.toUpperCase()} calmed harmlessly. (+${this.enemy.exp} EXP, +${this.enemy.quarters}¢)`
-      : `ANOMALY CLEARED! +${this.enemy.exp} EXP, +${this.enemy.quarters}¢ Memory Shards.`;
+      ? `STATIC QUIETED! Calmed ${this.enemy.name} (+${this.enemy.exp} EXP, +${this.enemy.quarters}¢)`
+      : `ANOMALY CLEARED! +${this.enemy.exp} EXP, +${this.enemy.quarters}¢ Shards.`;
     this.refreshUi();
   }
 
   private triggerDefeat(): void {
     this.phase = 'defeat';
     this.audio.playSfx('ui_error');
-    this.logText = 'SIGNAL LOST — Tape snapped under heavy static interference. Rewind to last checkpoint?';
+    this.logText = 'SIGNAL LOST — Tape snapped under heavy static. Rewind?';
     this.refreshUi();
   }
 }

@@ -89,16 +89,16 @@ export class SmtDialogueOverlay {
           </div>
         </div>
 
-        <!-- Live-3D Story Dialogue Overlay -->
+        <!-- Live-3D Story Dialogue Overlay (Exact Match to 00_REF_SMT_02_Dialogue.jpg) -->
         <div class="smt-dlg-layer hidden" data-role="dlg-layer">
           <div class="smt-portrait-stage" data-role="portrait-wrap">
             <img class="smt-portrait-img" data-role="portrait-img" alt="" />
           </div>
           <div class="smt-dlg-box" data-role="dlg-box">
-            <div class="smt-dlg-header">
-              <span class="smt-speaker-tag" data-role="speaker-tag">SAM</span>
-              <span class="smt-dlg-hint" data-role="dlg-hint">TAP / [SPACE] ▶</span>
+            <div class="smt-speaker-tab-anchor">
+              <span class="smt-speaker-tag is-cyan" data-role="speaker-tag">DANNY</span>
             </div>
+            <span class="smt-dlg-hint" data-role="dlg-hint">TAP / [SPACE] ▶</span>
             <div class="smt-dlg-text" data-role="dlg-text"></div>
             <div class="smt-dlg-choices" data-role="dlg-choices"></div>
           </div>
@@ -270,14 +270,15 @@ export class SmtDialogueOverlay {
 
     const speaker = (next.speaker ?? 'SIGNAL').toUpperCase();
     this.speakerTagEl.textContent = speaker;
-    this.speakerTagEl.classList.toggle(
-      'is-cyan',
-      speaker.includes('CRT') ||
-        speaker.includes('STATIC') ||
-        speaker.includes('PAYPHONE') ||
-        speaker.includes('WALKIE') ||
-        speaker.includes('DRIFT')
-    );
+    const isAmberSpeaker =
+      speaker.includes('CAMP') ||
+      speaker.includes('LOCKER') ||
+      speaker.includes('CRATE') ||
+      speaker.includes('STAIR') ||
+      speaker.includes('SIGNAL LOST') ||
+      speaker.includes('OCTOBER');
+    this.speakerTagEl.classList.toggle('is-cyan', !isAmberSpeaker);
+    this.speakerTagEl.classList.toggle('is-amber', isAmberSpeaker);
 
     this.setPortrait(next.portrait);
     this.textEl.textContent = '';
@@ -286,11 +287,11 @@ export class SmtDialogueOverlay {
 
   private renderChoices(choices: VnDialogueChoice[]): void {
     this.waitingForChoice = true;
-    this.hintEl.textContent = 'SELECT RESPONSE';
+    this.hintEl.textContent = 'SELECT';
     this.choicesEl.innerHTML = choices
       .map(
         (c, idx) =>
-          `<button type="button" class="smt-choice-btn" data-choice-idx="${idx}">▶ ${c.label}</button>`
+          `<button type="button" class="smt-choice-btn ${idx === 0 ? 'is-primary' : ''}" data-choice-idx="${idx}"><span class="smt-choice-arrow">${idx === 0 ? '▶' : '&nbsp;'}</span><span>${c.label}</span></button>`
       )
       .join('');
 

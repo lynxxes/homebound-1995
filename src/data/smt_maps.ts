@@ -1,4 +1,4 @@
-import type { AmbienceId, SfxId, VoiceCharacter } from '../audio/AudioManager';
+import type { AmbienceId, SfxId } from '../audio/AudioManager';
 import type { VnDialogueLine, VnPortraitId } from './vn_rooms';
 import { TileTex } from '../render/SmtTextures';
 import type { BattleLaunchSpec } from '../world/MapTypes';
@@ -151,45 +151,34 @@ export const SMT_MAPS: Record<string, SmtMapDef> = {
     isSafeZone: true,
     cueId: 'OAK_01_02_KITCHEN_LIVING',
     ambienceId: 'AMB_RAIN_INDOOR',
-    firstEntryCutIn: {
-      flag: 'smt_cg_oak_01',
-      sceneImage: 'assets/vn/scene_oak_01_living_room.jpg',
-      title: 'OAKHAVEN, NY // OCTOBER 14, 1995 — 8:42 PM',
-    },
     introOnceFlag: 'vn_saw_oak01_intro',
     introLines: [
-      {
-        speaker: 'OCTOBER 14, 1995',
-        portrait: null,
-        voice: 'narrator' as VoiceCharacter,
-        sfx: 'walkie_squelch_in',
-        text: 'Oakhaven, New York. 8:42 PM. Heavy autumn rain rattles the living room glass while Channel 3 hums with cyan static.',
-      },
       {
         speaker: 'DANNY',
         portrait: 'danny',
         voice: 'danny',
+        sfx: 'walkie_squelch_in',
         text: "You hear that on Channel 3, Sam? Grab your jacket. Something's bleeding through the radio band tonight.",
         choices: [
           {
-            label: "'WHAT WAS IT?'",
+            label: '"Yeah, I heard it. Let\'s go."',
             lines: [
               {
                 speaker: 'DANNY',
                 portrait: 'danny',
                 voice: 'danny',
-                text: "Sounded like a chord progression buried under storm static. Head upstairs for your bat and flashlight, check in with Mom in the kitchen, then meet me through the back door.",
+                text: "That's my brother. Talk to Dad or Mom in the kitchen, grab your gear upstairs, then step out the back door to the yard.",
               },
             ],
           },
           {
-            label: "'I'M READY. LET'S GO.'",
+            label: '"Wait, what was on Channel 3?"',
             lines: [
               {
                 speaker: 'DANNY',
                 portrait: 'danny',
                 voice: 'danny',
-                text: "That's my brother. Talk to Dad or Mom if you want supplies, check upstairs for your gear, then step out the back door to the yard.",
+                text: "Sounded like a chord progression buried under storm static. Inspect the Zenith TV straight ahead, grab your bat upstairs, then meet me out back.",
               },
             ],
           },

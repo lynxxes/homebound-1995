@@ -199,23 +199,33 @@ export class SmtDungeonEngine {
         <div class="smt-vignette" aria-hidden="true"></div>
         <div class="smt-fade" data-role="smt-fade" aria-hidden="true"></div>
 
-        <!-- Minimal Translucent Floating Exploration HUD (Zero Permanent Sidebar) -->
+        <!-- Minimal Translucent Floating Exploration HUD (Exact Match to 00_REF_SMT_01 & 02) -->
         <div class="smt-hud" data-role="smt-hud">
-          <!-- Top-Left: Auto-mapping 1-bit grid minimap + single-line location stamp -->
+          <!-- Top-Left: Single-line zone header ABOVE crisp 1-bit square grid auto-map -->
           <div class="smt-hud-tl">
-            <div class="smt-minimap-frame">
-              <canvas class="smt-minimap" data-role="smt-minimap" width="88" height="88"></canvas>
-            </div>
             <div class="smt-loc-stamp" data-role="smt-loc-stamp">MERCER HOUSE // 1F</div>
+            <div class="smt-minimap-frame">
+              <canvas class="smt-minimap" data-role="smt-minimap" width="96" height="96"></canvas>
+            </div>
           </div>
 
-          <!-- Top-Right: Compact Signal Threat Radar + single [DECK] button -->
+          <!-- Top-Right: Wide thin glowing Oscilloscope Signal Threat Radar + 1-Bit Cassette [DECK] icon -->
           <div class="smt-hud-tr">
             <div class="smt-radar-box is-safe" data-role="smt-radar-box" aria-label="Signal Threat Radar">
+              <canvas class="smt-radar-canvas" data-role="smt-radar-canvas" width="128" height="26"></canvas>
               <span class="smt-radar-label" data-role="smt-radar-label">SAFE</span>
-              <canvas class="smt-radar-canvas" data-role="smt-radar-canvas" width="76" height="18"></canvas>
             </div>
-            <button type="button" class="smt-deck-btn" data-action="deck" aria-label="Open Cassette Deck Menu">[DECK]</button>
+            <button type="button" class="smt-deck-btn" data-action="deck" aria-label="Open Cassette Deck Menu">
+              <svg class="smt-cassette-svg" viewBox="0 0 36 24" width="32" height="22" aria-hidden="true">
+                <rect x="1" y="1" width="34" height="22" fill="#060608" stroke="#F2F0E6" stroke-width="2" />
+                <rect x="5" y="4" width="26" height="10" fill="#F2F0E6" />
+                <circle cx="11" cy="9" r="3" fill="#060608" />
+                <circle cx="25" cy="9" r="3" fill="#060608" />
+                <rect x="15" y="7" width="6" height="4" fill="#060608" />
+                <polygon points="8,22 11,17 25,17 28,22" fill="#0E1014" stroke="#F2F0E6" stroke-width="1.5" />
+              </svg>
+              <span class="smt-deck-lbl">[DECK]</span>
+            </button>
           </div>
 
           <!-- Bottom-Center: Floating contextual interaction prompt (Exploration only) -->
@@ -389,12 +399,13 @@ export class SmtDungeonEngine {
     }
   }
 
-  /** Dim the 3D scene & hide exploration HUD chrome while dialogue or SMT battle overlays are active */
+  /** Control exploration HUD visibility across explore / dialogue / battle states (matching Mockups 1-3) */
   public setOverlayState(mode: 'explore' | 'dialogue' | 'battle'): void {
-    this.overlayDim = mode !== 'explore';
+    this.overlayDim = mode === 'battle';
     this.viewportEl.classList.toggle('is-dimmed', mode === 'dialogue');
     this.viewportEl.classList.toggle('is-battle', mode === 'battle');
-    this.hudEl.classList.toggle('hud-hidden', mode !== 'explore');
+    this.hudEl.classList.toggle('hud-dialogue', mode === 'dialogue');
+    this.hudEl.classList.toggle('hud-hidden', mode === 'battle');
   }
 
   public triggerGlitchFlash(duration = 0.28): void {
@@ -938,19 +949,47 @@ export class SmtDungeonEngine {
             }
           }
         } else {
-          // Floor: Indoor warm wood planks OR outdoor wet reflective asphalt/puddles
-          if (normDist > bayer * 0.85 + 0.08) {
+          // Floor: Indoor warm wood floorboards OR outdoor wet asphalt road with dashed centerline & puddle reflections
+          if (normDist > bayer * 0.8 + 0.06) {
             if (!isOutdoor) {
-              const seam = y % 9 === 0;
-              out[idx] = seam ? 10 : 20;
-              out[idx + 1] = seam ? 11 : 22;
-              out[idx + 2] = seam ? 15 : 28;
+              const plank = y % 7 === 0 || (x + y * 2) % 29 === 0;
+              const lit = normDist > bayer * 1.15;
+              out[idx] = plank ? 12 : lit ? 34 : 20;
+              out[idx + 1] = plank ? 13 : lit ? 36 : 22;
+              out[idx + 2] = plank ? 16 : lit ? 42 : 27;
             } else {
-              // Wet reflective street / creek puddle shimmer
-              const shimmer = ((x * 3 + y * 5 + rippleShift) % 31 === 0) && normDist > 0.25;
-              out[idx] = shimmer ? 54 : 16;
-              out[idx + 1] = shimmer ? 120 : 20;
-              out[idx + 2] = shimmer ? 138 : 26;
+              // Perspective-feel wet asphalt, dashed center stripe, and subtle amber/cyan puddle shimmer (Mockup 1!)
+              const centerDist = Math.abs(x - W * 0.5) / Math.max(1, W * 0.5);
+              const dashStripe = centerDist < 0.018 && ((y + rippleShift * 2) % 20 < 10) && normDist > 0.2;
+              const curbStripe = centerDist > 0.72 && centerDist < 0.76 && normDist > 0.28;
+              const puddleWave = Math.sin(x * 0.09 + y * 0.14) + Math.cos(x * 0.05 - y * 0.11);
+              const inPuddle = puddleWave > 0.92 && normDist > 0.26;
+              if (dashStripe || curbStripe) {
+                out[idx] = 242;
+                out[idx + 1] = 240;
+                out[idx + 2] = 230;
+              } else if (inPuddle) {
+                const isAmberReflect = x < W * 0.48 && (x + y + rippleShift) % 5 === 0;
+                const isCyanReflect = x >= W * 0.48 && (x + y + rippleShift) % 6 === 0;
+                if (isAmberReflect) {
+                  out[idx] = 223;
+                  out[idx + 1] = 138;
+                  out[idx + 2] = 46;
+                } else if (isCyanReflect) {
+                  out[idx] = 54;
+                  out[idx + 1] = 181;
+                  out[idx + 2] = 204;
+                } else {
+                  out[idx] = 10;
+                  out[idx + 1] = 12;
+                  out[idx + 2] = 16;
+                }
+              } else {
+                const litAsphalt = normDist * 0.65 > bayer;
+                out[idx] = litAsphalt ? 58 : 16;
+                out[idx + 1] = litAsphalt ? 62 : 18;
+                out[idx + 2] = litAsphalt ? 70 : 24;
+              }
             }
           } else {
             out[idx] = 6;
@@ -1040,16 +1079,16 @@ export class SmtDungeonEngine {
       const tex = this.textures.get(hit) ?? this.textures.get(TileTex.ConcreteWall)!;
       const texPx = tex.data;
 
-      const maxViewDist = isOutdoor ? 6.8 : 7.4;
+      const maxViewDist = isOutdoor ? 7.2 : 7.8;
       const vis = Math.max(0, 1 - perpDist / maxViewDist);
-      const sideShade = side === 1 ? 0.8 : 1.0;
+      const sideShade = side === 1 ? 0.84 : 1.0;
 
       for (let y = drawStart; y <= drawEnd; y++) {
         const bayer = BAYER_4X4[y & 3]![col & 3]! / 16;
         const idx = (y * W + col) * 4;
 
         // Bayer 1-bit fog-of-war fade into #060608
-        if (vis * sideShade < bayer * 0.88) {
+        if (vis * sideShade < bayer * 0.82) {
           out[idx] = 6;
           out[idx + 1] = 6;
           out[idx + 2] = 8;
@@ -1104,7 +1143,7 @@ export class SmtDungeonEngine {
 
     ctx.putImageData(frame, 0, 0);
 
-    // 3. Distant Blinking Crimson Radio Tower Beacon in Outdoor Skybox (North horizon)
+    // 3. Distant Blinking Crimson Radio Tower Beacon in Outdoor Skybox (North horizon, Mockup 1!)
     if (isOutdoor) {
       this.renderRadioTowerSkybox(ctx, W, horizon);
     }
@@ -1128,38 +1167,49 @@ export class SmtDungeonEngine {
     W: number,
     horizon: number
   ): void {
-    // Tower sits far due North (angle = -PI/2)
+    // Tall latticed broadcast mast visible across the storm horizon
     let diff = -Math.PI / 2 - this.renderAngle;
     while (diff > Math.PI) diff -= Math.PI * 2;
     while (diff < -Math.PI) diff += Math.PI * 2;
-    if (Math.abs(diff) > 0.78) return;
+    if (Math.abs(diff) > 1.05) return;
 
-    const screenX = Math.round(W * 0.5 + (diff / 0.78) * (W * 0.55));
+    const screenX = Math.round(W * 0.5 + (diff / 1.05) * (W * 0.58));
     const col = Math.max(0, Math.min(W - 1, screenX));
-    // Only draw where sky isn't occluded by a close wall
-    const topY = Math.max(10, horizon - 46);
-    const baseY = horizon - 4;
-    if (this.zBuffer[col]! < 1.8) return;
+    if (this.zBuffer[col]! < 1.3) return;
 
-    ctx.strokeStyle = 'rgba(242, 240, 230, 0.32)';
+    const topY = Math.max(8, horizon - Math.round(horizon * 0.72));
+    const baseY = horizon - 2;
+    const height = Math.max(24, baseY - topY);
+
+    ctx.strokeStyle = 'rgba(242, 240, 230, 0.36)';
     ctx.lineWidth = 1;
     ctx.beginPath();
+    // Tapered tower silhouette + spire
     ctx.moveTo(screenX, topY);
-    ctx.lineTo(screenX - 5, baseY);
-    ctx.moveTo(screenX, topY);
-    ctx.lineTo(screenX + 5, baseY);
-    ctx.moveTo(screenX - 3, topY + 20);
-    ctx.lineTo(screenX + 3, topY + 20);
+    ctx.lineTo(screenX, topY + 10);
+    ctx.moveTo(screenX - 1, topY + 10);
+    ctx.lineTo(screenX - 9, baseY);
+    ctx.moveTo(screenX + 1, topY + 10);
+    ctx.lineTo(screenX + 9, baseY);
+    // Lattice cross-braces
+    for (let i = 1; i <= 5; i++) {
+      const ly = topY + 10 + Math.round(((height - 10) * i) / 5);
+      const hw = Math.round(1 + (8 * i) / 5);
+      ctx.moveTo(screenX - hw, ly);
+      ctx.lineTo(screenX + hw, ly);
+    }
     ctx.stroke();
 
-    // Blinking Crimson #D63333 Tower Beacon
-    const pulse = Math.sin(this.elapsed * 4.2) > -0.15;
-    if (pulse) {
-      ctx.fillStyle = '#D63333';
-      ctx.fillRect(screenX - 1, topY - 1, 3, 3);
-      ctx.fillStyle = 'rgba(214, 51, 51, 0.35)';
-      ctx.fillRect(screenX - 3, topY - 3, 7, 7);
-    }
+    // Glowing Crimson #D63333 Radio Tower Beacon with radial dither halo
+    const pulse = 0.65 + 0.35 * Math.sin(this.elapsed * 3.8);
+    ctx.fillStyle = `rgba(214, 51, 51, ${(0.28 * pulse).toFixed(2)})`;
+    ctx.beginPath();
+    ctx.arc(screenX, topY, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#D63333';
+    ctx.fillRect(screenX - 1, topY - 1, 3, 3);
+    ctx.fillStyle = '#F2F0E6';
+    ctx.fillRect(screenX, topY, 1, 1);
   }
 
   private renderBillboards(
@@ -1195,7 +1245,6 @@ export class SmtDungeonEngine {
       const drawStartY = Math.floor(horizon - spriteH * 0.44);
       const drawStartX = Math.floor(screenX - spriteW / 2);
 
-      // Check visibility against Z-buffer at center columns
       const centerCol = Math.max(0, Math.min(W - 1, screenX));
       if (transformY >= (this.zBuffer[centerCol] ?? 99)) continue;
 
@@ -1203,7 +1252,6 @@ export class SmtDungeonEngine {
       const bob = Math.round(Math.sin(this.elapsed * 2.8 + s.it.x) * 1.2);
       const img = bb.portrait ? this.billboardImages.get(bb.portrait) : undefined;
 
-      // Clip draw strictly to columns where billboard is closer than wall Z-buffer
       let visStart = Math.max(0, drawStartX);
       let visEnd = Math.min(W - 1, drawStartX + spriteW);
       while (visStart <= visEnd && transformY >= (this.zBuffer[visStart] ?? 99)) visStart++;
@@ -1223,7 +1271,6 @@ export class SmtDungeonEngine {
         ctx.imageSmoothingEnabled = false;
         ctx.drawImage(img, px, py, pw, spriteH);
       } else {
-        // Crisp 1-bit floating pickup / static anomaly beacon
         const accentHex =
           bb.accent === 'red'
             ? '#D63333'
@@ -1246,7 +1293,6 @@ export class SmtDungeonEngine {
         ctx.fillRect(screenX - 2, by + Math.floor(boxH / 2) - 2, 4, 4);
       }
 
-      // Crisp 1-bit name beacon tag above close billboards
       if (transformY < 3.6) {
         const tagY = Math.max(14, drawStartY - 8 + bob);
         ctx.font = 'bold 7px "Silkscreen", monospace';
@@ -1270,16 +1316,16 @@ export class SmtDungeonEngine {
   }
 
   private renderRainLayer(ctx: CanvasRenderingContext2D, W: number, H: number): void {
-    ctx.strokeStyle = 'rgba(242, 240, 230, 0.24)';
+    ctx.strokeStyle = 'rgba(242, 240, 230, 0.32)';
     ctx.lineWidth = 1;
     ctx.beginPath();
-    const dropCount = 34;
-    const t = this.elapsed * 210;
+    const dropCount = 38;
+    const t = this.elapsed * 220;
     for (let i = 0; i < dropCount; i++) {
-      const rx = ((i * 67 + t * 0.35) % (W + 24)) - 12;
+      const rx = ((i * 67 + t * 0.38) % (W + 24)) - 12;
       const ry = (i * 43 + t) % (H + 24) - 12;
       ctx.moveTo(Math.round(rx), Math.round(ry));
-      ctx.lineTo(Math.round(rx - 3), Math.round(ry + 9));
+      ctx.lineTo(Math.round(rx - 4), Math.round(ry + 11));
     }
     ctx.stroke();
   }
@@ -1296,7 +1342,7 @@ export class SmtDungeonEngine {
   }
 
   // ==========================================================================
-  // TOP-LEFT AUTO-MAPPING 1-BIT MINIMAP
+  // TOP-LEFT AUTO-MAPPING 1-BIT SQUARE GRID MINIMAP (Exact Match to Mockup 1 & 2)
   // ==========================================================================
 
   private renderMinimap(): void {
@@ -1312,9 +1358,23 @@ export class SmtDungeonEngine {
     const grid = this.mapDef.grid;
     const mapH = grid.length;
     const mapW = grid[0]?.length ?? 1;
-    const cell = Math.max(5, Math.min(8, Math.floor((cw - 8) / Math.max(mapW, mapH))));
+    const cell = Math.max(6, Math.min(8, Math.floor((cw - 4) / Math.max(mapW, mapH))));
     const ox = Math.floor((cw - mapW * cell) / 2);
     const oy = Math.floor((ch - mapH * cell) / 2);
+
+    // Subtle 1-bit blueprint gridlines across entire minimap box (matching Mockup 1 & 2!)
+    ctx.strokeStyle = 'rgba(242, 240, 230, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = ox; x <= ox + mapW * cell; x += cell) {
+      ctx.moveTo(x + 0.5, 0);
+      ctx.lineTo(x + 0.5, ch);
+    }
+    for (let y = oy; y <= oy + mapH * cell; y += cell) {
+      ctx.moveTo(0, y + 0.5);
+      ctx.lineTo(cw, y + 0.5);
+    }
+    ctx.stroke();
 
     const visited = this.getVisitedSet();
     const activeInteractables = this.getActiveInteractables();
@@ -1330,53 +1390,72 @@ export class SmtDungeonEngine {
         const py = oy + y * cell;
 
         if (c === TileTex.Empty) {
-          ctx.fillStyle = this.isTileSafe(x, y) ? '#1B222C' : '#14171D';
-          ctx.fillRect(px, py, cell - 1, cell - 1);
+          // Explored walkable tiles rendered in crisp off-white #F2F0E6 (exact Mockup 1 look!)
+          ctx.fillStyle = '#F2F0E6';
+          ctx.fillRect(px + 1, py + 1, cell - 1, cell - 1);
         } else if (c === TileTex.BossBulkhead) {
           ctx.fillStyle = blink ? '#D63333' : '#7A1A1A';
-          ctx.fillRect(px, py, cell - 1, cell - 1);
+          ctx.fillRect(px + 1, py + 1, cell - 1, cell - 1);
         } else if (c === TileTex.WoodDoor || c === TileTex.Staircase || c === TileTex.ExitGate) {
           ctx.fillStyle = '#36B5CC';
-          ctx.fillRect(px, py, cell - 1, cell - 1);
+          ctx.fillRect(px + 1, py + 1, cell - 1, cell - 1);
         } else if (c === TileTex.CampLanternWall || c === TileTex.CassetteLocker || c === TileTex.PayphoneWall) {
           ctx.fillStyle = '#DF8A2E';
-          ctx.fillRect(px, py, cell - 1, cell - 1);
+          ctx.fillRect(px + 1, py + 1, cell - 1, cell - 1);
         } else {
-          ctx.fillStyle = '#525A68';
-          ctx.fillRect(px, py, cell - 1, cell - 1);
+          // Crisp outlined wall boundary
+          ctx.strokeStyle = 'rgba(242, 240, 230, 0.55)';
+          ctx.strokeRect(px + 0.5, py + 0.5, cell, cell);
         }
       }
     }
 
-    // Mark visible NPCs / Lanterns / Bosses / Doors on the auto-map
+    // Mark visible NPCs / Lanterns / Bosses / Doors cleanly inside explored tiles
     for (const it of activeInteractables) {
       if (!visited.has(`${it.x},${it.y}`)) continue;
       const px = ox + it.x * cell;
       const py = oy + it.y * cell;
       if (it.kind === 'npc') ctx.fillStyle = '#36B5CC';
       else if (it.kind === 'lantern' || it.kind === 'cassette') ctx.fillStyle = '#DF8A2E';
-      else if (it.kind === 'boss') ctx.fillStyle = blink ? '#D63333' : '#F2F0E6';
-      else if (it.kind === 'door') ctx.fillStyle = '#36B5CC';
+      else if (it.kind === 'boss') ctx.fillStyle = blink ? '#D63333' : '#060608';
       else continue;
-      ctx.fillRect(px + 1, py + 1, Math.max(2, cell - 3), Math.max(2, cell - 3));
+      ctx.fillRect(px + 2, py + 2, Math.max(2, cell - 3), Math.max(2, cell - 3));
     }
 
-    // Player tile + directional pointer
-    const plx = ox + this.gridX * cell + Math.floor(cell / 2);
-    const ply = oy + this.gridY * cell + Math.floor(cell / 2);
-    ctx.fillStyle = '#F2F0E6';
-    ctx.fillRect(plx - 1, ply - 1, 3, 3);
-    ctx.fillStyle = '#DF8A2E';
-    ctx.fillRect(plx + DIR_DX[this.dirIdx]! * 2, ply + DIR_DY[this.dirIdx]! * 2, 2, 2);
+    // Crisp black directional player chevron on the white explored tile (exact Mockup 1 & 2!)
+    const pcx = ox + this.gridX * cell + Math.floor(cell / 2) + 0.5;
+    const pcy = oy + this.gridY * cell + Math.floor(cell / 2) + 0.5;
+    const r = Math.max(2, Math.floor(cell * 0.36));
+    ctx.fillStyle = '#060608';
+    ctx.beginPath();
+    if (this.dirIdx === 0) {
+      ctx.moveTo(pcx, pcy - r);
+      ctx.lineTo(pcx - r, pcy + r);
+      ctx.lineTo(pcx + r, pcy + r);
+    } else if (this.dirIdx === 1) {
+      ctx.moveTo(pcx + r, pcy);
+      ctx.lineTo(pcx - r, pcy - r);
+      ctx.lineTo(pcx - r, pcy + r);
+    } else if (this.dirIdx === 2) {
+      ctx.moveTo(pcx, pcy + r);
+      ctx.lineTo(pcx - r, pcy - r);
+      ctx.lineTo(pcx + r, pcy - r);
+    } else {
+      ctx.moveTo(pcx - r, pcy);
+      ctx.lineTo(pcx + r, pcy - r);
+      ctx.lineTo(pcx + r, pcy + r);
+    }
+    ctx.closePath();
+    ctx.fill();
 
-    // Tiny compass letter in corner
+    // Subtle compass marker in bottom-right corner
     ctx.fillStyle = '#36B5CC';
     ctx.font = 'bold 7px "Silkscreen", monospace';
-    ctx.fillText(DIR_NAMES[this.dirIdx]!, 3, 9);
+    ctx.fillText(DIR_NAMES[this.dirIdx]!, cw - 9, ch - 3);
   }
 
   // ==========================================================================
-  // TOP-RIGHT SIGNAL THREAT RADAR OSCILLOSCOPE
+  // TOP-RIGHT SIGNAL THREAT RADAR OSCILLOSCOPE (Exact Match to Mockup 1!)
   // ==========================================================================
 
   private renderSignalRadar(): void {
@@ -1391,16 +1470,16 @@ export class SmtDungeonEngine {
     const safe = this.isTileSafe(this.gridX, this.gridY);
     const tension = safe ? 0 : this.encounterTension / 100;
 
-    // Subtle center baseline
-    ctx.fillStyle = 'rgba(242, 240, 230, 0.16)';
+    // Center reference line
+    ctx.fillStyle = 'rgba(242, 240, 230, 0.14)';
     ctx.fillRect(0, Math.floor(h / 2), w, 1);
 
-    // Color shifts Cyan -> Amber -> Beacon Red as tension rises
+    // Glows Cyan (SAFE / low) -> Amber (rising) -> Red (critical)
     const stroke = safe
       ? '#36B5CC'
       : tension >= 0.7
         ? '#D63333'
-        : tension >= 0.4
+        : tension >= 0.35
           ? '#DF8A2E'
           : '#36B5CC';
 
@@ -1408,14 +1487,18 @@ export class SmtDungeonEngine {
     ctx.lineWidth = 1.4;
     ctx.beginPath();
 
-    const amp = safe ? 1.4 : 2.2 + tension * 6.2;
-    const freq = safe ? 0.12 : 0.18 + tension * 0.34;
-    const speed = safe ? 2.5 : 4.5 + tension * 10;
-
+    const mid = h / 2;
     for (let x = 0; x < w; x += 2) {
-      const jitter =
-        tension > 0.65 ? (Math.sin(x * 1.7 + this.elapsed * 26) * tension * 2.1) : 0;
-      const y = h / 2 + Math.sin(x * freq + this.elapsed * speed) * amp + jitter;
+      let y = mid;
+      if (safe) {
+        y = mid + Math.sin(x * 0.11 + this.elapsed * 2.4) * 1.6;
+      } else {
+        // Jagged analog ECG / radio static spikes matching Mockup 1!
+        const carrier = Math.sin(x * 0.28 + this.elapsed * (5 + tension * 8));
+        const spike = Math.sin(x * 0.73 - this.elapsed * 14) * Math.cos(x * 0.19 + this.elapsed * 4);
+        const amp = 3.5 + tension * (h * 0.36);
+        y = mid + (carrier * 0.45 + spike * 0.85) * amp;
+      }
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }

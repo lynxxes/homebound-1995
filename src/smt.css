@@ -1,0 +1,1105 @@
+/* ============================================================================
+   HOMEBOUND (1995) — VISUAL-TARGET ALIGNED FULL-SCREEN 1-BIT SMT STYLESHEET
+   Aligned to:
+     00_REF_SMT_01_Exploration.jpg
+     00_REF_SMT_02_Dialogue.jpg
+     00_REF_SMT_03_Mobile_Encounter.jpg
+   Strict Palette: #060608 | #0E1014 | #F2F0E6 | #36B5CC | #DF8A2E | #D63333
+   ============================================================================ */
+
+#app.smt-active {
+  padding: 0;
+}
+
+.smt-view {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  background: var(--void);
+  overflow: hidden;
+  z-index: 10;
+}
+
+.smt-view.active {
+  display: block;
+}
+
+.smt-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--void);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.smt-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  transition: filter 180ms ease;
+}
+
+.smt-shell.is-dimmed .smt-canvas {
+  filter: brightness(0.84) contrast(1.04);
+}
+
+.smt-shell.is-battle .smt-canvas {
+  filter: brightness(0.72) contrast(1.1);
+}
+
+.smt-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(6, 6, 8, 0) 0px,
+    rgba(6, 6, 8, 0) 2px,
+    rgba(6, 6, 8, 0.2) 3px
+  );
+  z-index: 2;
+}
+
+.smt-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(6, 6, 8, 0) 58%,
+    rgba(6, 6, 8, 0.56) 100%
+  );
+  z-index: 3;
+}
+
+.smt-fade {
+  position: absolute;
+  inset: 0;
+  background: var(--void);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+  z-index: 9;
+}
+
+.smt-fade.opaque {
+  opacity: 1;
+}
+
+/* ============================================================================
+   1. EXPLORATION FLOATING HUD (Exact Match to 00_REF_SMT_01 & 02)
+   ============================================================================ */
+
+.smt-hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 34;
+  transition: opacity 160ms ease;
+}
+
+.smt-hud.hud-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* During Dialogue State (Mockup 2): keep Top-Left Auto-Map & Top-Right [DECK] visible! */
+.smt-hud.hud-dialogue .smt-radar-box,
+.smt-hud.hud-dialogue .smt-prompt-pill,
+.smt-hud.hud-dialogue .smt-dpad {
+  display: none !important;
+}
+
+.smt-hud.hud-dialogue .smt-loc-stamp {
+  color: var(--cyan);
+}
+
+/* Top-Left: Zone Header ABOVE Square Grid Auto-Map */
+.smt-hud-tl {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  pointer-events: none;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.72);
+}
+
+.smt-loc-stamp {
+  background: rgba(6, 6, 8, 0.9);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  color: var(--border);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  padding: 4px 6px;
+  white-space: nowrap;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.smt-minimap-frame {
+  background: rgba(6, 6, 8, 0.88);
+  border: 1px solid var(--border);
+  padding: 2px;
+  line-height: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.smt-minimap {
+  display: block;
+  width: 98px;
+  height: 98px;
+  image-rendering: pixelated;
+}
+
+/* Top-Right: Wide Thin Glowing Oscilloscope Threat Radar + Cassette [DECK] Icon */
+.smt-hud-tr {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.smt-radar-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(6, 6, 8, 0.88);
+  border: 1px solid var(--cyan);
+  box-shadow: 0 0 8px rgba(54, 181, 204, 0.25);
+  padding: 2px;
+  height: 30px;
+}
+
+.smt-radar-box.is-safe {
+  border-color: var(--cyan);
+}
+
+.smt-radar-box.is-low {
+  border-color: var(--cyan);
+}
+
+.smt-radar-box.is-amber {
+  border-color: var(--amber);
+  box-shadow: 0 0 10px rgba(223, 138, 46, 0.35);
+}
+
+.smt-radar-box.is-red {
+  border-color: var(--danger);
+  box-shadow: 0 0 12px rgba(214, 51, 51, 0.5);
+  animation: smtRadarPulse 0.55s steps(2, end) infinite;
+}
+
+@keyframes smtRadarPulse {
+  0%, 100% {
+    background: rgba(214, 51, 51, 0.28);
+  }
+  50% {
+    background: rgba(6, 6, 8, 0.9);
+  }
+}
+
+.smt-radar-canvas {
+  display: block;
+  width: 128px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+
+.smt-radar-label {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  font-size: 7px;
+  letter-spacing: 0.06em;
+  color: var(--cyan);
+  background: rgba(6, 6, 8, 0.84);
+  padding: 0 3px;
+  pointer-events: none;
+}
+
+.smt-radar-box.is-amber .smt-radar-label {
+  color: var(--amber);
+}
+
+.smt-radar-box.is-red .smt-radar-label {
+  color: var(--danger);
+}
+
+/* 1-Bit Cassette [DECK] Icon Button (Exact Match to Mockup 1 & 2) */
+.smt-deck-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: rgba(6, 6, 8, 0.82);
+  border: 1px solid transparent;
+  padding: 2px 4px;
+  color: var(--border);
+  font-family: var(--font-ui);
+  cursor: pointer;
+}
+
+.smt-cassette-svg {
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
+}
+
+.smt-deck-lbl {
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  color: var(--border);
+  text-shadow: 0 1px 4px #060608;
+}
+
+.smt-hud.hud-dialogue .smt-deck-lbl {
+  color: var(--cyan);
+}
+
+.smt-deck-btn:hover,
+.smt-deck-btn:active {
+  border-color: var(--amber);
+  background: rgba(223, 138, 46, 0.2);
+}
+
+.smt-deck-btn:hover .smt-deck-lbl,
+.smt-deck-btn:active .smt-deck-lbl {
+  color: var(--amber);
+}
+
+/* Bottom-Center Floating Contextual Interaction Prompt */
+.smt-prompt-pill {
+  position: absolute;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  pointer-events: auto;
+  background: rgba(6, 6, 8, 0.9);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 0 0 2px #060608, inset 0 0 0 3px rgba(242, 240, 230, 0.35), 0 4px 18px rgba(0, 0, 0, 0.78);
+  color: var(--border);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 10px 18px;
+  min-height: 44px;
+  white-space: nowrap;
+  max-width: calc(100vw - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.smt-prompt-pill.hidden {
+  display: none;
+}
+
+.smt-prompt-pill.accent-amber {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.smt-prompt-pill.accent-cyan {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.smt-prompt-pill.accent-red {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.smt-prompt-pill:active {
+  background: var(--amber);
+  color: var(--void);
+}
+
+/* Optional Translucent Thumb D-Pad Overlay (toggled inside [DECK]) */
+.smt-dpad {
+  display: none;
+  position: absolute;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(76px, env(safe-area-inset-bottom));
+  width: 126px;
+  height: 126px;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 4px;
+  pointer-events: auto;
+}
+
+.smt-dpad.visible {
+  display: grid;
+}
+
+.smt-dpad-btn {
+  background: rgba(6, 6, 8, 0.68);
+  border: 1px solid rgba(242, 240, 230, 0.55);
+  color: var(--border);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.smt-dpad-btn:active {
+  background: var(--amber);
+  color: var(--void);
+  border-color: var(--amber);
+}
+
+.smt-dpad-btn.up {
+  grid-column: 2;
+  grid-row: 1;
+}
+.smt-dpad-btn.left {
+  grid-column: 1;
+  grid-row: 2;
+}
+.smt-dpad-btn.right {
+  grid-column: 3;
+  grid-row: 2;
+}
+.smt-dpad-btn.down {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+/* ============================================================================
+   2. STORY DIALOGUE OVER LIVE 3D (Exact Match to 00_REF_SMT_02_Dialogue.jpg)
+   ============================================================================ */
+
+.smt-overlay-root {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 30;
+  pointer-events: auto;
+}
+
+.smt-overlay-root.open {
+  display: block;
+}
+
+.smt-dlg-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.smt-cutin-layer {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 6, 8, 0.96);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.smt-cutin-layer.hidden {
+  display: none;
+}
+
+.smt-cutin-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.06);
+}
+
+.smt-cutin-bar {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 720px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(6, 6, 8, 0.9);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.smt-cutin-title {
+  color: var(--amber);
+}
+
+.smt-cutin-hint {
+  color: var(--cyan);
+}
+
+.smt-dlg-layer {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding:
+    12px
+    max(16px, env(safe-area-inset-right))
+    max(18px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+
+.smt-dlg-layer.hidden {
+  display: none;
+}
+
+/* Speaking Portrait Standing Right-of-Center Directly Above Dialogue Box (Mockup 2!) */
+.smt-portrait-stage {
+  width: min(100%, 920px);
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding-right: clamp(16px, 9vw, 110px);
+  pointer-events: none;
+  margin-bottom: -8px;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.smt-portrait-stage.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.smt-portrait-img {
+  display: block;
+  max-height: min(62dvh, 450px);
+  max-width: 72vw;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgba(6, 6, 8, 0.92));
+}
+
+/* Double-Bordered Translucent #060608 Dialogue Box with Overlapping Cyan/Amber Speaker Tab */
+.smt-dlg-box {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 920px);
+  background: rgba(6, 6, 8, 0.93);
+  border: 2px solid var(--border);
+  box-shadow:
+    inset 0 0 0 3px #060608,
+    inset 0 0 0 4px rgba(242, 240, 230, 0.78),
+    0 10px 30px rgba(0, 0, 0, 0.85);
+  padding: 20px 22px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.smt-speaker-tab-anchor {
+  position: absolute;
+  top: -15px;
+  left: 16px;
+  z-index: 4;
+}
+
+.smt-speaker-tag {
+  display: inline-block;
+  padding: 4px 14px;
+  border: 2px solid var(--border);
+  background: var(--cyan);
+  color: #060608;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+
+.smt-speaker-tag.is-cyan {
+  background: var(--cyan);
+  color: #060608;
+}
+
+.smt-speaker-tag.is-amber {
+  background: var(--amber);
+  color: #060608;
+}
+
+.smt-dlg-hint {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.smt-dlg-text {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--border);
+  min-height: 36px;
+}
+
+/* Inline Selectable Dialogue Choices Inside the Box (Exact Match to Mockup 2!) */
+.smt-dlg-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.smt-choice-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--border);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  padding: 6px 8px;
+  min-height: 38px;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.smt-choice-arrow {
+  display: inline-block;
+  width: 14px;
+  color: var(--border);
+  font-size: 12px;
+}
+
+.smt-choice-btn:hover,
+.smt-choice-btn:active,
+.smt-choice-btn:focus-visible {
+  background: rgba(54, 181, 204, 0.16);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  outline: none;
+}
+
+.smt-choice-btn:hover .smt-choice-arrow,
+.smt-choice-btn:active .smt-choice-arrow {
+  color: var(--amber);
+}
+
+/* ============================================================================
+   3. RANDOM ENCOUNTER OVER LIVE 3D (Exact Match to 00_REF_SMT_03_Mobile_Encounter.jpg)
+   ============================================================================ */
+
+.smt-btl-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding:
+    max(8px, env(safe-area-inset-top))
+    max(8px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom))
+    max(8px, env(safe-area-inset-left));
+}
+
+.smt-btl-shell.hurt-flash {
+  animation: smtHurtFlash 280ms ease;
+}
+
+@keyframes smtHurtFlash {
+  0% {
+    background: rgba(214, 51, 51, 0.36);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+/* Top Full-Width Encounter Header Bar + Flashing Red Oscilloscope in Corner Brackets */
+.smt-btl-topbar {
+  width: min(100%, 720px);
+  background: rgba(6, 6, 8, 0.94);
+  border: 2px solid var(--border);
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.smt-btl-zone-title {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.smt-btl-red-scope {
+  position: relative;
+  padding: 2px 4px;
+  background: #060608;
+  flex-shrink: 0;
+}
+
+.smt-btl-red-canvas {
+  display: block;
+  width: 108px;
+  height: 22px;
+  image-rendering: pixelated;
+}
+
+.scope-br {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: var(--danger);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.scope-br.tl {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+.scope-br.tr {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+.scope-br.bl {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+.scope-br.br {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+/* Center Stage: Centered 1-Bit Signal Enemy with Cyan Arcs + Ground Shadow */
+.smt-btl-stage {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.smt-btl-enemy-pill {
+  background: rgba(6, 6, 8, 0.84);
+  border: 1px solid rgba(242, 240, 230, 0.55);
+  padding: 4px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 168px;
+}
+
+.smt-btl-enemy-name {
+  font-size: 10px;
+  color: var(--border);
+  letter-spacing: 0.08em;
+}
+
+.smt-btl-mini-bars {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.smt-btl-track {
+  height: 5px;
+  background: #0e1014;
+  border: 1px solid rgba(242, 240, 230, 0.35);
+  overflow: hidden;
+}
+
+.smt-btl-fill {
+  height: 100%;
+  width: 100%;
+  transition: width 200ms ease;
+}
+
+.smt-btl-fill.amber {
+  background: var(--amber);
+}
+
+.smt-btl-fill.cyan {
+  background: var(--cyan);
+}
+
+.smt-btl-enemy-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: smtEnemyFloat 2.4s ease-in-out infinite;
+}
+
+@keyframes smtEnemyFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.smt-btl-enemy-wrap.hit-shake {
+  animation: smtEnemyShake 280ms linear;
+}
+
+@keyframes smtEnemyShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); filter: brightness(2.2); }
+  45% { transform: translateX(10px); }
+  70% { transform: translateX(-6px); }
+}
+
+.smt-btl-enemy-wrap.pacified {
+  opacity: 0.55;
+  filter: drop-shadow(0 0 18px var(--cyan));
+}
+
+.smt-btl-arc-canvas {
+  position: absolute;
+  width: min(88vw, 320px);
+  height: 110px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.smt-btl-enemy-img {
+  position: relative;
+  z-index: 1;
+  max-height: min(34dvh, 220px);
+  max-width: min(64vw, 240px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: contrast(1.26) drop-shadow(0 0 14px rgba(6, 6, 8, 0.96));
+}
+
+.smt-btl-shadow {
+  width: 110px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(6, 6, 8, 0.88) 0%, rgba(6, 6, 8, 0) 75%);
+  margin-top: -6px;
+}
+
+.smt-btl-hit-banner {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 4px 10px;
+  background: var(--void);
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-size: 11px;
+  white-space: nowrap;
+  letter-spacing: 0.08em;
+}
+
+.smt-btl-hit-banner.crit {
+  border-color: var(--danger);
+  color: var(--amber);
+}
+
+.smt-btl-hit-banner.hidden {
+  display: none;
+}
+
+/* Bottom Combat Dock: Compact Single-Row Party Vitals + 2x2 Notched Command Grid */
+.smt-btl-dock {
+  width: min(100%, 720px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.smt-btl-log {
+  background: rgba(6, 6, 8, 0.88);
+  border: 1px solid rgba(242, 240, 230, 0.5);
+  padding: 5px 10px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--border);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Single-Row Party Vitals Strip (Exact Match to Mockup 3!) */
+.smt-btl-party-strip {
+  background: rgba(6, 6, 8, 0.96);
+  border: 2px solid var(--border);
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.smt-vital-col {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.smt-vital-col.down {
+  opacity: 0.45;
+}
+
+.smt-vital-name {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--border);
+  flex-shrink: 0;
+}
+
+.smt-vital-metric {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.smt-vital-nums {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.smt-vital-nums .amber {
+  color: var(--amber);
+}
+
+.smt-vital-nums .cyan {
+  color: var(--cyan);
+}
+
+.smt-vital-bar {
+  height: 5px;
+  width: 100%;
+  background: #1b1e25;
+  overflow: hidden;
+}
+
+.smt-vital-bar .fill-amber {
+  display: block;
+  height: 100%;
+  background: var(--amber);
+}
+
+.smt-vital-bar .fill-cyan {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+}
+
+/* 2x2 Notched Double-Border Command Grid (Exact Match to Mockup 3!) */
+.smt-btl-commands {
+  background: rgba(6, 6, 8, 0.96);
+  border: 2px solid var(--border);
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.smt-cmd-btn {
+  min-height: 54px;
+  background: #060608;
+  border: 2px solid var(--border);
+  box-shadow:
+    inset 0 0 0 2px #060608,
+    inset 0 0 0 3px rgba(242, 240, 230, 0.72);
+  color: var(--border);
+  font-family: var(--font-ui);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 10px 8px;
+  cursor: pointer;
+  transition: background 110ms ease, color 110ms ease;
+}
+
+.smt-cmd-btn.accent-cyan {
+  border-color: var(--cyan);
+  box-shadow:
+    inset 0 0 0 2px #060608,
+    inset 0 0 0 3px rgba(54, 181, 204, 0.85);
+  color: var(--cyan);
+}
+
+.smt-cmd-btn.accent-amber {
+  border-color: var(--amber);
+  box-shadow:
+    inset 0 0 0 2px #060608,
+    inset 0 0 0 3px rgba(223, 138, 46, 0.85);
+  color: var(--amber);
+}
+
+.smt-cmd-btn.accent-red {
+  border-color: var(--danger);
+  box-shadow:
+    inset 0 0 0 2px #060608,
+    inset 0 0 0 3px rgba(214, 51, 51, 0.85);
+  color: var(--danger);
+}
+
+.smt-cmd-btn.muted {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.smt-cmd-btn.full-span {
+  grid-column: 1 / -1;
+}
+
+.smt-cmd-btn.pulse-ready {
+  background: rgba(54, 181, 204, 0.2);
+}
+
+.smt-cmd-btn:not(:disabled):hover,
+.smt-cmd-btn:not(:disabled):active {
+  background: var(--amber);
+  border-color: var(--amber);
+  box-shadow: inset 0 0 0 2px #060608;
+  color: var(--void);
+}
+
+/* Signal Map Modal Overlay */
+.smt-map-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+/* ============================================================================
+   MOBILE PORTRAIT POLISH (390x844 and narrow phones)
+   ============================================================================ */
+@media (max-width: 720px) {
+  .smt-minimap {
+    width: 78px;
+    height: 78px;
+  }
+
+  .smt-loc-stamp {
+    font-size: 8px;
+    max-width: 144px;
+  }
+
+  .smt-radar-canvas {
+    width: 84px;
+    height: 22px;
+  }
+
+  .smt-portrait-stage {
+    justify-content: center;
+    padding-right: 0;
+    margin-bottom: -4px;
+  }
+
+  .smt-portrait-img {
+    max-height: min(44dvh, 300px);
+  }
+
+  .smt-dlg-box {
+    padding: 18px 14px 12px;
+  }
+
+  .smt-dlg-text {
+    font-size: 15px;
+  }
+
+  .smt-choice-btn {
+    font-size: 14px;
+  }
+
+  .smt-btl-zone-title {
+    font-size: 10px;
+  }
+
+  .smt-btl-red-canvas {
+    width: 78px;
+    height: 20px;
+  }
+
+  .smt-btl-party-strip {
+    padding: 6px 8px;
+    gap: 8px;
+  }
+
+  .smt-vital-name {
+    font-size: 10px;
+  }
+
+  .smt-vital-nums {
+    font-size: 8px;
+  }
+
+  .smt-cmd-btn {
+    min-height: 52px;
+    font-size: 15px;
+  }
+}

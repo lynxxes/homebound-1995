@@ -2,6 +2,7 @@ import '@fontsource/press-start-2p/400.css';
 import '@fontsource/silkscreen/400.css';
 import '@fontsource/silkscreen/700.css';
 import './styles.css';
+import './smt.css';
 
 import { AudioManager } from './audio/AudioManager';
 import { SmtBattleOverlay, type SmtBattleResult } from './battle/SmtBattleOverlay';
@@ -205,7 +206,7 @@ function bootstrap(): void {
 
   const launchSmtBattle = (spec: BattleLaunchSpec): void => {
     smtEngine.triggerGlitchFlash(0.24);
-    battleOverlay.startEncounter(spec);
+    battleOverlay.startEncounter(spec, smtEngine.getCurrentMap().locStamp);
     syncEngineOverlayDim();
   };
 
@@ -352,6 +353,7 @@ function bootstrap(): void {
     } else if (activeMode === 'smt') {
       smtEngine.update(dt);
       dialogueOverlay.update(dt);
+      battleOverlay.update(dt);
     } else if (activeMode === 'map') {
       signalMap.update(dt);
     }

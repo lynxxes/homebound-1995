@@ -283,7 +283,8 @@ function bootstrap(): void {
   // Focus canvas so Arrow/WASD/Z/X/C work immediately on Title Screen
   canvas.focus({ preventScroll: true });
 
-  // Register PWA service worker in top-level production hosts (e.g., GitHub Pages)
+  // Register PWA service worker on deployed HTTPS hosts (e.g., GitHub Pages);
+  // skip on localhost/127.0.0.1 and embedded iframes (itch.io) to prevent stale/sandboxed SW intercepts.
   const isTopLevelWindow = (() => {
     try {
       return window.self === window.top;
@@ -291,11 +292,18 @@ function bootstrap(): void {
       return false;
     }
   })();
+  const isLocalHost =
+    window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
 
-  if (import.meta.env.PROD && isTopLevelWindow && 'serviceWorker' in navigator) {
+  if (import.meta.env.PROD && isTopLevelWindow && !isLocalHost && 'serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       void navigator.serviceWorker.register(resolveBaseUrl('sw.js')).catch(() => undefined);
     });
+  } else if (isLocalHost && 'serviceWorker' in navigator) {
+    void navigator.serviceWorker
+      .getRegistrations()
+      .then((regs) => Promise.all(regs.map((r) => r.unregister())))
+      .catch(() => undefined);
   }
 
   // Deterministic clamped-dt 60 FPS loop
